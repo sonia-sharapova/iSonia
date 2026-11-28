@@ -682,3 +682,7 @@ a.hub-res-name:hover { color: #45a049; text-decoration: underline; }
 /* General's Professional / Misc. labels, under the column's "Topics" title */
 .hub-col .hub-subgroup { margin: 14px 0 4px 12px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #bbb; }
 .hub-col .hub-group + .hub-subgroup { margin-top: 4px; }
+/* book and magazine covers (picture alt text "cover"): portrait, the whole cover, a hairline edge */
+.hub-res.is-cover .hub-res-img { aspect-ratio: 2 / 3; background: #fff; border: 1px solid #e2e2e2; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); }
+.hub-res.is-cover .hub-res-img img { object-fit: cover; object-position: top center; }
+.hub-pics .hub-res-list:has(.is-cover) { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }

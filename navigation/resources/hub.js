@@ -377,7 +377,9 @@ function treeResourceList(items, fi, si) {
     const name = urls[0] ? `<a class="hub-res-name" href="${esc(urls[0])}"${target(urls[0])}${isAdmin ? ' draggable="false"' : ''}>${esc(it.name)}</a>` : `<span class="hub-res-name">${esc(it.name)}</span>`;
     // (the Archive tabs always give each resource a picture box — a tinted blank until it has its own picture)
     const pic = it.image || TREE.pictures;
-    return `<li class="hub-res${pic ? ' has-img' : ''}"${treeDnd(`link:${fi}:${si}:${ii}`, true)}>
+    // a picture whose alt text is "cover" is a book / magazine cover: shown portrait (2:3), whole, not cropped
+    const cover = it.image && it.alt === 'cover';
+    return `<li class="hub-res${pic ? ' has-img' : ''}${cover ? ' is-cover' : ''}"${treeDnd(`link:${fi}:${si}:${ii}`, true)}>
         ${pic ? `<a class="hub-res-img" href="${esc(urls[0] || '#')}"${target(urls[0] || '')} tabindex="-1">${it.image ? `<img src="${esc(it.image)}" alt="${esc(it.alt || '')}" loading="lazy">` : ''}</a>` : ''}
         ${name}
         ${it.description ? `<p class="hub-res-note">${esc(it.description)}</p>` : ''}
@@ -390,7 +392,8 @@ function treeResourceList(items, fi, si) {
 // resources.html, beside My Favourites: a few of the Archive page's sections, and a way there
 const ARCHIVE_TEASER = [
   ['Film & Video', 'archive.html#media'],
-  ['Books & Magazines', 'archive.html#media'],
+  ['Books', 'archive.html#media'],
+  ['Magazines', 'archive.html#media'],
   ['Video Games', 'archive.html#media'],
   ['Web & Internet Archives', 'archive.html#archives'],
   ['Digital Libraries', 'archive.html#archives'],
