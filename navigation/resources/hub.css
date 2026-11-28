@@ -564,3 +564,121 @@ body.p-resources .res-tree-hub .learning-note { margin: 22px 0 0 -10px; }
 .res-tree-hub > .res-col .res-list .res-link:hover { color: var(--c); border-left-color: var(--c); }
 .res-tree-hub > .res-col .res-list .res-link.res-has-sub.active::after,
 .res-tree-hub > .res-col .res-list .res-link.res-has-sub:hover::after { color: var(--c); }
+
+/* resources.html, under the tabs: My Favourites and the Archive teaser, two narrow columns side by side */
+.hub-bottom-row { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)); gap: 0 40px; align-items: start; margin-top: 12px; }
+.hub-bottom-row > .section-block { min-width: 0; }
+.archive-teaser-more {
+    display: inline-block !important; min-height: 0 !important; margin: 12px 0 0 6px;
+    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #45a049; text-decoration: none;
+}
+.archive-teaser-more:hover { text-decoration: underline; }
+.archive-teaser-more:hover .learning-note-arrow { transform: translateX(5px); }
+@media (max-width: 768px) { .hub-bottom-row { grid-template-columns: 1fr; } }
+
+/* ── Tabs (hub.js renderTabs): the tab row, then the tab's column on the left and its overview / resources on the
+   right. Resources uses the plain column; the Archive tabs (.hub-pics) add thumbnails, counts and pictures. ── */
+.hub-tabs {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 26px;
+    margin-top: 30px; padding-bottom: 10px; border-bottom: 1px solid #bcbcbc;
+}
+.hub-tab, .hub-see-all { all: unset; cursor: pointer; font-family: 'Optima', arial, sans-serif; transition: color 0.25s ease; }
+.hub-tab { font-size: 24px; color: #aaa; }
+.hub-tab:hover, .hub-tab:focus-visible { color: #666; }
+.hub-tab.active { color: #45a049; }
+.hub-see-all { margin-left: auto; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #888; }
+.hub-see-all:hover, .hub-see-all:focus-visible, .hub-see-all.active { color: #45a049; }
+.hub-see-all:hover .learning-note-arrow, .hub-see-all.active .learning-note-arrow { transform: translateX(5px); }
+
+.hub-tab-block { margin-top: 0 !important; }
+.hub-body { display: grid; grid-template-columns: 240px minmax(0, 1fr); margin-top: 20px; }
+.hub-col { min-width: 0; padding-right: 18px; border-right: 1px solid #ececec; }
+.hub-main { min-width: 0; padding: 6px 0 0 32px; }
+.hub-col a { display: flex !important; min-height: 0 !important; min-width: 0 !important; text-decoration: none; }
+
+/* classic: a small-caps group label over each group, entries with a green bar when open, their levels nested */
+.hub-group { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #999; padding-bottom: 8px; border-bottom: 1px solid #e4e4e4; margin: 4px 0 10px; }
+.hub-group:not(:first-child) { margin-top: 22px; }
+.hub-entry { align-items: baseline; gap: 10px; padding: 6px 0 6px 12px; font-size: 17px; color: #777; border-left: 2px solid transparent; transition: color 0.2s ease, border-color 0.2s ease; }
+.hub-entry:hover, .hub-entry:focus-visible { color: #45a049; }
+.hub-entry.active { color: #45a049; border-left-color: #45a049; }
+.hub-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hub-nest { margin: 2px 0 8px 24px; }
+.hub-nest .hub-nest { margin: 0 0 4px 14px; }
+.hub-sub { padding: 3px 0; font-size: 15px; color: #999; transition: color 0.2s ease; }
+.hub-sub:hover, .hub-sub:focus-visible, .hub-sub.active { color: #45a049; }
+.hub-col .res-row { position: relative; }
+
+/* pictures (Archive): a thumbnail and a link count on each entry */
+.hub-pics .hub-entry { display: grid !important; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 6px 0; border-left: 0; font-size: 16px; }
+.hub-thumb { width: 46px; height: 32px; border-radius: 2px; overflow: hidden; background: #e3e3e3; transition: box-shadow 0.2s ease; }
+.hub-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hub-pics .hub-entry.active .hub-thumb { box-shadow: 0 0 0 1px #45a049; }
+.hub-count { font-size: 12px; color: #c4c4c4; }
+.hub-pics .hub-nest { margin-left: 58px; }
+
+/* nothing picked: the tab's overview */
+.hub-overview { max-width: 720px; padding-top: 4px; }
+.hub-overview .res-intro-image { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 2px; background: #e6e6e6; margin-bottom: 18px; }
+.hub-overview .res-intro-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hub-overview .res-intro-placeholder { display: flex; align-items: center; justify-content: center; height: 100%; color: #bdbdbd; }
+.hub-overview .res-intro-placeholder svg { width: 90px; height: 60px; }
+.hub-overview .res-section-title { margin: 0; font-size: 30px; font-weight: normal; color: #444; }
+.hub-overview .res-intro-text { margin: 10px 0 0; font-size: 17px; line-height: 1.6; color: #666; }
+
+/* the resources */
+.hub-res-col { padding-top: 4px; }
+.hub-res-head { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 12px; margin-bottom: 6px; }
+.hub-res-head .res-section-title { margin: 0; font-size: 22px; font-weight: normal; color: #444; }
+.hub-desc { margin: 2px 0 20px; font-size: 16px; line-height: 1.55; color: #666; }
+.hub-res-list { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 22px 36px; }
+.hub-res { position: relative; min-width: 0; padding-left: 15px; }
+.hub-res::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: #c8c8c8; transition: background 0.2s ease; }
+.hub-res:hover::before { background: #45a049; }
+.hub-res-name { display: inline !important; min-height: 0 !important; font-size: 18px; line-height: 1.35; color: #47649a; text-decoration: none; }
+a.hub-res-name:hover { color: #45a049; text-decoration: underline; }
+.hub-res-note { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: #888; }
+.hub-res-urls { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 4px; }
+.hub-res-urls a { display: inline !important; min-height: 0 !important; font-family: 'Courier New', monospace; font-size: 11px; letter-spacing: 0.02em; color: #aaa; text-decoration: none; transition: color 0.2s ease; }
+.hub-res-urls a::after { content: " ↗"; }
+.hub-res-urls a:hover { color: #45a049; }
+.hub-res .item-admin-btns, .hub-res .res-adm { position: static; }
+/* a resource with a picture (always, on the Archive tabs): the picture leads instead of the bullet */
+.hub-res.has-img { padding-left: 0; }
+.hub-res.has-img::before { display: none; }
+.hub-res-img { display: block !important; min-height: 0 !important; aspect-ratio: 16 / 10; margin-bottom: 9px; overflow: hidden; border-radius: 2px; background: #e3e3e3; }
+.hub-res:nth-child(3n+1) .hub-res-img { background: #dfe4ea; }
+.hub-res:nth-child(3n+2) .hub-res-img { background: #e6e2dc; }
+.hub-res-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.hub-res:hover .hub-res-img img { transform: scale(1.03); }
+.hub-pics .hub-res-list { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 26px 24px; }
+.hub-pics .hub-res-name { font-size: 17px; }
+.hub-pics .hub-res-note { font-size: 14px; }
+
+@media (max-width: 768px) {
+    .hub-tabs { gap: 6px 16px; }
+    .hub-tab { font-size: 19px; }
+    .hub-see-all { margin-left: 0; }
+    .hub-body { grid-template-columns: 1fr; }
+    .hub-col { padding: 0 0 12px; border-right: 0; border-bottom: 1px solid #ececec; }
+    .hub-main { padding: 18px 0 0; }
+    .hub-res-list { grid-template-columns: 1fr; }
+    .hub-pics .hub-res-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* resources.html, under its box: the Archive teaser and My Favourites, two narrow columns side by side */
+#hub-bottom { margin-top: 10px; }
+.hub-bottom-row { display: grid; grid-template-columns: repeat(2, minmax(0, 240px)); gap: 0 36px; align-items: start; }
+.hub-bottom-row > .section-block { min-width: 0; }
+.archive-teaser-more {
+    display: inline-block !important; min-height: 0 !important; margin: 12px 0 0 6px;
+    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #45a049; text-decoration: none;
+}
+.archive-teaser-more:hover { text-decoration: underline; }
+.archive-teaser-more:hover .learning-note-arrow { transform: translateX(5px); }
+@media (max-width: 768px) { .hub-bottom-row { grid-template-columns: 1fr; } }
+.hub-res-head .res-open { display: inline !important; min-height: 0 !important; font-size: 13px; color: #aaa; text-decoration: none; transition: color 0.2s ease; }
+.hub-res-head .res-open:hover { color: #45a049; }
+/* General's Professional / Misc. labels, under the column's "Topics" title */
+.hub-col .hub-subgroup { margin: 14px 0 4px 12px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #bbb; }
+.hub-col .hub-group + .hub-subgroup { margin-top: 4px; }

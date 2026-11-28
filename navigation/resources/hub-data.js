@@ -193,11 +193,16 @@ const HubData = (() => {
             } else if (t.startsWith('- **')) {
                 const m = t.match(/^- \*\*(.+?)\*\*:?\s*(.*)/);
                 if (m && folder) {
-                    last = { name: m[1], description: m[2], link: '' };
+                    last = { name: m[1], description: m[2], link: '', links: [], image: '' };
                     (sub ? sub.items : folder.items).push(last);
                 }
             } else if (/^- (https?:|\/|\.\.?\/|mailto:)/i.test(t)) {
-                if (last) last.link = t.slice(2).trim();
+                // a link's URL lines, indented under it — it can have more than one (the first is its main link)
+                if (last) { const u = t.slice(2).trim(); last.links.push(u); if (!last.link) last.link = u; }
+            } else if (last && /^\s/.test(line) && /^-?\s*!\[/.test(t)) {
+                // an indented picture line under a link is that link's own picture
+                const im = t.replace(/^-\s*/, '').match(/^!\[([^\]]*)\]\(([^)]+)\)/);
+                if (im) { last.alt = im[1]; last.image = im[2]; }
             } else if (t.startsWith('>')) {
                 const d = t.replace(/^>\s?/, '');
                 const target = sub || folder || topic || info;
@@ -217,7 +222,11 @@ const HubData = (() => {
 
     // The reverse of parseMarkdown — what the admin saves (links.js on the category pages, hub.js on the hub).
     function serializeMarkdown(folders, info, topics) {
-        const itemMd = it => `- **${it.name}**: ${it.description}\n` + (it.link ? `  - ${it.link}\n` : '');
+        // a link: its picture (if any), then its URL(s) — `link` (what the edit modal changes) first, then any others
+        const itemMd = it => {
+            const urls = [it.link].concat((it.links || []).slice(1)).filter(Boolean);
+            return `- **${it.name}**: ${it.description}\n` + (it.image ? `  - ![${it.alt || ''}](${it.image})\n` : '') + urls.map(u => `  - ${u}\n`).join('');
+        };
         let md = '';
         if (info && (info.image || info.description)) {
             if (info.image) md += `![${info.alt || ''}](${info.image})\n`;

@@ -25,9 +25,10 @@
 //   navigation/resources/*.html → the "Saved Links" categories
 //   navigation/learning/*.html  → the "Guides" categories (tutorials; the sub-sections are their secondary navigation)
 // Which group a page belongs to comes from its folder; the category column lists just that group (hub-data.js).
-// navigation/learning.html (the LEARNING page) is the Guides' "All Guides" view itself — one folder up from the
-// guide pages, so its paths are adjusted: ROOT is the site root and BASE the guides' folder, relative to the page.
-const AT_HUB = /\/navigation\/learning(\.html)?$/.test(window.location.pathname);
+// navigation/learning/all.html is the Guides' "All Guides" view (listed in the Portfolio page's Guides section;
+// navigation/learning.html just redirects there now that the LEARNING nav item is ARCHIVE). AT_HUB is kept for an
+// "All Guides" view one folder up from the guide pages: ROOT is the site root and BASE the guides' folder.
+const AT_HUB = false;
 const FOLDER = AT_HUB ? 'learning' : window.location.pathname.split('/').slice(-2, -1)[0];   // 'resources' or 'learning'
 const GUIDE = FOLDER === 'learning';
 const ROOT = AT_HUB ? '../' : '../../';                                // the site root, relative to this page
@@ -35,12 +36,15 @@ const BASE = AT_HUB ? 'learning/' : './';                              // this g
 const HUB_TITLE = GUIDE ? 'Guides' : 'See more';
 // The general link at the top of the category column. Guides have their own "All Guides" view (learning/all.html,
 // ALL below: same sidebar with that link selected, every guide listed on the right); Saved Links go back to the hub.
-const HUB_PAGE = GUIDE ? ROOT + 'navigation/learning.html' : '../resources.html';
+// (the Archives pages — the ARCHIVE nav item's tree — go back to archive.html instead)
+const ARCHIVE_PAGES = ['media', 'archives', 'archives-collections'];
+const HUB_PAGE_FOR = page => GUIDE ? ROOT + 'navigation/learning/all.html' : ARCHIVE_PAGES.includes(page) ? '../archive.html' : '../resources.html';
 const HUB_BACK = GUIDE ? 'All Guides' : '&lt; All Topics';
-const SITE_SECTION = GUIDE ? 'Learning' : 'Resources';                  // "Learning - Algorithms" in the tab title
+const SITE_SECTION = GUIDE ? 'Guides' : 'Resources';                  // "Learning - Algorithms" in the tab title
 const PARAMS = new URLSearchParams(window.location.search);
 const PAGE = AT_HUB ? 'all' : (PARAMS.get('c') || window.location.pathname.split('/').pop().replace('.html', '')).toLowerCase().replace(/[^a-z0-9-]/g, '');
-const ALL = AT_HUB;
+const ALL = AT_HUB || (GUIDE && PAGE === 'all');
+const HUB_PAGE = HUB_PAGE_FOR(PAGE);
 let allGuides = [];         // ALL: [{ title, desc, href, intro, folders }] — every guide, for the overview
 // technology.html has always read tech.md, the README says technology.md — accept either
 // (the topic-tree pages: creating, consuming, exploring, learning, misc, technology, open-source, get-involved)

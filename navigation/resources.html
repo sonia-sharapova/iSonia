@@ -9,17 +9,19 @@
   <link rel="stylesheet" href="../styles/mobile.css">
   <link rel="stylesheet" href="../styles/categories.css">
   <script src="../scripts/admin.js" defer></script>
-  <link rel="stylesheet" href="resources/hub.css?v=20261026y">
-  <script src="resources/hub-data.js?v=20261026n"></script>
+  <link rel="stylesheet" href="resources/hub.css?v=20261129">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="resources/hub-all.css?v=20261127">
+  <script src="resources/hub-data.js?v=20261126"></script>
   <link rel="stylesheet" href="../styles/forum.css">
   <script src="/scripts/nav-menu.js" defer></script>
 </head>
 <body class="m2 p-resources">
 <nav class="navigation">
   <a href="../index.html" class="nav-item">HOME</a>
-  <a href="../creations/projects.html" class="nav-item">PROJECTS</a>
+  <a href="../creations/projects.html" class="nav-item">PORTFOLIO</a>
   <a href="../navigation/resources.html" class="nav-item" aria-current="page">RESOURCES</a>
-  <a href="../navigation/learning.html" class="nav-item">LEARNING</a>
+  <a href="../navigation/archive.html" class="nav-item">ARCHIVE</a>
   <a href="../navigation/about.html" class="nav-item">ABOUT</a>
 </nav>
 
@@ -39,7 +41,7 @@
         <span class="board-sep">/</span>
         <a href="../creations/games.html" data-name="Games">v</a>
         <span class="board-sep">/</span>
-        <a href="../navigation/learning.html" data-name="Do It Yourself">diy</a>
+        <a href="../navigation/learning/all.html" data-name="Do It Yourself">diy</a>
         <span class="board-sep">/</span>
         <span class="board-empty" data-name="Fashion">fa</span>
         <span class="board-sep">/</span>
@@ -71,9 +73,8 @@
 
 <div class="content">
   <div class="resources-container">
-    <!-- read by hub.js and shown beside the page list (My Links) until a page is picked, rather than as its own
-         block above everything — see treeHubIntroCol -->
-    <div id="hub-intro" hidden>
+    <!-- the page's intro, above its two trees (Technology Resources, then General Resources) -->
+    <div id="hub-intro">
       <p class="res-intro-text">
         My internet library!! Here are my webpages, guides, and everything else I have collected over the years ^_^<br><br>
         Everything from educational resources to hacking tutorials, with fun collections and useful tools to explore.
@@ -82,9 +83,9 @@
 
     <div id="resources-body"></div>
 
-    <!-- the Guides live on the Learning page: shown in the Technology Links tree's intro column (hub.js) -->
+    <!-- the Guides are a section of the Portfolio page: shown in the Technology Resources tree's intro column (hub.js) -->
     <div id="hub-more" hidden>
-      <a href="learning.html" class="learning-note">
+      <a href="learning/all.html" class="learning-note">
         <span class="learning-note-title">See more educational resources and custom tutorials here:</span>
         <span class="learning-note-text">Check meow-t! <span class="learning-note-arrow">&rarr;</span></span>
       </a>
@@ -95,6 +96,8 @@
     </div>
     <div id="admin-link-mobile"></div>
   </div>
+  <!-- under the resources' box: the Archive teaser and My Favourites (hub.js render) -->
+  <div id="hub-bottom"></div>
 </div>
 
 <!-- Item Modal -->
@@ -136,9 +139,10 @@
   </div>
 </div>
 
-<script src="resources/hub.js?v=20261026t"></script>
+<script src="resources/hub-all.js?v=20261126"></script>
+<script src="resources/hub.js?v=20261129"></script>
 
-<script>animate();</script>
+<script>if (typeof animate === "function") animate();</script>
 
 <footer class="mini-footer">
   <div class="content mini-footer-inner">

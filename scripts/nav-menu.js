@@ -1,4 +1,4 @@
-// Top navigation dropdowns: hovering (or tabbing to) a HOME / PROJECTS / RESOURCES / LEARNING / ABOUT item shows
+// Top navigation dropdowns: hovering (or tabbing to) a HOME / PORTFOLIO / RESOURCES / ARCHIVE / ABOUT item shows
 // that section's sub-pages under it. Loaded on every page with the fixed .navigation bar; it finds the items by
 // their text, so the bar's markup stays as it is on each page. Desktop only — on a phone the bar is the bottom tab
 // row (styles/mobile.css), which has no room for menus. Links are root-relative, so they work from any folder.
@@ -10,21 +10,22 @@
             ['Art', '/creations/art.html'],
             ['Collections', '/personal/physical-collections.html']
         ],
-        PROJECTS: [
+        PORTFOLIO: [
             ['Professional', '/navigation/portfolio.html'],
-            ['Interactive', '/creations/interactive.html']
+            ['Interactive', '/creations/interactive.html'],
+            ['Lessons (by me)', '/navigation/learning/all.html']
         ],
         RESOURCES: [
-            ['Technology Resources', '/navigation/resources.html#tech'],
-            ['General Resources', '/navigation/resources.html#general'],
-            ['Archives', '/navigation/resources.html#archives']
+            ['Technology', '/navigation/resources.html#tech'],
+            ['Educational', '/navigation/resources.html#educational'],
+            ['General', '/navigation/resources.html#general'],
+            ['See all', '/navigation/resources.html#all']
         ],
-        LEARNING: [
-            ['Web Design', '/navigation/learning/web-design.html'],
-            ['Algorithms', '/navigation/learning/algorithms.html'],
-            ['Machine Learning', '/navigation/learning/machine-learning.html'],
-            ['High Performance Computing', '/navigation/learning/hpc.html'],
-            ['Privacy', '/navigation/learning/privacy.html']
+        ARCHIVE: [
+            ['Media', '/navigation/archive.html#media'],
+            ['Archives', '/navigation/archive.html#archives'],
+            ['Collections', '/navigation/archive.html#collections'],
+            ['See all', '/navigation/archive.html#all']
         ],
         ABOUT: [
             ['About Me', '/navigation/about.html'],
@@ -90,4 +91,10 @@
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
     else build();
+
+    // the board bar's site search (scripts/site-search.js) — loaded from here so every page with the nav gets it
+    const search = document.createElement('script');
+    search.src = '/scripts/site-search.js?v=20261125';
+    search.defer = true;
+    document.head.appendChild(search);
 })();
