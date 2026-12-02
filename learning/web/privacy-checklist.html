@@ -30,7 +30,14 @@
             border: 1px solid #ddd;
             background: #fff;
             box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            /* the whole preview is a link to the site (the iframe ignores clicks, so they reach the <a>) */
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
+        .redirect-preview:hover { border-color: #cccaca; box-shadow: 0 2px 8px rgb(210, 245, 250); }
+        .redirect-preview:hover .redirect-preview-url { color: #45a049; }
         .redirect-preview-bar {
             display: flex;
             align-items: center;
@@ -152,7 +159,7 @@
         improve your privacy habits and to learn more about cybersecurity.
     </p>
 
-    <div class="redirect-preview" aria-hidden="true">
+    <a class="redirect-preview" href="../../privacy4all/index.html" aria-hidden="true" tabindex="-1">
         <div class="redirect-preview-bar">
             <span class="redirect-preview-dot"></span>
             <span class="redirect-preview-dot"></span>
@@ -162,7 +169,7 @@
         <div class="redirect-preview-frame-wrap">
             <iframe src="../../privacy4all/index.html" tabindex="-1" title="Preview of privacy4all"></iframe>
         </div>
-    </div>
+    </a>
 
     <div class="redirect-actions">
         <a href="../../privacy4all/index.html" class="redirect-continue">Continue to privacy4all &rarr;</a>
