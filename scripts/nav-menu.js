@@ -97,4 +97,10 @@
     search.src = '/scripts/site-search.js?v=20261125';
     search.defer = true;
     document.head.appendChild(search);
+
+    // [message] links open the contact form in place (scripts/contact-modal.js)
+    const contact = document.createElement('script');
+    contact.src = '/scripts/contact-modal.js?v=20261202';
+    contact.defer = true;
+    document.head.appendChild(contact);
 })();
