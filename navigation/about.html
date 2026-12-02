@@ -64,8 +64,7 @@
       margin-top: 40px;
     }
 
-    /* Contact: bordered rectangles — icon, name, handle; on hover the box's border and text turn green
-       and an arrow shows at its right */
+    /* Contact: bordered rectangles — icon, name, handle; hovered like the home page's boxes */
     .contact-head {
       font-family: 'Optima', arial, sans-serif;
       font-size: 15px;
@@ -87,14 +86,14 @@
       align-items: center;
       gap: 12px;
       position: relative;
-      padding: 12px 28px 12px 12px;
+      padding: 12px 16px 12px 12px;
       border: 1px solid #ddd;
       border-radius: 3px;
       background: #fafafa;
       text-decoration: none;
       color: #444;
       font-family: 'Optima', arial, sans-serif;
-      transition: color 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+      transition: all 0.3s ease;
     }
     .contact-icon {
       flex: none;
@@ -120,17 +119,10 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    .contact-link::after {
-      content: "\203A";
-      position: absolute;
-      right: 12px;
-      font-size: 20px;
-      color: #45a049;
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-    .contact-link:hover, .contact-link:focus-visible { color: #45a049; border-color: #45a049; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-    .contact-link:hover::after, .contact-link:focus-visible::after { opacity: 1; }
+    /* hover like the home page's boxes: white fill, darker border, soft shadow, green name */
+    .contact-link:hover, .contact-link:focus-visible { background: #fff; border-color: #888; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .contact-name { transition: color 0.3s ease; }
+    .contact-link:hover .contact-name, .contact-link:focus-visible .contact-name { color: #45a049; }
 
     @media only screen and (max-width: 1100px) {
       .contact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
