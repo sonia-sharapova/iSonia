@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="mobile.css?v=20261230">
+    <link rel="stylesheet" href="mobile.css?v=20261239">
     <link rel="icon" href="images/wolfGrin.png" />
     <title>River Crossing Puzzle</title>
     <style>
@@ -19,12 +19,21 @@
         }
 
         #game-container {
-            width: 100vw;
-            height: 100vh;
             position: fixed;
-            background-image: url('images/bg.png');
-            background-size: cover;
-            background-position: center;
+            inset: 0;
+        }
+
+        /* The window onto the painting, and the painting itself. layout() sizes #scene;
+           everyone in it is placed in % of the painting, so they stay on the islands. */
+        #stage {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        #scene {
+            position: absolute;
+            background: url('bg.webp') center / 100% 100% no-repeat;
         }
 
         #instructions {
@@ -59,90 +68,69 @@
             color: #555;
         }
 
-        .island {
+        .item, #raft {
             position: absolute;
-            top: 55%;
-            transform: translateY(-50%);
-            width: 250px;
-            min-height: 300px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 0px;
-            padding: 20px;
-        }
-
-        #left-island {
-            left: 23%;
-        }
-
-        #right-island {
-            right: 25%;
+            transform: translate(-50%, -50%);
+            transition: left 0.3s ease, top 0.3s ease;
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .item {
-            width: 30%;
-            height: 30%;
-            cursor: pointer;
-            transition: transform 0.2s;
+            width: var(--item);
+            height: var(--item);
+            object-fit: contain;
+            z-index: 60;
             filter: drop-shadow(0 0 5px rgba(111, 220, 244, 0.8))
             drop-shadow(0 0 25px rgba(22, 237, 212, 0.5))
             drop-shadow(0 4px 6px rgba(0,0,0,0.3));
         }
 
-        .item:hover {
-            transform: scale(1.1);
-        }
-
-        .item.disabled {
-            cursor: not-allowed;
-            opacity: 0.5;
-        }
-
-        #raft-container {
-            position: absolute;
-            top: 85%;
-            transform: translateY(-50%);
-            width: 150px;
-            height: 100px;
-            z-index: 50;
-            cursor: pointer;
-            transition: left 1.5s ease-in-out;
-        }
-
-        #raft-container.left {
-            left: 20%;
-        }
-
-        #raft-container.right {
-            left: calc(100% - 500px);
+        .item.on-raft {
+            filter: none;
         }
 
         #raft {
-            width: 150%;
-            height: 150%;
-            background-image: url('images/raft.png');
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 16%;
+            aspect-ratio: 512 / 220;
+            background: url('images/raft.png') center / contain no-repeat;
+            z-index: 50;
         }
 
-        #raft-item {
-            width: 70px;
-            height: 70px;
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
+        #raft.target {
+            filter: drop-shadow(0 0 8px rgba(200, 236, 243, 0.95)) drop-shadow(0 0 18px rgba(111, 220, 244, 0.8));
+        }
+
+        .crossing .item.on-raft, .crossing #raft {
+            transition: left 1.5s ease-in-out;
+        }
+
+        #scene .dragging {
+            transition: none;
+            cursor: grabbing;
+        }
+
+        .item.dragging {
+            z-index: 70;
+        }
+
+        .over .item, .over #raft {
+            cursor: default;
+        }
+
+        @media (hover: hover) {
+            .item:hover, .item.dragging {
+                transform: translate(-50%, -50%) scale(1.1);
+            }
         }
 
         #cross-button {
             position: absolute;
-            bottom: 50px;
+            bottom: 24px;
             left: 50%;
             transform: translateX(-50%);
             z-index: 100;
@@ -237,19 +225,13 @@
     </style>
 </head>
 <body>
-<div id="mobile-warning">
-    <div id="mobile-warning-content">
-        <h2>Desktop Only</h2>
-        <p>This game is currently implemented for desktop and larger screens (iPad size and above). Mobile coming soon!</p>
-    </div>
-</div>
 <div id="game-container">
     <div id="instructions">
         <h2>River Crossing</h2>
         <p id="instruction-text">Get everyone across the river safely.
             The raft can only hold one at a time, so be careful who you leave behind!
             <br>
-            Load and unload the raft by clicking on someone (wolf, sheep, or cabbage)
+            Drag someone (wolf, sheep, or cabbage) on or off the raft, or just <span class="with-mouse">click</span><span class="with-finger">tap</span> on them.
 
         </p>
         <!--
@@ -258,12 +240,12 @@
             -->
     </div>
 
-    <div id="left-island" class="island"></div>
-    <div id="right-island" class="island"></div>
-
-    <div id="raft-container" class="left">
-        <div id="raft">
-            <div id="raft-item"></div>
+    <div id="stage">
+        <div id="scene">
+            <div id="raft"></div>
+            <img class="item" data-item="sheep" src="images/sheep.png" alt="sheep" draggable="false">
+            <img class="item" data-item="wolf" src="images/wolf.png" alt="wolf" draggable="false">
+            <img class="item" data-item="cabbage" src="images/cab.png" alt="cabbage" draggable="false">
         </div>
     </div>
 
@@ -289,86 +271,162 @@
         gameWon: false
     };
 
-    const itemImages = {
-        sheep: 'images/sheep.png',
-        wolf: 'images/wolf.png',
-        cabbage: 'images/cab.png'
+    const $ = id => document.getElementById(id);
+    const stage = $('stage'), scene = $('scene'), raft = $('raft'), crossButton = $('cross-button');
+    const items = {};
+    document.querySelectorAll('.item').forEach(el => items[el.dataset.item] = el);
+
+    // Places, in % of the painting
+    const PAINTING = { w: 1678, h: 1288 };
+    const SPOTS = {
+        left: { sheep: [31.5, 50], wolf: [39.5, 55], cabbage: [33, 66] },
+        right: { sheep: [62, 60], wolf: [75, 61], cabbage: [68.5, 69] }
     };
+    const RAFT = { left: 34, right: 67, y: 79 };
+    const ON_RAFT = -3;     // a passenger sits a little above the raft's middle
 
-    function renderIsland(islandId, items) {
-        const island = document.getElementById(islandId);
-        island.innerHTML = '';
-
-        items.forEach(item => {
-            const img = document.createElement('img');
-            img.src = itemImages[item];
-            img.className = 'item';
-            img.alt = item;
-            img.dataset.item = item;
-
-            if (!gameState.gameOver && !gameState.gameWon && !gameState.isAnimating) {
-                img.onclick = () => handleItemClick(item, islandId);
-            } else {
-                img.classList.add('disabled');
-            }
-
-            island.appendChild(img);
-        });
+    // Fill the stage with the painting, keeping the islands and the raft in view
+    function layout() {
+        const W = stage.clientWidth, H = stage.clientHeight;
+        // cover the stage (a hair more hides the painting's black edge); narrow screens zoom in
+        const scale = Math.max(1.015 * W / PAINTING.w, 1.015 * H / PAINTING.h,
+            Math.min(W / (0.6 * PAINTING.w), H / (0.76 * PAINTING.h)));
+        const w = PAINTING.w * scale, h = PAINTING.h * scale;
+        const middle = Math.max(0.5, 0.87 - H / h / 2);
+        const clamp = (v, min) => Math.min(0, Math.max(min, v));
+        scene.style.width = w + 'px';
+        scene.style.height = h + 'px';
+        scene.style.left = clamp(W / 2 - 0.51 * w, W - w) + 'px';
+        scene.style.top = clamp(H / 2 - middle * h, H - h) + 'px';
+        scene.style.setProperty('--item', Math.max(46, w * 0.055) + 'px');
     }
 
-    function handleItemClick(item, islandId) {
-        const isLeftIsland = islandId === 'left-island';
-        const currentIsland = isLeftIsland ? gameState.leftIsland : gameState.rightIsland;
-        const correctPosition = (isLeftIsland && gameState.raftPosition === 'left') ||
-            (!isLeftIsland && gameState.raftPosition === 'right');
+    function place(el, x, y) {
+        el.style.left = x + '%';
+        el.style.top = y + '%';
+    }
 
-        if (!correctPosition || gameState.raftContent || !currentIsland.includes(item)) {
-            return;
+    function render() {
+        const side = gameState.raftPosition;
+        place(raft, RAFT[side], RAFT.y);
+        for (const name in items) {
+            const aboard = gameState.raftContent === name;
+            items[name].classList.toggle('on-raft', aboard);
+            if (aboard) place(items[name], RAFT[side], RAFT.y + ON_RAFT);
+            else place(items[name], ...SPOTS[gameState.leftIsland.includes(name) ? 'left' : 'right'][name]);
         }
+        scene.classList.toggle('over', gameState.gameOver || gameState.gameWon);
+    }
 
-        // Load item onto raft
-        if (isLeftIsland) {
-            gameState.leftIsland = gameState.leftIsland.filter(i => i !== item);
-        } else {
-            gameState.rightIsland = gameState.rightIsland.filter(i => i !== item);
-        }
+    const busy = () => gameState.gameOver || gameState.gameWon || gameState.isAnimating;
+    const bank = () => gameState.raftPosition === 'left' ? 'leftIsland' : 'rightIsland';
+    const canBoard = name => !gameState.raftContent && gameState[bank()].includes(name);
 
-        gameState.raftContent = item;
+    function load(name) {
+        gameState[bank()] = gameState[bank()].filter(i => i !== name);
+        gameState.raftContent = name;
         updateGame();
     }
 
-    function handleRaftClick() {
-        if (gameState.gameOver || gameState.gameWon || gameState.isAnimating || !gameState.raftContent) {
-            return;
-        }
-
-        // Unload item from raft
-        if (gameState.raftPosition === 'left') {
-            gameState.leftIsland.push(gameState.raftContent);
-        } else {
-            gameState.rightIsland.push(gameState.raftContent);
-        }
-
+    function unload() {
+        gameState[bank()].push(gameState.raftContent);
         gameState.raftContent = null;
         updateGame();
     }
 
-    function crossRiver() {
-        if (gameState.gameOver || gameState.gameWon || gameState.isAnimating) {
-            return;
+    function tap(name) {
+        if (name && canBoard(name)) load(name);
+        else if (gameState.raftContent && (!name || gameState.raftContent === name)) unload();
+    }
+
+    // Dragging, the same for mouse and finger. A press that hardly moves is a tap.
+    // Animals go on and off the raft; the raft itself can be pulled across the river.
+    let drag = null;
+
+    const toPercent = e => {
+        const r = scene.getBoundingClientRect();
+        return [(e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100];
+    };
+
+    const nearRaft = ([x, y]) => Math.abs(x - RAFT[gameState.raftPosition]) < 11 && Math.abs(y - RAFT.y) < 11;
+
+    scene.addEventListener('pointerdown', e => {
+        const el = e.target.closest('.item, #raft');
+        if (!el || drag || busy() || e.button) return;
+        const [x, y] = toPercent(e);
+        drag = {
+            el, id: e.pointerId, name: el.dataset.item, moved: false,
+            startX: e.clientX, startY: e.clientY,
+            dx: parseFloat(el.style.left) - x, dy: parseFloat(el.style.top) - y
+        };
+        el.setPointerCapture(e.pointerId);
+    });
+
+    scene.addEventListener('pointermove', e => {
+        if (!drag || e.pointerId !== drag.id) return;
+        if (!drag.moved && Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) < 6) return;
+        drag.moved = true;
+        drag.el.classList.add('dragging');
+        const [px, py] = toPercent(e);
+        const x = px + drag.dx, y = py + drag.dy;
+        if (drag.name) {
+            drag.at = [x, y];
+            place(drag.el, x, y);
+            raft.classList.toggle('target', canBoard(drag.name) && nearRaft(drag.at));
+        } else {
+            drag.x = Math.min(RAFT.right, Math.max(RAFT.left, x));
+            place(raft, drag.x, RAFT.y);
+            const passenger = items[gameState.raftContent];
+            if (passenger) {
+                passenger.classList.add('dragging');
+                place(passenger, drag.x, RAFT.y + ON_RAFT);
+            }
         }
+    });
+
+    function endDrag(e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        const d = drag;
+        drag = null;
+        scene.querySelectorAll('.dragging').forEach(el => el.classList.remove('dragging'));
+        raft.classList.remove('target');
+        if (e.type === 'pointercancel') return render();
+        if (!d.moved) return tap(d.name);
+
+        if (d.name) {
+            if (canBoard(d.name) && nearRaft(d.at)) return load(d.name);
+            if (gameState.raftContent === d.name && !nearRaft(d.at)) {
+                // only onto the bank the raft is at
+                const side = d.at[0] < 50 ? 'left' : 'right';
+                if (side === gameState.raftPosition) return unload();
+            }
+        } else {
+            // a third of the way over is enough
+            const gone = Math.abs(d.x - RAFT[gameState.raftPosition]) / (RAFT.right - RAFT.left);
+            if (gone > 0.33) {
+                gameState.raftPosition = gameState.raftPosition === 'left' ? 'right' : 'left';
+                return updateGame();
+            }
+        }
+        render();
+    }
+
+    scene.addEventListener('pointerup', endDrag);
+    scene.addEventListener('pointercancel', endDrag);
+
+    function crossRiver() {
+        if (busy() || drag) return;
 
         gameState.isAnimating = true;
-        document.getElementById('cross-button').disabled = true;
-
-        const raftContainer = document.getElementById('raft-container');
-        raftContainer.classList.toggle('left');
-        raftContainer.classList.toggle('right');
+        crossButton.disabled = true;
+        scene.classList.add('crossing');
+        gameState.raftPosition = gameState.raftPosition === 'left' ? 'right' : 'left';
+        render();
 
         setTimeout(() => {
-            gameState.raftPosition = gameState.raftPosition === 'left' ? 'right' : 'left';
+            scene.classList.remove('crossing');
             gameState.isAnimating = false;
-            document.getElementById('cross-button').disabled = false;
+            crossButton.disabled = false;
             updateGame();
         }, 1500);
     }
@@ -385,7 +443,6 @@
 
         // Check lose conditions on both islands
         // Items are only in danger when left ALONE together (not all 3 present)
-        const checkIsland = gameState.raftPosition === 'left' ? gameState.leftIsland : gameState.rightIsland;
         const otherIsland = gameState.raftPosition === 'left' ? gameState.rightIsland : gameState.leftIsland;
 
         // Check the island where the raft is NOT present
@@ -413,17 +470,8 @@
     }
 
     function updateGame() {
-        renderIsland('left-island', gameState.leftIsland);
-        renderIsland('right-island', gameState.rightIsland);
-
-        const raftItem = document.getElementById('raft-item');
-        if (gameState.raftContent) {
-            raftItem.style.backgroundImage = `url('${itemImages[gameState.raftContent]}')`;
-        } else {
-            raftItem.style.backgroundImage = 'none';
-        }
-
         checkGameState();
+        render();
     }
 
     function resetGame() {
@@ -435,9 +483,6 @@
         gameState.gameOver = false;
         gameState.gameWon = false;
 
-        const raftContainer = document.getElementById('raft-container');
-        raftContainer.className = 'left';
-
         document.getElementById('game-over-overlay').classList.remove('show');
         document.getElementById('cross-button').disabled = false;
 
@@ -445,11 +490,13 @@
     }
 
     // Event listeners
-    document.getElementById('raft').addEventListener('click', handleRaftClick);
     document.getElementById('cross-button').addEventListener('click', crossRiver);
     document.getElementById('restart-button').addEventListener('click', resetGame);
 
+    new ResizeObserver(layout).observe(stage);
+
     // Initialize game
+    layout();
     updateGame();
 </script>
 </body>

@@ -52,8 +52,8 @@ body.admin-mode .admin-only { display: inline-flex; }
 
 /* Admin edit controls inside the My Links tree (hub.js treeAdmBtns / treeAddBtn): small ✎ ✕ after each
    section, sub-section and link, and a "+ section / + sub-section / + link" line under each list. */
-.res-tree-hub .tree-adm { gap: 3px; margin-left: 6px; vertical-align: middle; }
-.res-tree-hub .tree-adm .adm-btn { font-size: 11px; padding: 0 4px; }
+:is(.res-tree-hub, .hub-tab-block) .tree-adm { gap: 3px; margin-left: 6px; vertical-align: middle; }
+:is(.res-tree-hub, .hub-tab-block) .tree-adm .adm-btn { font-size: 11px; padding: 0 4px; }
 .res-tree-hub .res-row { display: flex; align-items: center; }
 .res-tree-hub .res-row .res-link { flex: 1; min-width: 0; }
 .adm-text-add {
@@ -67,19 +67,19 @@ body.admin-mode .adm-text-add.admin-only { display: block; }
 
 /* Pictures in the tree: a section's / sub-section's own picture above its links, the admin's "✎ picture"
    button over the page picture, and the picture row in the tree's edit window. */
-.res-tree-hub .res-node-image { margin: 0 0 12px; max-width: 320px; }
-.res-tree-hub .res-node-image img { display: block; width: 100%; max-height: 180px; object-fit: cover; border-radius: 2px; }
+:is(.res-tree-hub, .hub-tab-block) .res-node-image { margin: 0 0 12px; max-width: 320px; }
+:is(.res-tree-hub, .hub-tab-block) .res-node-image img { display: block; width: 100%; max-height: 180px; object-fit: cover; border-radius: 2px; }
 .res-tree-hub .res-intro-image { position: relative; }
-.res-tree-hub .res-image-edit { position: absolute; right: 8px; bottom: 8px; background: rgba(255,255,255,0.9); }
+:is(.res-tree-hub, .hub-tab-block) .res-image-edit { position: absolute; right: 8px; bottom: 8px; background: rgba(255,255,255,0.9); }
 .tree-image-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .tree-image-row #tree-image-preview { width: 64px; height: 48px; object-fit: cover; border: 1px solid #ddd; border-radius: 2px; }
 .tree-image-row .tree-image-btn { display: inline-block; margin: 0; font-size: 14px; color: #999; cursor: pointer; }
 #tree-image-status { font-size: 12px; color: #999; }
 
 /* Drag & drop in the tree (admin): what's being dragged fades, and whatever it would drop into gets a green outline */
-body.admin-mode .res-tree-hub [draggable="true"] { cursor: grab; }
-.res-tree-hub .tree-dragging { opacity: 0.4; }
-.res-tree-hub .tree-drop-over { outline: 2px dashed #4caf50; outline-offset: 2px; background: rgba(76,175,80,0.08); border-radius: 2px; }
+body.admin-mode :is(.res-tree-hub, .hub-pics) [draggable="true"] { cursor: grab; }
+:is(.res-tree-hub, .hub-pics) .tree-dragging { opacity: 0.4; }
+:is(.res-tree-hub, .hub-pics) .tree-drop-over { outline: 2px dashed #4caf50; outline-offset: 2px; background: rgba(76,175,80,0.08); border-radius: 2px; }
 
 .section-header-row {
   display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
@@ -703,3 +703,15 @@ a.hub-res-name:hover { color: #45a049; text-decoration: underline; }
 .archive-title { margin: 44px 0 14px; padding-bottom: 8px; border-bottom: 1px solid #bcbcbc; font-size: 26px; font-weight: 300; color: #555; scroll-margin-top: 95px; }
 .archive-box .hub-tabs { margin-top: 0; }
 #hub-bottom .hub-bottom-row { margin-top: 34px; }
+
+/* Admin in the tabs (hub.js): ✎ ✕ after each row, and "+ picture" over each of the Archive's pictures */
+body.admin-mode .hub-col .res-row { display: flex; align-items: center; }
+body.admin-mode .hub-col .res-row > a { flex: 1; min-width: 0 !important; }
+.hub-tab-block .tree-adm { flex: none; }
+.hub-res .tree-adm { margin: 6px 0 0; }
+.hub-pic-btn { position: absolute; top: 8px; right: 8px; background: rgba(255, 255, 255, 0.9); }
+.hub-pic-btn:hover { background: #fff; color: #45a049; }
+.res-modal-box .tree-cover-row { font-size: 14px; color: #777; cursor: pointer; }
+.res-modal-box .tree-cover-row input { width: auto; margin: 0 6px 0 0; vertical-align: middle; }
+@media (min-width: 769px) { body.admin-mode .hub-pics .hub-body { grid-template-columns: 300px minmax(0, 1fr); } }
+@media (hover: none) { .hub-tab-block .tree-adm .adm-btn, .hub-pic-btn { font-size: 14px !important; padding: 5px 9px !important; } }

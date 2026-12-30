@@ -1,60 +1,73 @@
-/* Mobile Compatibility Notice */
+/* River Crossing on phones, tablets and touch screens (the page's own styles are for desktop).
+   The html before each id outranks the page's <style>, which comes after this file. */
 
-/* Hide mobile warning by default */
-#mobile-warning {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.9);
-    z-index: 9999;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+.with-finger { display: none; }
+
+@media (hover: none) {
+    .with-mouse { display: none; }
+    .with-finger { display: inline; }
 }
 
-#mobile-warning-content {
-    background: #fafafa;
-    padding: 36px 30px;
-    border: 1px solid #ccc;
-    border-radius: 3px;
-    text-align: center;
-    max-width: 400px;
-}
+/* Upright: instructions, the painting, then the button, one under the other */
+@media (orientation: portrait) {
+    html body { background: #f5f5f5; }
 
-#mobile-warning-content h2 {
-    color: #666;
-    margin-bottom: 15px;
-    font-size: 24px;
-    font-weight: 400;
-}
-
-#mobile-warning-content p {
-    color: #555;
-    font-size: 16px;
-    line-height: 1.5;
-}
-
-/* Show warning on tablets and smaller */
-@media screen and (max-width: 1024px) {
-    #mobile-warning {
+    html #game-container {
         display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: max(14px, env(safe-area-inset-top)) 0 max(16px, env(safe-area-inset-bottom));
     }
 
-    #game-container {
-        filter: blur(5px);
+    html #instructions,
+    html #cross-button {
+        position: static;
+        transform: none;
+        flex: none;
+    }
+
+    html #instructions {
+        width: calc(100% - 28px);
+        max-width: 600px;
+        padding: 12px 16px;
+    }
+
+    html #instructions h2 { font-size: 19px; margin-bottom: 8px; padding-bottom: 6px; }
+    html #instructions p { font-size: 15px; line-height: 1.4; }
+
+    html #stage {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        flex: 1 1 0;
+        min-height: 0;
+        max-height: 136vw;
+    }
+
+    html #cross-button { padding: 14px 30px; }
+}
+
+/* A phone on its side: little height, so a slim strip and the button in the corner */
+@media (orientation: landscape) and (max-height: 500px) {
+    html #instructions { top: 8px; padding: 7px 14px; width: 620px; max-width: 74vw; }
+    html #instructions h2, html #instructions br { display: none; }
+    html #instructions p { font-size: 13px; line-height: 1.35; }
+
+    html #cross-button {
+        left: auto;
+        right: max(10px, env(safe-area-inset-right));
+        bottom: 12px;
+        transform: none;
+        padding: 13px 14px;
+        font-size: 13px;
     }
 }
 
-/* Specifically for very small screens */
-@media screen and (max-width: 768px) {
-    #mobile-warning-content h2 {
-        font-size: 20px;
-    }
-
-    #mobile-warning-content p {
-        font-size: 14px;
-    }
+@media (max-width: 600px), (max-height: 500px) {
+    html #game-over-content { padding: 22px 24px; max-width: 88vw; }
+    html #game-over-image { max-width: min(240px, 60vw); max-height: 38vh; margin-bottom: 10px; }
+    html .message { font-size: 19px; }
+    html #restart-button { padding: 13px 24px; }
 }

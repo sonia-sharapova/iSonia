@@ -213,7 +213,8 @@ function selectHubAll() { hubAll = !hubAll; hubHash(hubTab); render(); }
 // a tab's picture, title and description (its hub section's picture; its own intro, else the section's)
 function tabInfo(t) {
   const sec = sections.find(s => s.id === t.sec) || {};
-  return { title: t.title, intro: t.intro || sec.intro || '', image: t.image || sec.image || '' };
+  const own = (sec.tabs || {})[t.hash] || {};   // set by the admin, per tab
+  return { title: t.title, intro: own.intro ?? (t.intro || sec.intro || ''), image: own.image ?? (t.image || sec.image || '') };
 }
 function tabPicture(info) {
   return info.image ? `<img src="${esc(info.image)}" alt="${esc(info.title)}">` : TREE_PLACEHOLDER;
@@ -244,7 +245,7 @@ function allGroups() {
       const tree = loose.concat(p.topics.map(tp => ({ name: tp.name, items: [], children: p.folders.filter(f => f.topic === tp.name).map(folder) })));
       return { title: p.title, href: `${t.dir}/${p.slug}.html`, image: p.intro.image, desc: p.intro.description, tree };
     });
-    return { title: t.title, intro: t.intro || sec.intro || '', pages };
+    return { title: t.title, intro: tabInfo(t).intro, pages };
   });
   useTree(keep);
   return out;
@@ -347,8 +348,11 @@ function renderTabColumn() {
     const head = showGroups && e.group !== group ? `<div class="hub-subgroup">${esc(e.group)}</div>` : '';
     group = e.group;
     const extra = pics ? { pre: thumb(entryImage(page, e)), post: `<span class="hub-count">${entryCount(page, e)}</span>` } : null;
-    return head + `<div class="res-row">${btn('hub-entry', on, `selectSubTab(${i})`, e.label, extra)}</div>${on ? children(page, e) : ''}`;
-  }).join('') + treeAddBtn('+ page', `openItemModal('${TREE.sec}',null)`);
+    const own = TREE.sectionTabs && e.section >= 0;   // the entry is a section: edit, delete and drag it right here
+    const adm = own ? treeAdmBtns(`openTreeModal('section',${e.section},null,null,'${e.page}')`, `deleteTreeNode('section',${e.section},null,null,'${e.page}')`) : '';
+    return head + `<div class="res-row"${own ? treeDnd('section:' + e.section, true, e.page) : ''}>${btn('hub-entry', on, `selectSubTab(${i})`, e.label, extra)}${adm}</div>${on ? children(page, e) : ''}`;
+  }).join('') + (TREE.sectionTabs && entries.length ? treeAddBtn('+ section', `openTreeModal('section',null,null,null,'${entries[entries.length - 1].page}')`)
+    : treeAddBtn('+ page', `openItemModal('${TREE.sec}',null)`));
 }
 
 // The right column once an entry is open: the open section's (or sub-section's) resources
@@ -361,7 +365,9 @@ function renderTabMain() {
   const topic = page.topics[treeSelTopic];
   const hash = (topic ? slugify(topic.name) + '/' : '') + slugify(f.name) + (sel ? '/' + slugify(sel.name) : '');
   return `<div class="hub-res-col">
-      <div class="res-head hub-res-head"${treeDnd(sel ? `sub:${treeSelSection}:${treeSelSub}` : `section:${treeSelSection}`, false)}><h2 class="res-section-title">${esc(target.name)}</h2>${treeOpenLink(`${TREE.dir}/${page.slug}.html#${hash}`, target.name)}</div>
+      <div class="res-head hub-res-head"${treeDnd(sel ? `sub:${treeSelSection}:${treeSelSub}` : `section:${treeSelSection}`, false)}><h2 class="res-section-title">${esc(target.name)}</h2>${treeOpenLink(`${TREE.dir}/${page.slug}.html#${hash}`, target.name)}
+        ${TREE.sectionTabs ? (sel ? treeAdmBtns(`openTreeModal('sub',${treeSelSection},${treeSelSub})`, `deleteTreeNode('sub',${treeSelSection},${treeSelSub})`)
+          : treeAdmBtns(`openTreeModal('section',${treeSelSection})`, `deleteTreeNode('section',${treeSelSection})`)) : ''}</div>
       ${target.description ? `<p class="hub-desc">${esc(target.description)}</p>` : ''}
       ${treeNodeImage(target)}
       ${treeResourceList(target.items, treeSelSection, sel ? treeSelSub : -1)}
@@ -390,6 +396,7 @@ function treeResourceList(items, fi, si) {
     const cover = it.image && it.alt === 'cover';
     return `<li class="hub-res${pic ? ' has-img' : ''}${cover ? ' is-cover' : ''}"${treeDnd(`link:${fi}:${si}:${ii}`, true)}>
         ${pic ? `<a class="hub-res-img" href="${esc(urls[0] || '#')}"${target(urls[0] || '')} tabindex="-1">${it.image ? `<img src="${esc(it.image)}" alt="${esc(it.alt || '')}" loading="lazy">` : ''}</a>` : ''}
+        ${TREE.pictures ? `<button class="adm-btn adm-edit admin-only hub-pic-btn" onclick="quickPicture(${fi},${si},${ii})">${it.image ? '✎' : '+'} picture</button>` : ''}
         ${name}
         ${it.description ? `<p class="hub-res-note">${esc(it.description)}</p>` : ''}
         ${urls.length ? `<div class="hub-res-urls">${urls.map(u => `<a href="${esc(u)}"${target(u)}>${esc(linkHost(u))}</a>`).join('')}</div>` : ''}
@@ -902,7 +909,7 @@ function treeNodeImage(node) {
 }
 
 function treeEditTarget(e) {
-  const page = treeData[treeSelPage];
+  const page = treeData[e.page || treeSelPage];
   if (e.kind === 'page') return page.intro;
   if (e.kind === 'topic') return e.fi === null ? null : page.topics[e.fi];
   const f = page.folders[e.fi];
@@ -912,15 +919,18 @@ function treeEditTarget(e) {
   return e.ii === null ? null : list[e.ii];
 }
 
-function openTreeModal(kind, fi, si, ii) {
-  treeEdit = { kind, fi, si: si === undefined ? null : si, ii: ii === undefined ? null : ii };
+function openTreeModal(kind, fi, si, ii, slug) {
+  treeEdit = { kind, page: slug || treeSelPage, fi, si: si === undefined ? null : si, ii: ii === undefined ? null : ii };
   const hubSec = kind === 'hubsec' && sections.find(s => s.id === TREE.sec);
-  const cur = hubSec ? { name: hubSec.title, image: hubSec.image || '', description: hubSec.intro || '' } : treeEditTarget(treeEdit);
+  const tab = hubSec && TREE.hash ? tabInfo(TREE) : null;
+  const cur = tab ? { name: tab.title, image: tab.image, description: tab.intro }
+    : hubSec ? { name: hubSec.title, image: hubSec.image || '', description: hubSec.intro || '' } : treeEditTarget(treeEdit);
   const noun = { page: 'Page picture', topic: 'Topic', section: 'Section', sub: 'Sub-section', link: 'Link' }[kind];
   document.getElementById('tree-modal-title').textContent = kind === 'page' ? treeData[treeSelPage].title + ': picture & description'
-    : hubSec ? hubSec.title + ': picture & description' : (cur ? 'Edit ' : 'Add ') + noun;
+    : hubSec ? cur.name + ': picture & description' : (cur ? 'Edit ' : 'Add ') + noun;
   document.getElementById('tree-name').value = cur && kind !== 'page' ? cur.name : '';
   document.getElementById('tree-image').value = cur ? cur.image || '' : '';
+  document.getElementById('tree-cover').checked = !!cur && cur.alt === 'cover';
   document.getElementById('tree-more').value = cur && kind === 'link' ? (cur.links || []).slice(1).join('\n') : '';
   document.getElementById('tree-image-status').textContent = '';
   showTreeImagePreview();
@@ -943,13 +953,15 @@ async function saveTreeModal() {
   const e = treeEdit;
   if (e.kind === 'hubsec') {   // a hub section's picture + description live in data/resources.json
     const sec = sections.find(s => s.id === TREE.sec);
-    sec.intro = description; sec.image = image;
-    await persist();
+    if (TREE.hash) (sec.tabs = sec.tabs || {})[TREE.hash] = { image, intro: description };   // this tab's own
+    else { sec.intro = description; sec.image = image; }
+    if (!await persist()) return;
     closeTreeModal(); render();
     return;
   }
   if (!name && e.kind !== 'page') { alert('Name is required.'); return; }
-  const page = treeData[treeSelPage];
+  const page = treeData[e.page];
+  const cover = document.getElementById('tree-cover').checked;
   const cur = treeEditTarget(e);
   {
     // the picture is set on whatever's being saved — the new node gets it below, an existing one right here
@@ -963,23 +975,24 @@ async function saveTreeModal() {
     cur.name = name; cur.description = description;
   } else if (cur) {
     cur.name = name; cur.description = description;
-    if (e.kind === 'link') { cur.link = link; cur.links = [link].concat(more); }
+    if (e.kind === 'link') { cur.link = link; cur.links = [link].concat(more); cur.alt = image && cover ? 'cover' : cur.alt === 'cover' ? '' : cur.alt; }
   } else if (e.kind === 'topic') {
     page.topics.push({ name, description, image, alt: '' });
   } else if (e.kind === 'section') {
     const topic = page.topics[treeSelTopic];
     page.folders.push({ name, description, image, alt: '', topic: topic ? topic.name : '', subfolders: [], items: [] });
+    if (TREE.sectionTabs) { treeSelPage = page.slug; treeSelTopic = -1; treeSelSection = page.folders.length - 1; treeSelSub = -1; }   // open it
   } else if (e.kind === 'sub') {
     page.folders[e.fi].subfolders.push({ name, description, image, alt: '', items: [] });
   } else {
     const f = page.folders[e.fi];
-    (e.si >= 0 ? f.subfolders[e.si].items : f.items).push({ name, description, link, links: [link].concat(more), image, alt: '' });
+    (e.si >= 0 ? f.subfolders[e.si].items : f.items).push({ name, description, link, links: [link].concat(more), image, alt: image && cover ? 'cover' : '' });
   }
   if (await persistTree(page)) { closeTreeModal(); render(); }
 }
 
-async function deleteTreeNode(kind, fi, si, ii) {
-  const page = treeData[treeSelPage];
+async function deleteTreeNode(kind, fi, si, ii, slug) {
+  const page = treeData[slug || treeSelPage];
   if (kind === 'topic') {
     const t = page.topics[fi];
     if (!confirm(`Delete the topic "${t.name}" with all its sections and links?`)) return;
@@ -994,7 +1007,8 @@ async function deleteTreeNode(kind, fi, si, ii) {
   if (kind === 'section') {
     if (!confirm(`Delete the section "${f.name}" and all its links?`)) return;
     page.folders.splice(fi, 1);
-    if (treeSelSection === fi) { treeSelSection = -1; treeSelSub = -1; }
+    if (page.slug !== treeSelPage) { /* nothing of this page is open */ }
+    else if (treeSelSection === fi) { treeSelSection = -1; treeSelSub = -1; if (TREE.sectionTabs) treeSelPage = null; }
     else if (treeSelSection > fi) treeSelSection--;
   } else if (kind === 'sub') {
     if (!confirm(`Delete the sub-section "${f.subfolders[si].name}" and all its links?`)) return;
@@ -1024,16 +1038,22 @@ async function persistTree(page) {
 
 // ── Admin: drag & drop, Finder style — dropping something ON an item moves it INTO that item ──
 //   link        → section / sub-section: moves into it;  → another link: moves just before it
+//                 (a link or sub-section dragged down its own list lands after the one it's dropped on)
 //   sub-section → section: moves into it;  → another sub-section: moves just before it;  → topic: becomes a section there
 //   section     → topic: moves to that topic;  → another section: becomes its sub-section (only when it has none
-//                 of its own — the markdown only goes two levels deep)
+//                 of its own — the markdown only goes two levels deep). In a tab whose entries are sections (the
+//                 Archive's), it takes that section's place in the list instead
 // Rows carry data-node="kind:indices" (treeDnd); moves stay within the open page and save it like any other edit.
-function treeDnd(node, draggable) {
+function treeDnd(node, draggable, slug) {
   if (!isAdmin) return '';
-  return ` data-node="${node}"` + (draggable ? ' draggable="true"' : '');
+  return ` data-node="${node}"` + (slug ? ` data-page="${slug}"` : '') + (draggable ? ' draggable="true"' : '');
 }
 
-let treeDragNode = null;
+let treeDragNode = null;   // { kind, fi, si, ii } + the tree and page it was picked up in: a move stays inside both
+const DND_NODE = ':is(.res-tree-hub, .hub-pics) [data-node]';
+function dragNode(el) {
+  return { ...parseNode(el.dataset.node), tree: TREE, page: el.dataset.page || treeSelPage };
+}
 
 function parseNode(str) {
   const [kind, ...n] = str.split(':');
@@ -1043,6 +1063,7 @@ function parseNode(str) {
 
 // Can `src` be dropped on `dst`? (a quick check for the drag highlight; moveTreeNode does the work)
 function treeCanDrop(src, dst) {
+  if (src.tree !== dst.tree || src.page !== dst.page) return false;
   if (src.kind === 'link') {
     if (dst.kind === 'section' || dst.kind === 'sub') return !(dst.kind === 'section' ? src.si === -1 && src.fi === dst.fi : src.fi === dst.fi && src.si === dst.si);
     if (dst.kind === 'link') return !(src.fi === dst.fi && src.si === dst.si && src.ii === dst.ii);
@@ -1058,20 +1079,25 @@ function treeCanDrop(src, dst) {
 }
 
 async function moveTreeNode(src, dst) {
-  const page = treeData[treeSelPage];
-  const selF = page.folders[treeSelSection];
+  const page = treeData[src.page];
+  const open = src.page === treeSelPage;
+  const selF = open ? page.folders[treeSelSection] : null;
   const selS = selF ? selF.subfolders[treeSelSub] : null;
   const listOf = (fi, si) => si >= 0 ? page.folders[fi].subfolders[si].items : page.folders[fi].items;
   const take = (arr, obj) => arr.splice(arr.indexOf(obj), 1)[0];
+  // put obj where `at` is: before it, or after it when it was dragged down the same list (so it can go last)
+  const putAt = (from, to, obj, at) => {
+    const down = from === to && from.indexOf(obj) < to.indexOf(at);
+    take(from, obj);
+    to.splice(to.indexOf(at) + (down ? 1 : 0), 0, obj);
+  };
 
   if (src.kind === 'link') {
     const fromList = listOf(src.fi, src.si);
     const item = fromList[src.ii];
     if (dst.kind === 'link') {
       const toList = listOf(dst.fi, dst.si);
-      const before = toList[dst.ii];
-      take(fromList, item);
-      toList.splice(toList.indexOf(before), 0, item);
+      putAt(fromList, toList, item, toList[dst.ii]);
     } else {
       take(fromList, item);
       (dst.kind === 'sub' ? page.folders[dst.fi].subfolders[dst.si].items : page.folders[dst.fi].items).push(item);
@@ -1085,9 +1111,7 @@ async function moveTreeNode(src, dst) {
       to.subfolders.push(sub);
     } else if (dst.kind === 'sub') {
       const to = page.folders[dst.fi];
-      const before = to.subfolders[dst.si];
-      take(from.subfolders, sub);
-      to.subfolders.splice(to.subfolders.indexOf(before), 0, sub);
+      putAt(from.subfolders, to.subfolders, sub, to.subfolders[dst.si]);
     } else {
       take(from.subfolders, sub);
       page.folders.push({ name: sub.name, description: sub.description, image: sub.image, alt: sub.alt,
@@ -1099,6 +1123,8 @@ async function moveTreeNode(src, dst) {
       take(page.folders, f);
       f.topic = page.topics[dst.fi].name;
       page.folders.push(f);
+    } else if (TREE.sectionTabs) {   // a tab's own list of sections: dragging one reorders them
+      putAt(page.folders, page.folders, f, page.folders[dst.fi]);
     } else {
       if (f.subfolders.length) { alert(`"${f.name}" has sub-sections of its own, so it can't go inside another section. Move its sub-sections out first.`); return; }
       const to = page.folders[dst.fi];
@@ -1107,6 +1133,7 @@ async function moveTreeNode(src, dst) {
     }
   }
 
+  if (!open) { await persistTree(page); render(); return; }
   // keep the same section / sub-section open wherever it ended up (or close it if it's no longer one)
   treeSelSection = selF ? page.folders.indexOf(selF) : -1;
   treeSelSub = treeSelSection >= 0 && selS ? page.folders[treeSelSection].subfolders.indexOf(selS) : -1;
@@ -1123,9 +1150,9 @@ function clearDropHighlight() {
   document.querySelectorAll('.tree-drop-over').forEach(el => el.classList.remove('tree-drop-over'));
 }
 document.addEventListener('dragstart', e => {
-  const el = e.target.closest && e.target.closest('.res-tree-hub [data-node][draggable="true"]');
+  const el = e.target.closest && e.target.closest(DND_NODE + '[draggable="true"]');
   if (!el) return;
-  treeDragNode = parseNode(el.dataset.node);
+  treeDragNode = dragNode(el);
   e.dataTransfer.effectAllowed = 'move';
   e.dataTransfer.setData('text/plain', el.dataset.node);
   el.classList.add('tree-dragging');
@@ -1137,20 +1164,20 @@ document.addEventListener('dragend', () => {
 });
 document.addEventListener('dragover', e => {
   if (!treeDragNode) return;
-  const el = e.target.closest && e.target.closest('.res-tree-hub [data-node]');
-  if (!el || !treeCanDrop(treeDragNode, parseNode(el.dataset.node))) { clearDropHighlight(); return; }
+  const el = e.target.closest && e.target.closest(DND_NODE);
+  if (!el || !treeCanDrop(treeDragNode, dragNode(el))) { clearDropHighlight(); return; }
   e.preventDefault();
   e.dataTransfer.dropEffect = 'move';
   if (!el.classList.contains('tree-drop-over')) { clearDropHighlight(); el.classList.add('tree-drop-over'); }
 });
 document.addEventListener('drop', e => {
   if (!treeDragNode) return;
-  const el = e.target.closest && e.target.closest('.res-tree-hub [data-node]');
+  const el = e.target.closest && e.target.closest(DND_NODE);
   const src = treeDragNode;
   treeDragNode = null;
   clearDropHighlight();
   if (!el) return;
-  const dst = parseNode(el.dataset.node);
+  const dst = dragNode(el);
   if (!treeCanDrop(src, dst)) return;
   e.preventDefault();
   moveTreeNode(src, dst);
@@ -1292,19 +1319,44 @@ function showTreeImagePreview() {
   img.style.display = src ? '' : 'none';
   if (src) img.src = src;
 }
+const PICTURE_TYPES = 'image/jpeg,image/png,image/webp,image/gif';   // what upload-image.php takes (a phone converts to these)
+async function uploadPicture(file) {
+  const fd = new FormData(); fd.append('image', file); fd.append('type', 'resources');
+  let up;
+  try { up = await fetch('../admin/upload-image.php', { method: 'POST', body: fd }).then(r => r.json()); }
+  catch (e) { throw new Error('Upload failed (network).'); }
+  if (!up.success) throw new Error('Upload failed: ' + (up.error || 'unknown error'));
+  return up.display || up.path;
+}
 async function uploadTreeImage(input) {
   const file = input.files[0]; input.value = '';
   if (!file) return;
   const status = document.getElementById('tree-image-status');
   status.textContent = 'Uploading…';
-  const fd = new FormData(); fd.append('image', file); fd.append('type', 'resources');
   try {
-    const up = await fetch('../admin/upload-image.php', { method: 'POST', body: fd }).then(r => r.json());
-    if (!up.success) { status.textContent = 'Upload failed: ' + (up.error || 'unknown error'); return; }
-    document.getElementById('tree-image').value = up.display || up.path;
+    document.getElementById('tree-image').value = await uploadPicture(file);
     showTreeImagePreview();
     status.textContent = 'Uploaded — press Save.';
-  } catch (e) { status.textContent = 'Upload failed (network).'; }
+  } catch (e) { status.textContent = e.message; }
+}
+// a resource's "+ picture" button: choose a file and it is uploaded and saved in one go
+function quickPicture(fi, si, ii) {
+  const tree = TREES.indexOf(TREE), page = treeData[treeSelPage], btn = event.currentTarget;
+  const item = (si >= 0 ? page.folders[fi].subfolders[si].items : page.folders[fi].items)[ii];
+  const input = document.createElement('input');
+  input.type = 'file'; input.accept = PICTURE_TYPES;
+  input.onchange = async () => {
+    if (!input.files[0]) return;
+    const before = item.image;
+    btn.textContent = 'Uploading…'; btn.disabled = true;
+    try {
+      item.image = await uploadPicture(input.files[0]);
+      useTree(tree);
+      if (!await persistTree(page)) item.image = before;
+    } catch (e) { alert(e.message); }
+    render();
+  };
+  input.click();
 }
 function removeTreeImage() {
   document.getElementById('tree-image').value = '';
@@ -1330,10 +1382,11 @@ function injectTreeModal() {
       <div class="tree-image-only tree-image-row">
         <img id="tree-image-preview" alt="">
         <input type="hidden" id="tree-image">
-        <label class="res-modal-cancel tree-image-btn">Upload…<input type="file" accept="image/*" hidden onchange="uploadTreeImage(this)"></label>
+        <label class="res-modal-cancel tree-image-btn">Upload…<input type="file" accept="${PICTURE_TYPES}" hidden onchange="uploadTreeImage(this)"></label>
         <button type="button" class="res-modal-cancel" onclick="removeTreeImage()">Remove</button>
         <span id="tree-image-status"></span>
       </div>
+      <label class="tree-link-only tree-cover-row"><input type="checkbox" id="tree-cover"> Show as a book or magazine cover (tall)</label>
       <div class="res-modal-actions">
         <button class="res-modal-save" onclick="saveTreeModal()">Save</button>
         <button class="res-modal-cancel" onclick="closeTreeModal()">Cancel</button>
@@ -1492,7 +1545,8 @@ async function persist() {
       body: JSON.stringify(sections)
     }).then(r => r.json());
     if (!res.success) alert('Save error: ' + (res.error||'unknown'));
-  } catch(e) { alert('Network error — changes not saved.'); }
+    return !!res.success;
+  } catch(e) { alert('Network error — changes not saved.'); return false; }
 }
 
 init();
