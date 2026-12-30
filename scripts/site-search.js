@@ -1,15 +1,15 @@
 // Site search: [ search 🔍 ] at the end of the board list, where the admin link was (that moves to after
 // [github][linkedin][about]) — same font and size as the board's links, grey while idle. Loaded by nav-menu.js, so every page with the board bar gets it.
 // The index is built the first time the box is focused, all client-side: the site's main pages, blog posts
-// (data/posts.json), the media collections (data/*.json) and every link in the Resources / Archive / Guides
+// (data/posts.json), the media collections (data/*.json) and every link in the Resources / Guides
 // trees (their markdown, read the same way hub.js does — markdown/ first, then seed/). Typing shows a small
 // preview of the best matches under the box; Enter opens the highlighted one. The board bar is hidden on phones
 // (mobile.css), so this is desktop only.
 (function () {
     const PAGES = [
         ['Home', '/index.html'],
-        ['Portfolio', '/creations/projects.html'],
-        ['Interactive Projects', '/creations/interactive.html'],
+        ['Portfolio', '/navigation/portfolio.html'],
+        ['Projects', '/creations/projects.html'],
         ['Games', '/creations/games.html'],
         ['Resume', '/navigation/portfolio/resume.html'],
         ['Cardiac Imaging', '/navigation/portfolio/imaging.html'],
@@ -17,24 +17,28 @@
         ['Neural Network in C', '/navigation/portfolio/nn.html'],
         ['ThinkPad Customizations', '/navigation/portfolio/os.html'],
         ['Web Design', '/navigation/portfolio/web.html'],
-        ['Lessons (by me)', '/navigation/learning/all.html'],
+        ['Graphic Design', '/navigation/resources/design.html'],
+        ['References and Guides', '/navigation/learning/all.html'],
+        ['Casual Terrorist Games', '/creations/casual-games.html'],
         ['Resources', '/navigation/resources.html'],
         ['Technology Resources', '/navigation/resources.html#tech'],
         ['Educational Resources', '/navigation/resources.html#educational'],
         ['General Resources', '/navigation/resources.html#general'],
-        ['Archive', '/navigation/archive.html'],
+        ['Media Resources', '/navigation/resources.html#media'],
+        ['Archives', '/navigation/resources.html#archives'],
+        ['Collections', '/navigation/resources.html#collections'],
         ['About', '/navigation/about.html'],
         ['Writing', '/creations/blogs.html'],
         ['Photography', '/photos.html'],
-        ['Art', '/creations/art.html'],
-        ['My Media', '/personal/archives.html'],
-        ['Physical Collections', '/personal/physical-collections.html'],
-        ['Movies', '/personal/movies.html'],
-        ['Music', '/personal/music.html'],
-        ['Books', '/personal/books.html'],
-        ['Anime', '/personal/anime.html'],
-        ['Electronics', '/personal/electronics.html'],
-        ['Pokémon Cards', '/personal/cards.html'],
+        ['My Creations (Art)', '/creations/art.html'],
+        ['Personal Collections', '/navigation/about.html#libraries'],
+        ['My Media Shelf', '/personal/media.html'],
+        ['Special Movies', '/personal/movies.html'],
+        ['Favourite Sounds (Music)', '/personal/music.html'],
+        ['My Bookshelf', '/personal/books.html'],
+        ['My Anime List', '/personal/anime.html'],
+        ['My Electronics', '/personal/electronics.html'],
+        ['My Pokémon Card Collection', '/personal/cards.html'],
         ['Ghost Lines', '/projects/camera/ghostLines.html'],
         ['ASCII Cam', '/projects/camera/ascii_cam.html'],
         ['Draw ASCII Art', '/projects/camera/drawASCII.html'],
@@ -44,18 +48,18 @@
         ['Synthesizer', '/projects/synth.html'],
         ['Plotting Bezier Curves', '/projects/bezier.html'],
         ['River Crossing', '/game/riverPass/riverPass.html'],
-        ['Break Glass', '/game/shatter/shatter.html']
+        ['Flowers 4 U (break glass)', '/game/shatter/shatter.html']
     ];
     // collection data files → the page that shows them, and the field shown after the title
     const COLLECTIONS = [
-        ['books', 'Books', '/personal/books.html', 'author'],
-        ['movies', 'Movies', '/personal/movies.html', 'director'],
-        ['music', 'Music', '/personal/music.html', 'artist'],
-        ['anime', 'Anime', '/personal/anime.html', 'director'],
-        ['electronics', 'Electronics', '/personal/electronics.html', '']
+        ['books', 'My Bookshelf', '/personal/books.html', 'author'],
+        ['movies', 'Special Movies', '/personal/movies.html', 'director'],
+        ['music', 'Favourite Sounds', '/personal/music.html', 'artist'],
+        ['anime', 'My Anime List', '/personal/anime.html', 'director'],
+        ['electronics', 'My Electronics', '/personal/electronics.html', '']
     ];
     // the hub sections whose pages are link trees, and where each tree lives
-    const TREE_SECTIONS = { tech: 'Resources', topics: 'Resources', archive: 'Archive', guides: 'Guides' };
+    const TREE_SECTIONS = { tech: 'Resources', topics: 'Resources', archive: 'Resources', guides: 'References and Guides' };
     const MAX = 8;
 
     const css = `
@@ -109,7 +113,7 @@
         if (typeof HubData !== "undefined") return Promise.resolve();   // a top-level const, so not on window
         return new Promise(res => {
             const s = document.createElement('script');
-            s.src = '/navigation/resources/hub-data.js?v=20261126';
+            s.src = '/navigation/resources/hub-data.js?v=20261230';
             s.onload = s.onerror = () => res();
             document.head.appendChild(s);
         });
@@ -184,7 +188,7 @@
     }
 
     function mount() {
-        const socials = document.querySelector('.board-bar .board-socials');
+        const socials = document.querySelector('.board-bar .board-socials');   // (empty on the home page, whose links are in its sidebar)
         if (!socials || document.querySelector('.board-bar .site-search')) return;
         const style = document.createElement('style');
         style.textContent = css;

@@ -1,4 +1,4 @@
-// Hub pages: navigation/resources.html (Technology + General Resources trees) and navigation/archive.html (the Archives tree),
+// The Resources hub, navigation/resources.html: a tab per tree (Technology … Collections),
 // with admin add / edit / delete. Reads and saves data/resources.json — needs hub-data.js first.
 
 const SAVE_URL = '../admin/save-resources.php';
@@ -11,7 +11,7 @@ const HUB_ONLY = document.body.dataset.hub || '';
 // their topics or sections) are its sub-tabs, in a row under it; picking one shows the rest of its tree below as
 // columns (sections, sub-sections, links). `sec` is the hub section listing the pages, `dir` their folder.
 //   pages / exclude   which of the section's pages the tab holds (by slug)
-//   only              …or which page group (the Archive page's one `archive` section, split in two)
+//   only              …or which page group (the hub's one `archive` section, split in three)
 //   topicTabs         pages whose topics are sub-tabs of their own (Computers' AI, Mathematics, OS…)
 //   sectionTabs       every page's sections are the sub-tabs (Educational, Media, Archives)
 //   labels            shorter / clearer names for sub-tabs, display only (the markdown keeps its own)
@@ -34,10 +34,11 @@ const TREE_DEFS = {
     groups: [['archives', 'Collections']], defaultGroup: 'archives',
     intro: 'Collections, galleries and general archives of all kinds of things.' }
 };
-// resources.html: Technology · Educational · General.  archive.html (<body data-hub="archive">): Media · Archives · Collections.
+// The page's box has the first three as its tabs (Technology · Educational · General); the last three (Media · Archives ·
+// Collections) are the Archive's, a second box under it (#hub-bottom). Each box keeps its own open tab: hubTab, arcTab.
 const TREES = HUB_ONLY === 'guides'
   ? [{ sec: 'guides', dir: 'learning', groups: [['guides', 'Guides']], defaultGroup: 'guides' }]
-  : HUB_ONLY === 'archive' ? [TREE_DEFS.media, TREE_DEFS.archives, TREE_DEFS.collections] : [TREE_DEFS.tech, TREE_DEFS.edu, TREE_DEFS.topics];
+  : [TREE_DEFS.tech, TREE_DEFS.edu, TREE_DEFS.topics, TREE_DEFS.media, TREE_DEFS.archives, TREE_DEFS.collections];
 let TREE = TREES[0];
 
 let sections = [];
@@ -63,9 +64,12 @@ async function init() {
   } catch(e) { sections = HubData.normalize([]); }
 
   await loadTrees();
-  hubFromHash();
-  render();
-  window.addEventListener('hashchange', () => { hubFromHash(); render(); });
+  const go = () => {
+    hubFromHash(); render();
+    if (HUB_ONLY !== 'guides' && (location.hash === '#archive' || TREES.findIndex(t => '#' + t.hash === location.hash) >= ARCHIVE_FROM)) document.getElementById('archive').scrollIntoView();
+  };
+  go();
+  window.addEventListener('hashchange', go);
 }
 
 // ── More than one tree on a page ──
@@ -91,7 +95,7 @@ async function loadTrees() {
   useTree(0);
 }
 function bindTreeBlocks() {
-  document.querySelectorAll('#resources-body .section-block[data-tree]').forEach(block => {
+  document.querySelectorAll('#resources-body .section-block[data-tree], #hub-bottom .section-block[data-tree]').forEach(block => {
     const i = +block.dataset.tree;
     if (i < 0) return;
     ['click', 'keydown', 'dragstart', 'dragover', 'drop'].forEach(type => block.addEventListener(type, () => useTree(i), true));
@@ -146,18 +150,21 @@ function render() {
   // Resources first on resources.html), then My Favourites on resources.html.
   const active = TREES.indexOf(TREE);
   const flip = flipSnapshot(body);
+  const bottom = document.getElementById('hub-bottom');   // under the resources' own box: the Archive's, then My Favourites
+  const flipBottom = bottom && flipSnapshot(bottom);
   if (HUB_ONLY === 'guides') body.innerHTML = sections.filter(HubData.isGuides).map(sec => renderSection(sec)).join('');
   else {
     body.innerHTML = renderTabs();
-    // resources.html: the Archive teaser and My Favourites, side by side under the resources' own box (#hub-bottom)
-    const bottom = document.getElementById('hub-bottom');
     const favSec = sections.find(s => s.id === 'favourites');
-    if (bottom) bottom.innerHTML = `<div class="hub-bottom-row">${renderArchiveTeaser()}${favSec ? renderSection(favSec) : ''}</div>`;
+    if (bottom) bottom.innerHTML = `<h2 class="archive-title" id="archive">Archive</h2>
+      <div class="resources-container archive-box">${renderTabs(true)}</div>
+      <div class="hub-bottom-row">${favSec ? renderSection(favSec) : ''}</div>`;
     if (hubAll) HubAll.bind(body.querySelector('.hub-all'));
   }
-  if (hubAll) { flipPlay(body, null); return; }
   useTree(active);
   bindTreeBlocks();
+  if (bottom) flipPlay(bottom, flipBottom);
+  if (hubAll) { flipPlay(body, null); return; }
   fitReducedColumns();
   // every column narrows once it's no longer the one you're actively choosing from (hub.css/fitReducedColumns) —
   // this just keeps the newest, rightmost column in view on the rare window narrow enough that it still doesn't
@@ -175,31 +182,33 @@ function render() {
 // tab's overview (picture, title, description) until an entry is picked, then that section's resources.
 // Resources uses the plain column ("classic"); the Archive tabs set `pictures`, which adds a thumbnail and link
 // count to each entry and a picture above each resource.
-let hubTab = 0, hubAll = false;
+const ARCHIVE_FROM = 3;
+let hubTab = 0, arcTab = ARCHIVE_FROM, hubAll = false;
 
-function renderTabs() {
-  const tabs = TREES.map((t, i) => `<button class="hub-tab${!hubAll && i === hubTab ? ' active' : ''}" onclick="selectHubTab(${i})">${esc(t.title)}</button>`).join('');
+function renderTabs(archive) {
+  const open = archive ? arcTab : hubTab, all = hubAll && !archive;
+  const tabs = TREES.map((t, i) => (i >= ARCHIVE_FROM) !== !!archive ? '' : `<button class="hub-tab${!all && i === open ? ' active' : ''}" onclick="selectHubTab(${i})">${esc(t.title)}</button>`).join('');
   const row = `<div class="hub-tabs" role="tablist">${tabs}
-      <button class="hub-see-all${hubAll ? ' active' : ''}" onclick="selectHubAll()">See all <span class="learning-note-arrow">&rarr;</span></button></div>`;
-  if (hubAll) return row + `<div class="hub-all">${HubAll.render(allGroups())}</div>`;
-  useTree(hubTab);
+      ${archive ? '' : `<button class="hub-see-all${hubAll ? ' active' : ''}" onclick="selectHubAll()">See all <span class="learning-note-arrow">&rarr;</span></button>`}</div>`;
+  if (all) return row + `<div class="hub-all">${HubAll.render(allGroups())}</div>`;
+  useTree(open);
   const sec = sections.find(s => s.id === TREE.sec);
-  return row + `<div class="section-block hub-tab-block${TREE.pictures ? ' hub-pics' : ''}" data-id="${sec ? sec.id : ''}" data-tree="${hubTab}">
+  return row + `<div class="section-block hub-tab-block${TREE.pictures ? ' hub-pics' : ''}" data-id="${sec ? sec.id : ''}" data-tree="${open}">
       <div class="hub-body">
         <nav class="hub-col" aria-label="${esc(TREE.title)}">${renderTabColumn()}</nav>
         <div class="hub-main">${treeSelPage ? renderTabMain() : renderTabOverview()}</div>
       </div>
     </div>`;
 }
-function hubHash() {
-  history.replaceState(null, '', location.pathname + location.search + (hubAll ? '#all' : '#' + TREES[hubTab].hash));
+function hubHash(i) {
+  history.replaceState(null, '', location.pathname + location.search + (hubAll ? '#all' : '#' + TREES[i].hash));
 }
 function selectHubTab(i) {
-  hubAll = false; hubTab = i;
+  if (i >= ARCHIVE_FROM) arcTab = i; else { hubAll = false; hubTab = i; }
   useTree(i); treeSelPage = null; treeSelTopic = -1; treeSelSection = -1; treeSelSub = -1;
-  hubHash(); render();
+  hubHash(i); render();
 }
-function selectHubAll() { hubAll = !hubAll; hubHash(); render(); }
+function selectHubAll() { hubAll = !hubAll; hubHash(hubTab); render(); }
 
 // a tab's picture, title and description (its hub section's picture; its own intro, else the section's)
 function tabInfo(t) {
@@ -387,27 +396,6 @@ function treeResourceList(items, fi, si) {
         ${treeAdmBtns(`openTreeModal('link',${fi},${si},${ii})`, `deleteTreeNode('link',${fi},${si},${ii})`)}
       </li>`;
   }).join('') + `</ul>` + add;
-}
-
-// resources.html, beside My Favourites: a few of the Archive page's sections, and a way there
-const ARCHIVE_TEASER = [
-  ['Film & Video', 'archive.html#media'],
-  ['Books', 'archive.html#media'],
-  ['Magazines', 'archive.html#media'],
-  ['Video Games', 'archive.html#media'],
-  ['Web & Internet Archives', 'archive.html#archives'],
-  ['Digital Libraries', 'archive.html#archives'],
-  ['Collections & Galleries', 'archive.html#collections']
-];
-function renderArchiveTeaser() {
-  return `
-    <div class="section-block archive-teaser">
-      <div class="section-header-row">
-        <a href="archive.html" class="section-header section-header-link">Archive</a>
-      </div>
-      <ul class="fav-list">${ARCHIVE_TEASER.map(([t, h]) => `<li class="fav-item"><a href="${h}" class="fav-link">${esc(t)}</a></li>`).join('')}</ul>
-      <a href="archive.html" class="archive-teaser-more">See the whole archive <span class="learning-note-arrow">&rarr;</span></a>
-    </div>`;
 }
 
 // ── Smooth re-renders ──
@@ -719,7 +707,7 @@ function treeLinkList(items, fi, si) {
 }
 
 function treeOpenLink(href, label) {
-  return `<a href="${esc(href)}" class="res-open" title="Open ${esc(label)} on its own page">↗ open page</a>`;
+  return `<a href="${esc(href)}" class="res-open" title="Open ${esc(label)} on its own page">open page<i class="ext-i"></i></a>`;
 }
 
 // The hub's own intro blurb (the two lines above "My Links" — moved into #hub-intro, hidden, in resources.html)
@@ -735,12 +723,12 @@ function treeMoreNote(always) {
 
 // ── Each tree's block can be reached by its hash ──
 function hubFromHash() {
-  // #tech / #educational / #general (resources.html), #media / #archives (archive.html), #all — what the top nav's menus link to
+  // #tech / #educational / #general / #media / #archives / #collections, #all — what the top nav's menu links to
   if (HUB_ONLY === 'guides') return;
   hubAll = location.hash === '#all';
   const i = TREES.findIndex(t => '#' + t.hash === location.hash);
-  if (i >= 0) hubTab = i;
-  useTree(hubTab);
+  if (i >= ARCHIVE_FROM) arcTab = i; else if (i >= 0) hubTab = i;
+  useTree(i >= 0 ? i : hubTab);
 }
 
 function treePhone() { return window.matchMedia('(max-width: 768px)').matches; }

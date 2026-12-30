@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sonia's Art</title>
+    <title>My Creations</title>
     <link rel="icon" href="/images/icons/heart3.png" />
-    <link rel="stylesheet" href="../styles/stylesheet.css">
+    <link rel="stylesheet" href="../styles/stylesheet.css?v=20261232">
     <link rel="stylesheet" href="../styles/mobile.css">
     <script src="../scripts/scripts.js"></script>
     <script src="../scripts/bck.js"></script>
@@ -19,17 +19,16 @@
             z-index: -1;
         }
 
-        /* Layout, sidebar and its links are the shared .content.has-sidebar /
-           .sidebar rules (styles/stylesheet.css) — same design and left margin as
-           the Blogs and Photos pages. */
+        /* The categories are the row beside the title (styles/row-nav.css), starting with All. */
+        .art-tabs { display: contents; }
         .art-main {
             flex: 1;
             min-width: 0;
-            margin-top: 20px;
+            margin-top: 22px;
             /* sections stack with space between when "All" shows them together */
             display: flex;
             flex-direction: column;
-            gap: 40px;
+            gap: 38px;
         }
 
         /* Admin-only "+ New category" control and per-link rename icon —
@@ -37,8 +36,7 @@
            in the bottom script). */
         .art-add-category {
             display: none;
-            margin-top: 10px;
-            padding: 6px 0 6px 10px;
+            padding: 0;
             background: none;
             border: none;
             color: #45a049;
@@ -51,7 +49,6 @@
         body.admin-mode .art-add-category { display: block; }
 
         .sidebar-link-row { display: flex; align-items: center; }
-        .sidebar-link-row .sidebar-link { flex: 1; min-width: 0; }
         .art-rename-btn {
             display: none;
             flex-shrink: 0;
@@ -67,73 +64,59 @@
         body.admin-mode .art-rename-btn { display: block; }
 
         /* "All" shows every category stacked, one after another; picking a
-           category from the sidebar shows only that section. */
+           category from the row shows only that section. */
         .art-section { display: none; }
         .art-section.active { display: block; }
 
-        .art-category-title {
-            font-size: 20px;
-            font-weight: 300;
-            color: #666;
-            margin: 0 0 16px;
-            font-family: 'Optima', arial, sans-serif;
-        }
+        /* a category's name with a rule under it, then its projects: each one's name over a row of its pieces */
+        .art-category-title { margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px solid #bcbcbc; font: 400 24px/1.3 'Optima', arial, sans-serif; color: #666; }
+        .art-section { overflow: hidden; }
+        .art-project + .art-project { margin-top: 24px; }
+        .art-project-title { margin: 0 0 10px; font: 400 17px/1.3 'Optima', arial, sans-serif; color: #45a049; }
+        /* short projects sit side by side (Crafting) */
+        .art-section.art-side { display: none; }
+        .art-section.art-side.active { display: flex; flex-wrap: wrap; column-gap: 28px; }
+        .art-side .art-category-title { flex: 0 0 100%; box-sizing: border-box; }
+        .art-side .art-project { margin-top: 0; }
 
-        /* Justified gallery: every cell shares a fixed height, width follows
-           the source image's own aspect ratio — no cropping, so pieces keep
-           their original proportions instead of being forced into a square. */
-        .art-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
+        /* pieces keep their own proportions; layoutArtRows() below gives every piece of a project the same height */
+        .art-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+        .art-cell { position: relative; display: block; flex: none; box-sizing: border-box; height: 200px; border: 1px solid #ccc; border-radius: 2px; background: #fff; overflow: hidden; cursor: pointer; transition: box-shadow 0.25s ease; }
+        .art-cell img { display: block; width: 100%; height: 100%; object-fit: cover; animation: none; transition: filter 0.25s ease; }
+        .art-cell::after {
+            content: attr(data-label); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+            padding: 8px; box-sizing: border-box; text-align: center; font: 17px/1.3 'Optima', arial, sans-serif;
+            color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7); opacity: 0; transition: opacity 0.25s ease;
         }
-        .art-cell {
-            display: block;
-            height: 160px;
-            border: 1px solid #ddd;
-            border-radius: 1px;
-            overflow: hidden;
-            cursor: pointer;
+        .art-cell:focus-visible { outline: 2px solid #45a049; }
+        @media (hover: hover) {
+            .art-cell:hover { box-shadow: 0 4px 14px rgb(190, 228, 238); }
+            .art-cell:hover img { filter: blur(3px) brightness(0.7); }
+            .art-cell:hover::after { opacity: 1; }
         }
-        .art-cell img {
-            height: 100%;
-            width: auto;
-            object-fit: contain;
-            display: block;
-            animation: none;
-            transition: opacity 0.2s;
-        }
-        .art-cell:hover img { opacity: 0.86; }
-
-        /* Paper rooms (first, then the other paper pieces): larger, two per row in number order (1 2 / 3 4 / 5 6),
-           each filling half the width at its own aspect ratio. */
-        .art-rooms {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            width: 70%;
-            margin: 0 auto;
-        }
-        .art-after-rooms { margin-top: 10px; }
-        .art-rooms .art-cell { height: auto; }
-        .art-rooms .art-cell img { width: 100%; height: auto; }
-
-        /* Every other row fills the full width too, like the rooms row:
-           layoutArtRows() below gives each row one shared height and each
-           piece the width of its own aspect ratio, so rows end flush right. */
-        .art-grid:not(.art-rooms) { justify-content: center; }
-        .art-grid:not(.art-rooms) .art-cell { flex: none; box-sizing: border-box; }
-        .art-grid:not(.art-rooms) .art-cell img { width: 100%; height: 100%; object-fit: cover; }
 
     </style>
   <link rel="stylesheet" href="../styles/forum.css">
-  <script src="/scripts/nav-menu.js?v=20261202" defer></script>
+  <script src="/scripts/nav-menu.js?v=20261230" defer></script>
+  <link rel="stylesheet" href="../styles/row-nav.css?v=20261231">
+  <style>
+    /* phones: plain row links like the other pages, not the older chips of mobile.css */
+    @media (max-width: 768px) {
+      body.m2.p-art .art-grid { align-items: start; }
+      body.m2.p-art .art-section.art-side.active { display: block; }
+      body.m2.p-art .art-side .art-project + .art-project { margin-top: 24px; }
+      body.m2.p-art .art-sidebar.row-nav { gap: 22px; margin: 0 -20px 6px; padding: 0 20px; max-width: none; }
+      body.m2.p-art .art-sidebar.row-nav .sidebar-link { padding: 0 0 3px !important; background: none; border: 0; border-bottom: 1px solid transparent; font: 400 17px/1.3 'Optima', 'Belleza', arial, sans-serif; color: #888f8d; }
+      body.m2.p-art .art-sidebar.row-nav .sidebar-link.active { color: #45a049; border-bottom-color: #45a049; }
+    }
+  </style>
 </head>
 <body class="m2 p-art">
 <nav class="navigation">
   <a href="../index.html" class="nav-item">HOME</a>
-  <a href="../creations/projects.html" class="nav-item">PORTFOLIO</a>
+  <a href="../navigation/portfolio.html" class="nav-item">PORTFOLIO</a>
   <a href="../navigation/resources.html" class="nav-item">RESOURCES</a>
-  <a href="../navigation/archive.html" class="nav-item">ARCHIVE</a>
+  <a href="../creations/projects.html" class="nav-item">PROJECTS</a>
   <a href="../navigation/about.html" class="nav-item">ABOUT</a>
 </nav>
 
@@ -179,104 +162,134 @@
 
 <div class="title-container">
   
-  <h1 class="page-title">Art</h1>
-  <hr>
-</div>
-<div class="content has-sidebar">
-  <div class="art-sidebar sidebar" id="art-sidebar">
-    <div class="sidebar-section">
-      <div class="sidebar-link-row">
-        <a href="#all" class="sidebar-link active" data-section="all">All</a>
+  <div class="title-row">
+  <h1 class="page-title">My Creations</h1>
+    <div class="art-sidebar row-nav" id="art-sidebar">
+      <div class="art-tabs">
+        <div class="sidebar-link-row">
+          <a href="#all" class="sidebar-link active" data-section="all">All</a>
+        </div>
+      </div>
+      <div class="art-tabs">
+      <div class="sidebar-link-row" data-category-row="paper">
+        <button type="button" class="art-rename-btn" title="Rename">&#9998;</button>
+        <a href="#paper" class="sidebar-link" data-section="paper">Paper</a>
+      </div>
+      <div class="sidebar-link-row" data-category-row="drawing">
+        <button type="button" class="art-rename-btn" title="Rename">&#9998;</button>
+        <a href="#drawing" class="sidebar-link" data-section="drawing">Drawing</a>
+      </div>
+      <div class="sidebar-link-row" data-category-row="sewing">
+        <button type="button" class="art-rename-btn" title="Rename">&#9998;</button>
+        <a href="#sewing" class="sidebar-link" data-section="sewing">Sewing</a>
+      </div>
+      <div class="sidebar-link-row" data-category-row="crafting">
+        <button type="button" class="art-rename-btn" title="Rename">&#9998;</button>
+        <a href="#crafting" class="sidebar-link" data-section="crafting">Crafting</a>
+      </div>
+      <div class="sidebar-link-row" data-category-row="misc">
+        <button type="button" class="art-rename-btn" title="Rename">&#9998;</button>
+        <a href="#misc" class="sidebar-link" data-section="misc">Misc.</a>
+      </div>
+      <button type="button" class="art-add-category" id="art-add-category">+ New category</button>
       </div>
     </div>
-    <div class="sidebar-section">
-      <h3 class="sidebar-title">Categories</h3>
-    <div class="sidebar-link-row" data-category-row="paper">
-      <button type="button" class="art-rename-btn" title="Rename">&#9998;</button>
-      <a href="#paper" class="sidebar-link" data-section="paper">Paper</a>
-    </div>
-    <div class="sidebar-link-row" data-category-row="drawing">
-      <button type="button" class="art-rename-btn" title="Rename">&#9998;</button>
-      <a href="#drawing" class="sidebar-link" data-section="drawing">Drawing</a>
-    </div>
-    <div class="sidebar-link-row" data-category-row="sewing">
-      <button type="button" class="art-rename-btn" title="Rename">&#9998;</button>
-      <a href="#sewing" class="sidebar-link" data-section="sewing">Sewing</a>
-    </div>
-    <div class="sidebar-link-row" data-category-row="crafting">
-      <button type="button" class="art-rename-btn" title="Rename">&#9998;</button>
-      <a href="#crafting" class="sidebar-link" data-section="crafting">Crafting</a>
-    </div>
-    <div class="sidebar-link-row" data-category-row="misc">
-      <button type="button" class="art-rename-btn" title="Rename">&#9998;</button>
-      <a href="#misc" class="sidebar-link" data-section="misc">Misc.</a>
-    </div>
-    <button type="button" class="art-add-category" id="art-add-category">+ New category</button>
-    </div>
   </div>
+  <hr>
+</div>
+<div class="content">
+
 
   <div class="art-main">
     <section id="paper" class="art-section active">
       <h2 class="art-category-title">Paper</h2>
-      <div class="art-grid art-rooms">
-        <a class="art-cell"><img src="../images/personal/creative/paper/room1.jpeg" alt="Room 1"></a>
-        <a class="art-cell"><img src="../images/personal/creative/paper/room2.jpeg" alt="Room 2"></a>
-        <a class="art-cell"><img src="../images/personal/creative/paper/room3.jpeg" alt="Room 3"></a>
-        <a class="art-cell"><img src="../images/personal/creative/paper/room4.jpeg" alt="Room 4"></a>
-        <a class="art-cell"><img src="../images/personal/creative/paper/room5.jpeg" alt="Room 5"></a>
-        <a class="art-cell"><img src="../images/personal/creative/paper/room6.jpeg" alt="Room 6"></a>
+      <div class="art-project">
+        <h3 class="art-project-title">Paper Rooms</h3>
+        <div class="art-grid">
+          <a class="art-cell" href="../images/personal/creative/paper/room1.jpeg" data-label="Bedroom"><img src="../images/personal/creative/paper/room1.jpeg" alt="Bedroom"></a>
+          <a class="art-cell" href="../images/personal/creative/paper/room2.jpeg" data-label="Study"><img src="../images/personal/creative/paper/room2.jpeg" alt="Study"></a>
+          <a class="art-cell" href="../images/personal/creative/paper/room3.jpeg" data-label="Piano Room"><img src="../images/personal/creative/paper/room3.jpeg" alt="Piano Room"></a>
+          <a class="art-cell" href="../images/personal/creative/paper/room4.jpeg" data-label="Dining Room"><img src="../images/personal/creative/paper/room4.jpeg" alt="Dining Room"></a>
+          <a class="art-cell" href="../images/personal/creative/paper/room5.jpeg" data-label="Bunk Beds"><img src="../images/personal/creative/paper/room5.jpeg" alt="Bunk Beds"></a>
+          <a class="art-cell" href="../images/personal/creative/paper/room6.jpeg" data-label="Living Room"><img src="../images/personal/creative/paper/room6.jpeg" alt="Living Room"></a>
+        </div>
       </div>
-      <div class="art-grid art-after-rooms">
-        <a class="art-cell"><img src="../images/personal/creative/paper/building.png" alt="Paper building"></a>
-        <a class="art-cell"><img src="../images/personal/creative/paper/telWir.png" alt="Telephone wires"></a>
-        <a class="art-cell"><img src="../images/personal/creative/paper/meat.png" alt="Meat"></a>
+      <div class="art-project">
+        <h3 class="art-project-title">Collages &amp; Cut-Outs</h3>
+        <div class="art-grid">
+          <a class="art-cell" href="../images/personal/creative/paper/building.png" data-label="Fire Escape"><img src="../images/personal/creative/paper/building.png" alt="Fire Escape"></a>
+          <a class="art-cell" href="../images/personal/creative/paper/telWir.png" data-label="Telephone Wires"><img src="../images/personal/creative/paper/telWir.png" alt="Telephone Wires"></a>
+          <a class="art-cell" href="../images/personal/creative/paper/meat.png" data-label="Meat"><img src="../images/personal/creative/paper/meat.png" alt="Meat"></a>
+        </div>
       </div>
     </section>
 
     <section id="drawing" class="art-section active">
       <h2 class="art-category-title">Drawing</h2>
-      <div class="art-grid">
-        <a class="art-cell"><img src="../images/personal/creative/art/pc3.png" alt="Gallery item 1"></a>
-        <a class="art-cell"><img src="../images/personal/creative/art/pc4.png" alt="Gallery item 2"></a>
-        <a class="art-cell"><img src="../images/personal/creative/art/pc1.png" alt="Gallery item 3"></a>
-        <a class="art-cell"><img src="../images/personal/creative/art/pc2.png" alt="Gallery item 4"></a>
-        <a class="art-cell"><img src="../images/personal/creative/art/pc5.png" alt="All Together"></a>
+      <div class="art-project">
+        <h3 class="art-project-title">File Folder Drawings</h3>
+        <div class="art-grid">
+          <a class="art-cell" href="../images/personal/creative/art/pc3.png" data-label="City"><img src="../images/personal/creative/art/pc3.png" alt="City"></a>
+          <a class="art-cell" href="../images/personal/creative/art/pc4.png" data-label="Birches"><img src="../images/personal/creative/art/pc4.png" alt="Birches"></a>
+          <a class="art-cell" href="../images/personal/creative/art/pc1.png" data-label="Mountains"><img src="../images/personal/creative/art/pc1.png" alt="Mountains"></a>
+          <a class="art-cell" href="../images/personal/creative/art/pc2.png" data-label="Fish"><img src="../images/personal/creative/art/pc2.png" alt="Fish"></a>
+          <a class="art-cell" href="../images/personal/creative/art/pc5.png" data-label="Red Sun"><img src="../images/personal/creative/art/pc5.png" alt="Red Sun"></a>
+        </div>
       </div>
     </section>
 
     <section id="sewing" class="art-section active">
       <h2 class="art-category-title">Sewing</h2>
-      <div class="art-grid">
-        <a class="art-cell"><img src="../images/personal/creative/sew/doll2.png" alt="Gallery Doll 1"></a>
-        <a class="art-cell"><img src="../images/personal/creative/sew/sew1.png" alt="Gallery Doll 2"></a>
-        <a class="art-cell"><img src="../images/personal/creative/sew/sheeep.png" alt="Gallery Doll 3"></a>
-        <a class="art-cell"><img src="../images/personal/creative/sew/fly.png" alt="Gallery Doll 5"></a>
-        <a class="art-cell"><img src="../images/personal/creative/sew/marta.png" alt="Gallery Doll 4"></a>
-        <a class="art-cell"><img src="../images/personal/creative/sew/kitties.png" alt="Gallery Doll 3"></a>
-        <a class="art-cell"><img src="../images/personal/creative/sew/white_cat.png" alt="Gallery Doll 2"></a>
-        <a class="art-cell"><img src="../images/personal/creative/sew/black_cat.png" alt="Gallery Doll 1"></a>
-        <a class="art-cell"><img src="../images/personal/creative/sew/bear.png" alt="Gallery Doll 5"></a>
+      <div class="art-project">
+        <h3 class="art-project-title">Dolls &amp; Animals</h3>
+        <div class="art-grid">
+          <a class="art-cell" href="../images/personal/creative/sew/doll2.png" data-label="Doll with a Red Ribbon"><img src="../images/personal/creative/sew/doll2.png" alt="Doll with a Red Ribbon"></a>
+          <a class="art-cell" href="../images/personal/creative/sew/sew1.png" data-label="Little Bear"><img src="../images/personal/creative/sew/sew1.png" alt="Little Bear"></a>
+          <a class="art-cell" href="../images/personal/creative/sew/sheeep.png" data-label="Sheep"><img src="../images/personal/creative/sew/sheeep.png" alt="Sheep"></a>
+          <a class="art-cell" href="../images/personal/creative/sew/fly.png" data-label="Fly"><img src="../images/personal/creative/sew/fly.png" alt="Fly"></a>
+          <a class="art-cell" href="../images/personal/creative/sew/marta.png" data-label="Doll"><img src="../images/personal/creative/sew/marta.png" alt="Doll"></a>
+          <a class="art-cell" href="../images/personal/creative/sew/bear.png" data-label="Button-Eyed Bear"><img src="../images/personal/creative/sew/bear.png" alt="Button-Eyed Bear"></a>
+        </div>
+      </div>
+      <div class="art-project">
+        <h3 class="art-project-title">Two Kitties</h3>
+        <div class="art-grid">
+          <a class="art-cell" href="../images/personal/creative/sew/kitties.png" data-label="The Kitties, Tucked In"><img src="../images/personal/creative/sew/kitties.png" alt="The Kitties, Tucked In"></a>
+          <a class="art-cell" href="../images/personal/creative/sew/white_cat.png" data-label="White Kitty"><img src="../images/personal/creative/sew/white_cat.png" alt="White Kitty"></a>
+          <a class="art-cell" href="../images/personal/creative/sew/black_cat.png" data-label="Black Kitty"><img src="../images/personal/creative/sew/black_cat.png" alt="Black Kitty"></a>
+        </div>
       </div>
     </section>
 
-    <section id="crafting" class="art-section active">
+    <section id="crafting" class="art-section art-side active">
       <h2 class="art-category-title">Crafting</h2>
-      <div class="art-grid">
-        <a class="art-cell"><img src="../images/personal/creative/craft/bathroom.png" alt="Gallery item 1"></a>
-        <a class="art-cell"><img src="../images/personal/creative/craft/house-removebg.png" alt="Gallery item 2"></a>
-        <a class="art-cell"><img src="../images/personal/creative/craft/house2-removebg.png" alt="Gallery item 2"></a>
-        <a class="art-cell"><img src="../images/personal/creative/craft/clayman.png" alt="Gallery item 3"></a>
+      <div class="art-project">
+        <h3 class="art-project-title">Miniature Rooms</h3>
+        <div class="art-grid">
+          <a class="art-cell" href="../images/personal/creative/craft/bathroom.png" data-label="Bathroom"><img src="../images/personal/creative/craft/bathroom.png" alt="Bathroom"></a>
+          <a class="art-cell" href="../images/personal/creative/craft/house-removebg.png" data-label="Bedroom"><img src="../images/personal/creative/craft/house-removebg.png" alt="Bedroom"></a>
+          <a class="art-cell" href="../images/personal/creative/craft/house2-removebg.png" data-label="Bedroom, Front View"><img src="../images/personal/creative/craft/house2-removebg.png" alt="Bedroom, Front View"></a>
+        </div>
+      </div>
+      <div class="art-project">
+        <h3 class="art-project-title">Clay</h3>
+        <div class="art-grid">
+          <a class="art-cell" href="../images/personal/creative/craft/clayman.png" data-label="Clay Animal"><img src="../images/personal/creative/craft/clayman.png" alt="Clay Animal"></a>
+        </div>
       </div>
     </section>
 
     <section id="misc" class="art-section active">
       <h2 class="art-category-title">Misc.</h2>
-      <div class="art-grid">
-        <a class="art-cell"><img src="../images/personal/creative/art/dragon.png" alt="Gallery item 3"></a>
-        <a class="art-cell"><img src="../images/personal/creative/art/landscape.png" alt="Kitty"></a>
-        <a class="art-cell"><img src="../images/personal/creative/art/woods.png" alt="Gallery item 1"></a>
-        <a class="art-cell"><img src="../images/personal/creative/art/tunnel.png" alt="Gallery item 2"></a>
-        <a class="art-cell"><img src="../images/personal/creative/art/cat.png" alt="Kitty"></a>
+      <div class="art-project">
+        <h3 class="art-project-title">Ink, Chalk &amp; Paint</h3>
+        <div class="art-grid">
+          <a class="art-cell" href="../images/personal/creative/art/dragon.png" data-label="Chalk Dragon"><img src="../images/personal/creative/art/dragon.png" alt="Chalk Dragon"></a>
+          <a class="art-cell" href="../images/personal/creative/art/landscape.png" data-label="Landscape"><img src="../images/personal/creative/art/landscape.png" alt="Landscape"></a>
+          <a class="art-cell" href="../images/personal/creative/art/woods.png" data-label="Woods"><img src="../images/personal/creative/art/woods.png" alt="Woods"></a>
+          <a class="art-cell" href="../images/personal/creative/art/tunnel.png" data-label="Tunnel"><img src="../images/personal/creative/art/tunnel.png" alt="Tunnel"></a>
+          <a class="art-cell" href="../images/personal/creative/art/cat.png" data-label="Cat"><img src="../images/personal/creative/art/cat.png" alt="Cat"></a>
+        </div>
       </div>
     </section>
   </div>
@@ -322,47 +335,33 @@
         if (e.target.id === 'imageModal') this.classList.remove('active');
     });
 
-    // ── Full-width rows: split each gallery into as many rows as fit at
-    // roughly ART_ROW_HEIGHT, then scale each row so it spans the full width. ──
-    const ART_ROW_HEIGHT = 260;
+    // ── Rows: every piece of a project has the same height, at its own proportions. A project is split into as many
+    // rows as suit ROW (larger when one category is open), and its widest row fills the width, up to MAX tall. ──
     const ART_GAP = 10;
-    const ART_ALL_MAX = 0.5;   // in "All", no piece wider than half the gallery; short rows are centered
     function layoutArtRows() {
         const phone = window.matchMedia('(max-width: 768px)').matches; // mobile.css uses a 2-column grid
-        const allView = !!document.querySelector('#art-sidebar .sidebar-link.active[data-section="all"]');
-        document.querySelectorAll('.art-grid:not(.art-rooms)').forEach(function (grid) {
-            const cells = Array.prototype.slice.call(grid.querySelectorAll('.art-cell'));
+        const all = !!document.querySelector('#art-sidebar .sidebar-link.active[data-section="all"]');
+        const ROW = all ? 200 : 290, MAX = all ? 230 : 340;
+        document.querySelectorAll('.art-section').forEach(function (section) {
+            const cells = Array.prototype.slice.call(section.querySelectorAll('.art-cell'));
             if (phone) { cells.forEach(function (c) { c.style.width = c.style.height = ''; }); return; }
-            const W = grid.clientWidth;
-            if (!W || !cells.length) return;                      // hidden while another section is open
-            const ratios = cells.map(function (c) {
-                const img = c.querySelector('img');
-                return img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1;
-            });
-            const total = ratios.reduce(function (a, b) { return a + b; }, 0);
-            const rowCount = Math.max(1, Math.min(cells.length, Math.round(total * ART_ROW_HEIGHT / W)));
-            // greedy split so each row gets about the same total aspect ratio
-            let start = 0, acc = 0;
-            for (let r = 0; r < rowCount; r++) {
-                const goal = total * (r + 1) / rowCount;
-                let end = start;
-                do { acc += ratios[end]; end++; } while (end < cells.length && (r === rowCount - 1 || acc + ratios[end] / 2 <= goal));
-                const rowRatios = ratios.slice(start, end);
-                const sum = rowRatios.reduce(function (a, b) { return a + b; }, 0);
-                const free = W - ART_GAP * (rowRatios.length - 1);
-                let h = free / sum;
-                if (allView) h = Math.min(h, W * ART_ALL_MAX / Math.max.apply(null, rowRatios));
-                const fills = h * sum >= free - 1;              // a capped row is narrower, so no flush-right fix-up
-                let used = 0;
-                for (let i = start; i < end; i++) {
-                    const w = fills && i === end - 1 ? free - used : Math.floor(h * ratios[i]);
-                    used += w;
-                    cells[i].style.width = w + 'px';
-                    cells[i].style.height = h + 'px';
+            const W = section.clientWidth;
+            if (!W) return;                      // hidden while another category is open
+            const ratio = function (c) { const i = c.querySelector('img'); return i.naturalWidth ? i.naturalWidth / i.naturalHeight : 1; };
+            const side = section.classList.contains('art-side');      // its projects share one row, so one height
+            const groups = side ? [cells] : Array.prototype.map.call(section.querySelectorAll('.art-grid'), function (g) { return Array.prototype.slice.call(g.querySelectorAll('.art-cell')); });
+            groups.forEach(function (group) {
+                if (!group.length) return;
+                const ratios = group.map(ratio), total = ratios.reduce(function (a, b) { return a + b; }, 0);
+                const rows = Math.max(1, Math.min(group.length, Math.round(total * ROW / W)));
+                const per = Math.ceil(group.length / rows);
+                let h = MAX;
+                for (let r = 0; r < group.length; r += per) {
+                    const row = ratios.slice(r, r + per), gaps = ART_GAP * (row.length - 1) + (side ? 28 : 0);
+                    h = Math.min(h, (W - gaps) / row.reduce(function (a, b) { return a + b; }, 0));
                 }
-                start = end;
-                if (start >= cells.length) break;
-            }
+                group.forEach(function (c, i) { c.style.height = h + 'px'; c.style.width = Math.floor(h * ratios[i] * 100 - 1) / 100 + 'px'; });
+            });
         });
     }
     document.querySelectorAll('.art-grid img').forEach(function (img) {

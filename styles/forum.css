@@ -280,10 +280,18 @@
 
 .forum-thread {
   background: #fff;
+  position: relative;
   border: 1px solid #ddd;
-  border-radius: 2px;
+  border-radius: 3px;
   padding: 12px 14px;
+  background: #fafafa;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
+/* the whole post is a link and activates like the contact boxes: white, blue glow, green title */
+.forum-thread:hover { background: #fff; border-color: #cccaca; box-shadow: 0 2px 10px rgb(200, 236, 243); }
+.forum-thread-title::before { content: ""; position: absolute; inset: 0; }
+.forum-thread-toggle, .forum-thread .forum-tool-link, .forum-thread-greentext a { position: relative; z-index: 1; }
+.forum-thread:hover .forum-thread-title { color: #45a049; }
 
 .forum-thread-head {
   display: flex;
@@ -299,7 +307,7 @@
    same width, see .forum-thread-collapsible) start right after it, not back at the post's edge. */
 .forum-thread-toggle {
   width: 28px;
-  margin: 4px;
+  margin: 4px 0;
   padding: 0;
   border: none;
   background: none;
@@ -319,22 +327,21 @@
   min-width: 0 !important;
   font-size: 18px;
   font-weight: 500;
-  color: #45a049;
+  color: #47649a;
   text-decoration: none;
+  transition: color 0.3s ease;
 }
-
-.forum-thread-title:hover { text-decoration: underline; }
 
 .forum-thread-meta {
   font-size: 13px;
   color: #9e9e9e;
 }
 
-/* Indented to start right after the toggle column (its 28px width + 4px margin on each side =
-   36px) instead of back at the post's own left edge, so the file line and image line up under
+/* Indented to line up with the title (the toggle's 28px width + the head's 10px gap =
+   38px) instead of back at the post's own left edge, so the file line and image line up under
    the title rather than under the toggle. Collapsed: this whole block just disappears, leaving
    only the line-1 head (toggle/title/date/No.) visible. */
-.forum-thread-collapsible { padding-left: 36px; }
+.forum-thread-collapsible { padding-left: 38px; }
 
 .forum-thread.collapsed .forum-thread-collapsible { display: none; }
 
@@ -530,3 +537,5 @@
   #contactModal .nt-subject-row { flex-wrap: wrap; }
   #contactModal .nt-post-btn { flex: 1 1 100%; }
 }
+/* a post's text beside its picture stays inside the card (one long word was pushing it out on phones) */
+.forum-thread-comment { min-width: 0; overflow-wrap: anywhere; }

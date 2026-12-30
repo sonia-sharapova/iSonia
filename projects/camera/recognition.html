@@ -2,14 +2,15 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Camera Detection - Sonia Online</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Identification Camera</title>
     <link rel="icon" href="/images/icons/heart3.png" />
-    <link rel="stylesheet" href="../../styles/stylesheet.css">
+    <link rel="stylesheet" href="../../styles/stylesheet.css?v=20261232">
     <link rel="stylesheet" href="camera.css">
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
     <script src="camera.js" defer></script>
-    <script src="../scripts/admin.js" defer></script>
+    <script src="cam-extras.js?v=20261231" defer></script>
     <style>
         .right-panel { display: none !important; }
 
@@ -73,15 +74,18 @@
         }
         @media (max-width: 768px) { .modal-mosaic { grid-template-columns: repeat(2,1fr); } }
     </style>
+  <script src="/scripts/nav-menu.js?v=20261230" defer></script>
+  <link rel="stylesheet" href="../../styles/mobile.css">
   <link rel="stylesheet" href="../../styles/forum.css">
-  <script src="/scripts/nav-menu.js?v=20261202" defer></script>
+  <link rel="stylesheet" href="../project-page.css?v=20261234">
+  <script src="/scripts/admin.js" defer></script>
 </head>
-<body>
+<body class="m2 pp">
 <nav class="navigation">
   <a href="../../index.html" class="nav-item">HOME</a>
-  <a href="../../creations/projects.html" class="nav-item" aria-current="page">PORTFOLIO</a>
+  <a href="../../navigation/portfolio.html" class="nav-item">PORTFOLIO</a>
   <a href="../../navigation/resources.html" class="nav-item">RESOURCES</a>
-  <a href="../../navigation/archive.html" class="nav-item">ARCHIVE</a>
+  <a href="../../creations/projects.html" class="nav-item" aria-current="page">PROJECTS</a>
   <a href="../../navigation/about.html" class="nav-item">ABOUT</a>
 </nav>
 
@@ -126,18 +130,17 @@
 </div>
 
 <div class="title-container">
-    
-    <a href="../../creations/interactive.html" style="text-decoration: none; font-size: 18px; color: #881010">← BACK TO PROJECTS</a>
-    <a href="../../creations/projects.html" style="text-decoration: none; font-size: 18px; color: #881010; margin-left: 24px;">← BACK TO ALL PROJECTS</a>
-    <hr>
+  <h1 class="page-title" data-eyebrow="Webcams">Identification Camera</h1>
+  <hr>
+  <a class="page-back" href="../../creations/projects.html" style="text-decoration: none; font-size: 18px; color: #881010">← BACK TO PROJECTS</a>
 </div>
 
-<div class="container" style="width: 80%;">
+<div class="content pp-cols">
 
     <!-- Left panel -->
     <div class="left-panel">
         <div class="info-section">
-            <h2 style="margin-bottom: 0; margin-top: 0;">Live Camera Recognition</h2><hr>
+            <h2>About</h2><hr>
             <p style="text-align: left">
                 See how this program identifies items in your surroundings :3
             </p>

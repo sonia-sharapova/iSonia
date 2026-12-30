@@ -1367,14 +1367,16 @@ body.m2 .page-title { text-transform: uppercase; }
      .sidebar rule) — the gallery + preview panel live one level deeper, in
      .archive-main, so that's what needs the stacking treatment here. */
   body.m2.p-movies .archive-main,
-  body.m2.p-books .archive-main {
+  body.m2.p-books .archive-main,
+  body.m2.p-anime .archive-main,
+  body.m2.p-electronics .archive-main {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     gap: 16px;
     width: auto !important;
     margin: 0 !important;
-    padding: 8px 20px 0 !important;
+    padding: 8px 0 0 !important;
   }
 
   body.m2 .gallery {

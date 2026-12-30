@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setting Up a VPS</title>
+  <link rel="icon" href="/images/icons/heart3.png" />
+  <link rel="stylesheet" href="../../styles/stylesheet.css?v=20261232">
+  <link rel="stylesheet" href="../../styles/mobile.css">
+  <link rel="stylesheet" href="../../styles/forum.css">
+  <link rel="stylesheet" href="../www/lesson.css?v=20261229">
+  <script src="../../scripts/admin.js" defer></script>
+  <script src="/scripts/nav-menu.js?v=20261230" defer></script>
+  <script src="../www/lesson.js?v=20261229" defer></script>
+</head>
+<body class="m2 p-learning p-lesson">
+<nav class="navigation">
+  <a href="../../index.html" class="nav-item">HOME</a>
+  <a href="../../navigation/portfolio.html" class="nav-item" aria-current="page">PORTFOLIO</a>
+  <a href="../../navigation/resources.html" class="nav-item">RESOURCES</a>
+  <a href="../../creations/projects.html" class="nav-item">PROJECTS</a>
+  <a href="../../navigation/about.html" class="nav-item">ABOUT</a>
+</nav>
+
+<div class="board-bar">
+  <div class="content board-bar-inner">
+      <div class="board-list">
+        [
+        <a href="../../personal/anime.html" data-name="Anime">a</a>
+        <span class="board-sep">/</span>
+        <a href="../../random.html" data-name="Random">b</a>
+        <span class="board-sep">/</span>
+        <a href="../../learning/web/privacy-checklist.html" data-name="Tech">g</a>
+        <span class="board-sep">/</span>
+        <a href="../../photos.html" data-name="Photography">p</a>
+        <span class="board-sep">/</span>
+        <a href="../../navigation/resources/torrents.html" data-name="Torrents &amp; Streaming">t</a>
+        <span class="board-sep">/</span>
+        <a href="../../creations/games.html" data-name="Games">v</a>
+        <span class="board-sep">/</span>
+        <a href="../../navigation/learning/all.html" data-name="Do It Yourself">diy</a>
+        <span class="board-sep">/</span>
+        <span class="board-empty" data-name="Fashion">fa</span>
+        <span class="board-sep">/</span>
+        <a href="../../navigation/resources/design.html" data-name="Graphic Design">gd</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/books.html" data-name="Literature">lit</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/music.html" data-name="Music">mu</a>
+        <span class="board-sep">/</span>
+        <a href="../../creations/art.html" data-name="Papercraft &amp; Origami">po</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/movies.html" data-name="Television &amp; Film">tv</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/cards.html" data-name="Pok&eacute;mon">vp</a>
+        ]
+        <span class="board-admin">[<span id="admin-link-area"></span>]</span>
+      </div>
+      <div class="board-socials">
+        [<a href="https://github.com/sonia-sharapova" target="_blank" rel="noopener">github</a>][<a href="https://www.linkedin.com/in/sonia-sharapova/" target="_blank" rel="noopener">linkedin</a>][<a href="../../navigation/about.html">about</a>]
+      </div>
+  </div>
+</div>
+
+<div class="title-container">
+  <h1 class="page-title">Setting Up a VPS</h1>
+  <hr>
+  <a class="page-back" href="../../navigation/learning/websites-101.html" style="text-decoration: none; font-size: 18px; color: #881010">← BACK TO WEBSITES 101</a>
+</div>
+
+<div class="content has-sidebar">
+  <!-- the lesson list is filled in by lesson.js -->
+  <nav class="sidebar" id="lesson-nav" aria-label="Lessons"></nav>
+  <article class="lesson">
+<p>From an empty Vultr server to your own site with HTTPS.</p>
+<p>Replace yourdomain.com and mysite with your own names. The screenshots use my test domain, martagirl.com.</p>
+<h2>1. CREATE THE SERVER</h2>
+<p>Make an account on Vultr, then go to <a href="https://my.vultr.com/deploy-beta/" target="_blank" rel="noopener">Deploy a Server</a>. Choose <strong>Shared CPU</strong> and a location (I used New York).</p>
+<h3>Pick a plan</h3>
+<div class="table-wrap"><table><tr><th>Per month</th><th>Specs</th><th>Note</th></tr><tr><td>$2.50</td><td>512 MB RAM, 10 GB storage, 0.5 TB bandwidth</td><td>IPv6 only, limited locations</td></tr><tr><td>$3.50</td><td>512 MB RAM, 10 GB storage, 0.5 TB bandwidth</td><td>Includes IPv4. What I used</td></tr><tr><td>$5.00</td><td>1 GB RAM, 25 GB storage, 1 TB bandwidth</td><td>Roomier starter option</td></tr></table></div>
+<p>Prices checked December 2026 on <a href="https://www.vultr.com/pricing/" target="_blank" rel="noopener">Vultr’s pricing page</a>. Availability varies by location.</p>
+<div class="shots shots-1"><img src="img/vps/01.jpg" width="1100" height="605" alt="Choosing a server type and location on Vultr" loading="lazy"></div>
+<h3>Operating system</h3>
+<p>Choose <strong>Debian 13</strong>. Debian is the classic server OS. My screenshots show Debian 11, but it stopped getting security updates on August 31, 2026, so don’t use it for a new server. If you use another OS, some instructions may differ slightly.</p>
+<div class="shots shots-1"><img src="img/vps/02.jpg" width="1100" height="472" alt="Choosing Debian" loading="lazy"></div>
+<h3>Additional features</h3>
+<ul><li><strong>Public IPv4:</strong> keep it on. Most applications need it.</li><li><strong>Public IPv6:</strong> turn it on.</li><li><strong>Automatic backups:</strong> turn them off to save $0.70 a month. You can take manual snapshots for free.</li></ul>
+<div class="shots shots-1"><img src="img/vps/03.jpg" width="1100" height="569" alt="Additional features" loading="lazy"></div>
+<p>Check the summary, then deploy.</p>
+<div class="shots shots-1"><img src="img/vps/04.png" width="772" height="1596" alt="Deploy summary" loading="lazy"></div>
+<p>The server shows <strong>Installing</strong>, then <strong>Running</strong>. Open the <strong>...</strong> menu and choose <strong>Server Details</strong>.</p>
+<div class="shots shots-1"><img src="img/vps/05.png" width="1100" height="192" alt="The server installing" loading="lazy"></div>
+<div class="shots shots-1"><img src="img/vps/06.jpg" width="1100" height="425" alt="The Server Details menu" loading="lazy"></div>
+<p>Server Details is where you’ll find your IP addresses and root password. Keep the password private.</p>
+<div class="shots shots-1"><img src="img/vps/07.jpg" width="1100" height="604" alt="Server information" loading="lazy"></div>
+<h2>2. CONNECT YOUR DOMAIN</h2>
+<p>At your registrar (GoDaddy here), click your domain, then <strong>DNS</strong>, then <strong>DNS Records</strong>.</p>
+<div class="shots shots-1"><img src="img/vps/08.jpg" width="1100" height="506" alt="GoDaddy’s DNS page" loading="lazy"></div>
+<p>Delete old records that point somewhere else, especially the <strong>A</strong> record that says <strong>Parked</strong>. Leave the <strong>NS</strong> records alone, and keep the www CNAME.</p>
+<div class="shots shots-1"><img src="img/vps/09.jpg" width="1100" height="676" alt="Selecting old DNS records" loading="lazy"></div>
+<h3>IPv4: two A records</h3>
+<p>Copy the <strong>IP Address</strong> from Vultr, then select <strong>Add New Record</strong> in GoDaddy.</p>
+<div class="shots shots-1"><img src="img/vps/10.png" width="812" height="256" alt="The server’s IP address" loading="lazy"></div>
+<div class="table-wrap"><table><tr><th>Type</th><th>Name</th><th>What it does</th></tr><tr><td>A</td><td>@</td><td>Sends yourdomain.com to your server.</td></tr><tr><td>A</td><td>*</td><td>Sends subdomains such as blog.yourdomain.com there too.</td></tr></table></div>
+<p>Put your IPv4 address in <strong>Value</strong> for both, then <strong>Save All Records</strong>.</p>
+<div class="shots shots-1"><img src="img/vps/11.jpg" width="1100" height="490" alt="Adding two A records" loading="lazy"></div>
+<h3>IPv6: one AAAA record</h3>
+<p>In Vultr, go to <strong>Settings</strong>, then <strong>IPv6</strong>, and copy the address.</p>
+<div class="shots shots-1"><img src="img/vps/12.jpg" width="1100" height="697" alt="The IPv6 settings" loading="lazy"></div>
+<p>In GoDaddy, add a record of type <strong>AAAA</strong> with name @, paste the IPv6 address and save.</p>
+<div class="shots shots-1"><img src="img/vps/13.png" width="1100" height="285" alt="Adding an AAAA record" loading="lazy"></div>
+<p>You should now see your records in the list. If a <strong>Parked</strong> record is still there, delete it.</p>
+<div class="shots shots-1"><img src="img/vps/14.jpg" width="1100" height="1100" alt="The finished list of records" loading="lazy"></div>
+<p>If your domain was hosted somewhere else (Netlify, for example), delete those old DNS records too.</p>
+<div class="shots shots-1"><img src="img/vps/15.png" width="595" height="582" alt="Deleting an old Netlify record" loading="lazy"></div>
+<h3>Test it</h3>
+<p>On your own computer, ping your domain. The reply should show your server’s IP address. Press Ctrl+C to stop. DNS changes can take a while to appear.</p>
+<pre><code>ping yourdomain.com</code></pre>
+<div class="shots shots-1"><img src="img/vps/16.png" width="1100" height="245" alt="Ping replies" loading="lazy"></div>
+<h2>3. SET UP THE WEB SERVER</h2>
+<h3>Log in</h3>
+<p>Connect from your terminal. Type yes to trust the server the first time, then paste the root password from Vultr. Nothing appears as you paste; that’s normal.</p>
+<pre><code>ssh root@yourdomain.com</code></pre>
+<div class="shots shots-1"><img src="img/vps/17.png" width="1100" height="709" alt="Logging in over SSH" loading="lazy"></div>
+<h3>Install Nginx</h3>
+<pre><code>apt update
+apt upgrade
+apt install nginx</code></pre>
+<h3>Configure your site</h3>
+<pre><code>nano /etc/nginx/sites-available/mysite</code></pre>
+<p>Paste this in:</p>
+<pre><code>server {
+    listen 80;
+    listen [::]:80;
+    server_name yourdomain.com www.yourdomain.com;
+    root /var/www/mysite;
+    index index.html index.htm index.nginx-debian.html;
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}</code></pre>
+<p>To save in nano: press Ctrl+X, then Y, then Enter.</p>
+<h3>Make your first page</h3>
+<pre><code>mkdir -p /var/www/mysite
+nano /var/www/mysite/index.html
+&lt;!DOCTYPE html&gt;
+&lt;h1&gt;Meeooowwww Hello World!&lt;/h1&gt;
+&lt;p&gt;I am your website! Thank you for making it :3&lt;/p&gt;
+&lt;p&gt;Please open me!&lt;/p&gt;</code></pre>
+<p>Save the same way.</p>
+<div class="shots shots-1"><img src="img/vps/18.png" width="638" height="511" alt="index.html in nano" loading="lazy"></div>
+<h3>Turn the site on</h3>
+<p>Link your config into sites-enabled, remove the default welcome page, test, and reload.</p>
+<pre><code>ln -s /etc/nginx/sites-available/mysite /etc/nginx/sites-enabled/
+rm -f /etc/nginx/sites-enabled/default
+nginx -t
+systemctl reload nginx</code></pre>
+<h3>Hide the version number (optional)</h3>
+<p>Open the main config, find # server_tokens off;, remove the #, save, and reload.</p>
+<pre><code>nano /etc/nginx/nginx.conf
+systemctl reload nginx</code></pre>
+<div class="shots shots-1"><img src="img/vps/19.png" width="572" height="366" alt="server_tokens in nginx.conf" loading="lazy"></div>
+<h3>Open the firewall</h3>
+<p>Vultr turns the firewall on by default. Allow web traffic, and make sure SSH (port 22) stays allowed so you aren’t locked out.</p>
+<pre><code>ufw allow 22/tcp
+ufw allow 80/tcp
+ufw allow 443/tcp
+ufw status</code></pre>
+<p>Visit http://yourdomain.com. See your website!!</p>
+<div class="shots shots-1"><img src="img/vps/20.png" width="590" height="403" alt="The finished page: “Meeooowwww Hello World!”" loading="lazy"></div>
+<h2>4. ADD HTTPS</h2>
+<p>The browser says “Not Secure” until you add a certificate. Certbot gets a free one and updates your Nginx config for you.</p>
+<pre><code>apt install certbot python3-certbot-nginx
+certbot --nginx -d yourdomain.com -d www.yourdomain.com</code></pre>
+<p>Answer the prompts, then reload your site. It should now open with https://.</p>
+<h2>TROUBLESHOOTING</h2>
+<h3>“Connection refused”</h3>
+<p>Usually the firewall is blocking web traffic, or Nginx isn’t running. Check both:</p>
+<pre><code>ufw status
+systemctl status nginx</code></pre>
+<p>Ports 22, 80 and 443 should say <strong>ALLOW</strong>. If the firewall is inactive, add the three rules above <strong>before</strong> running ufw enable. Nginx should say <strong>active (running)</strong>; press q to leave that screen. If it isn’t running:</p>
+<pre><code>systemctl start nginx</code></pre>
+<h3>“Welcome to nginx!” instead of your site</h3>
+<div class="shots shots-1"><img src="img/vps/21.png" width="673" height="303" alt="The default nginx page" loading="lazy"></div>
+<p>Nginx is serving the default configuration. See which sites are enabled, remove the default, and check that yours is listed.</p>
+<pre><code>ls -la /etc/nginx/sites-enabled/
+rm -f /etc/nginx/sites-enabled/default
+ls -la /etc/nginx/sites-enabled/mysite
+nginx -t
+systemctl reload nginx</code></pre>
+<p>More help: <a href="https://landchad.net/basic/nginx/" target="_blank" rel="noopener">LandChad’s Nginx guide</a></p>
+  </article>
+  <div id="admin-link-mobile"></div>
+</div>
+
+<footer class="mini-footer">
+  <div class="content mini-footer-inner">
+    <div class="mini-footer-row">
+      [<a href="../../index.html">soniapolis</a>][2026][<span id="admin-link-footer"></span>]
+    </div>
+    <div class="mini-footer-row">
+      [<a href="mailto:sonia@soniapolis.com">email</a>][<a href="../../navigation/about.html">about</a>][<a href="../../index.html?contact=1">message</a>]
+    </div>
+  </div>
+</footer>
+</body>
+</html>

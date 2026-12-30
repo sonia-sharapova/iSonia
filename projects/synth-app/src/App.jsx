@@ -132,24 +132,19 @@ const App = () => {
 
     if (isLoading) {
         return (
-            <div className="min-h-screen bg-gray-900 text-white flex items-center justify-center">
-                <div className="text-center">
-                    <div className="w-12 h-12 rounded-full bg-blue-100 animate-pulse mx-auto mb-4"></div>
-                    <p>Loading Synth...</p>
-                </div>
-            </div>
+            <p className="syn-loading">Loading Synth...</p>
         );
     }
 
     return (
-        <div className="min-h-screen bg-slate-400 text-white p-8">
-            <div className="max-w-4xl mx-auto">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div className="space-y-8">
-                        <div className="bg-zinc-400 p-6 border border-black">
-                            <h2 className="text-2xl text-white mb-4">Harp</h2>
+        <div className="syn">
+            <div className="syn-inner">
+                <div className="syn-cols">
+                    <div className="syn-left">
+                        <div className="syn-box">
+                            <h2 className="syn-title">Harp</h2>
                             <div
-                                className="grid grid-cols-12 gap-1"
+                                className="syn-keys"
                                 onMouseLeave={() => {
                                     // Stop all playing notes when mouse leaves the keyboard area
                                     Object.keys(oscillators.current).forEach(note => stopNote(parseInt(note)));
@@ -158,11 +153,7 @@ const App = () => {
                                 {Array.from({ length: 12 * octaves }, (_, i) => (
                                     <button
                                         key={i}
-                                        className={`${
-                                            scales[selectedScale].intervals.includes(i % 12)
-                                                ? 'border border-black bg-blue-200 hover:bg-blue-300'
-                                                : 'bg-orange-100'
-                                        } h-24 rounded transition-colors`}
+                                        className={`syn-key${scales[selectedScale].intervals.includes(i % 12) ? '' : ' is-off'}`}
                                         onMouseDown={() => playNote(i)}
                                         onMouseUp={() => stopNote(i)}
                                         onMouseEnter={(e) => {
@@ -199,13 +190,13 @@ const App = () => {
                         </div>
                     </div>
 
-                    <div className="bg-slate-300 p-6 border border-black">
-                        <h2 className="text-2xl text-gray-500 mb-4">Controls</h2>
+                    <div className="syn-box">
+                        <h2 className="syn-title">Controls</h2>
 
-                        <div className="mb-4">
-                            <label className="block mb-2 text-gray-500">Scale</label>
+                        <div className="syn-row">
+                            <label className="syn-label">Scale</label>
                             <select
-                                className="w-full bg-slate-400 p-2 rounded border border-black"
+                                className="syn-select"
                                 value={selectedScale}
                                 onChange={(e) => setSelectedScale(e.target.value)}
                             >
@@ -213,25 +204,25 @@ const App = () => {
                                     <option key={key} value={key}>{scale.name}</option>
                                 ))}
                             </select>
-                            <p className="mt-2 text-sm text-neutral-300">
+                            <p className="syn-note">
                                 {scales[selectedScale].description}
                             </p>
                         </div>
 
-                        <div className="mb-4">
-                            <label className="block mb-2 text-gray-500">Octaves: {octaves}</label>
+                        <div className="syn-row">
+                            <label className="syn-label">Octaves: {octaves}</label>
                             <input
                                 type="range"
                                 min="1"
                                 max="5"
                                 value={octaves}
                                 onChange={(e) => setOctaves(parseInt(e.target.value))}
-                                className="w-full"
+                                className="syn-range"
                             />
                         </div>
 
-                        <div className="mb-4">
-                            <label className="block mb-2 text-gray-500">Sustain: {sustain.toFixed(1)}</label>
+                        <div className="syn-row">
+                            <label className="syn-label">Sustain: {sustain.toFixed(1)}</label>
                             <input
                                 type="range"
                                 min="0"
@@ -239,12 +230,12 @@ const App = () => {
                                 step="0.1"
                                 value={sustain}
                                 onChange={(e) => setSustain(parseFloat(e.target.value))}
-                                className="w-full"
+                                className="syn-range"
                             />
                         </div>
 
-                        <div className="mb-4">
-                            <label className="block mb-2 text-gray-500">Reverb: {reverb.toFixed(1)}</label>
+                        <div className="syn-row">
+                            <label className="syn-label">Reverb: {reverb.toFixed(1)}</label>
                             <input
                                 type="range"
                                 min="0"
@@ -252,20 +243,16 @@ const App = () => {
                                 step="0.1"
                                 value={reverb}
                                 onChange={(e) => setReverb(parseFloat(e.target.value))}
-                                className="w-full"
+                                className="syn-range"
                             />
                         </div>
                     </div>
                 </div>
-                <nav className="flex justify-between items-center mt-8">
-                    <div className="flex gap-4">
+                <nav className="syn-actions">
+                    <div className="syn-actions-row">
                         <button
                             onClick={isRecording ? stopRecording : startRecording}
-                            className={`px-6 py-4 border border-black ${
-                                isRecording
-                                    ? 'bg-red-600 hover:bg-red-700'
-                                    : 'bg-cyan-600 hover:bg-cyan-700'
-                            }`}
+                            className={`syn-btn${isRecording ? ' is-rec' : ''}`}
                         >
                             {isRecording ? 'Stop Recording' : 'Record'}
                         </button>
@@ -273,9 +260,9 @@ const App = () => {
                 </nav>
 
                 {recordedAudioUrl && (
-                    <div className="mt-8 p-4 bg-gray-300">
-                        <h2 className="text-xl mb-4">Recorded Audio</h2>
-                        <audio controls src={recordedAudioUrl} className="w-full" />
+                    <div className="syn-box syn-recorded">
+                        <h2 className="syn-title">Recorded Audio</h2>
+                        <audio controls src={recordedAudioUrl} className="syn-audio" />
                         <button
                             onClick={() => {
                                 const a = document.createElement('a');
@@ -283,7 +270,7 @@ const App = () => {
                                 a.download = 'synth-recording.webm';
                                 a.click();
                             }}
-                            className="mt-4 px-4 py-2 bg-green-200 hover:bg-green-300 rounded"
+                            className="syn-btn"
                         >
                             Download Recording
                         </button>

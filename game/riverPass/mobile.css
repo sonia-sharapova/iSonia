@@ -16,17 +16,19 @@
 }
 
 #mobile-warning-content {
-    background: #eae4e4;
-    padding: 40px 30px;
-    border-radius: 10px;
+    background: #fafafa;
+    padding: 36px 30px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
     text-align: center;
     max-width: 400px;
 }
 
 #mobile-warning-content h2 {
-    color: #333;
+    color: #666;
     margin-bottom: 15px;
     font-size: 24px;
+    font-weight: 400;
 }
 
 #mobile-warning-content p {

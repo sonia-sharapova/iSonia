@@ -58,11 +58,13 @@ const HubData = (() => {
     ]);
 
     const guides = () => cards('learning', [
-        ['web-design', 'Web Design Tutorials', 'Make your own website, from a first HTML page to hands-on projects.'],
+        ['websites-101', 'Websites 101', 'Everything for your own corner of the web, in order: learn it, build it, put it online.'],
         ['algorithms', 'Algorithms', 'A crash course in algorithms.'],
         ['machine-learning', 'Machine Learning', 'Overviews of machine learning and AI.'],
         ['hpc', 'High Performance Computing', 'Parallel computing, Go and HPC.'],
-        ['privacy', 'Privacy', 'Take back control of your data.']
+        ['privacy', 'Privacy Tools', 'Take back control of your data.'],
+        ['fun-coding', 'Fun Coding', 'Projects for making your devices your own.'],
+        ['guest-lessons', 'Guest Lessons', 'By friends, inspired by the lessons here.']
     ]);
 
     // The hub's own hand-picked shortcuts — a plain links list, not category pages.
@@ -92,7 +94,7 @@ const HubData = (() => {
         ['tech-arrrrgh', 'Arrrrgh', 'Open source and free media.', 'tech'],
         ['community', 'Community', 'Blogs, interviews, news, magazines, forums and personal sites.', 'tech']
     ]) });
-    const guidesSection = () => ({ id: 'guides', title: 'Guides', type: 'cards', intro: "Step-by-step write-ups and how-tos I've put together.", items: guides() });
+    const guidesSection = () => ({ id: 'guides', title: 'References and Guides', type: 'cards', intro: "Step-by-step write-ups and how-tos I've put together.", items: guides() });
     const favouritesSection = () => ({ id: 'favourites', title: 'My Favourites', type: 'links', intro: '', items: favourites() });
 
     // shown with each section's picture on the hub until a page is picked (admin-editable there, saved as `intro`)
@@ -158,6 +160,13 @@ const HubData = (() => {
         const archiveHrefs = data.find(s => s.id === 'archive').items.map(it => it.href);
         data.forEach(s => { if (s.id === 'topics') s.items = (s.items || []).filter(it => !archiveHrefs.includes(it.href)); });
         if (!data.some(isGuides)) data.push(guidesSection());
+        // Websites 101 (first), Fun Coding and Guest Lessons (last) were added later: a list saved before them gets them
+        const g = data.find(isGuides), hasGuide = slug => (g.items || []).some(it => (it.href || '').endsWith('/' + slug + '.html'));
+        const [web, ...last] = ['websites-101', 'fun-coding', 'guest-lessons'].map(slug => guides().find(it => it.href.endsWith('/' + slug + '.html')));
+        g.items = (hasGuide('websites-101') ? [] : [web]).concat(g.items || [], last.filter(it => !hasGuide(it.href.split('/').pop().replace('.html', ''))))
+            .filter(it => !/(^|\/)web-design\.html/.test(it.href || ''));   // Web Design Tutorials is now a section of Websites 101
+        g.items.forEach(it => { if (it.title === 'Privacy') it.title = 'Privacy Tools'; });
+        g.title = 'References and Guides';
         data.forEach(s => {
             if (s.id === 'tech') s.title = 'Technology Resources';
             if (s.id === 'archive') s.title = 'Archives';

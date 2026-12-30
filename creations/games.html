@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Sonia's Games ^_^</title>
     <link rel="icon" href="/images/icons/heart3.png" />
-    <link rel="stylesheet" href="../styles/stylesheet.css">
+    <link rel="stylesheet" href="../styles/stylesheet.css?v=20261232">
     <link rel="stylesheet" href="../styles/mobile.css">
     <link rel="stylesheet" href="display.css">
 
@@ -27,16 +27,19 @@
             width: 100%;
         }
 
+        /* every preview the same size */
+        .games .grid { background: none; }
+        .games .item .preview img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; box-sizing: border-box; object-fit: cover; }
     </style>
   <link rel="stylesheet" href="../styles/forum.css">
-  <script src="/scripts/nav-menu.js?v=20261202" defer></script>
+  <script src="/scripts/nav-menu.js?v=20261230" defer></script>
 </head>
 <body class="m2 p-games">
 <nav class="navigation">
   <a href="../index.html" class="nav-item">HOME</a>
-  <a href="../creations/projects.html" class="nav-item" aria-current="page">PORTFOLIO</a>
+  <a href="../navigation/portfolio.html" class="nav-item">PORTFOLIO</a>
   <a href="../navigation/resources.html" class="nav-item">RESOURCES</a>
-  <a href="../navigation/archive.html" class="nav-item">ARCHIVE</a>
+  <a href="../creations/projects.html" class="nav-item" aria-current="page">PROJECTS</a>
   <a href="../navigation/about.html" class="nav-item">ABOUT</a>
 </nav>
 
@@ -84,6 +87,7 @@
     
     <h1 class="page-title">Web Games</h1>
     <hr>
+  <a class="page-back" href="projects.html" style="text-decoration: none; font-size: 18px; color: #881010">← BACK TO PROJECTS</a>
 
 </div>
 
@@ -93,7 +97,7 @@
 
         <div class="grid">
             <!-- Game 1: River Crossing -->
-            <a href="../game/riverPass/riverPass.html" class="item">
+            <a href="../game/riverPass/riverPass.html" class="item" target="_blank" rel="noopener">
                 <div class="preview">
                     <img src="../game/riverPass/images/bckg.png" alt="River Crossing">
                 </div>
@@ -105,21 +109,10 @@
                 </div>
             </a>
 
-            <!-- Game: Glass Shatter -->
-            <a href="../game/shatter/shatter.html" class="item">
-                <div class="preview">
-                    <img src="../images/projects/preview/glass_shattered.png" alt="Shattered Glass">
-                </div>
-                <div class="info">
-                    <h2>Break Glass</h2>
-                    <p>Relieve your tension by breaking some glass >:) Creates unique fractals and shatter sounds per hit.</p>
-                </div>
-            </a>
-
             <!-- Game: Synthesizer -->
             <a href="../projects/synth.html" class="item">
                 <div class="preview">
-                    <img src="../images/projects/preview/synth.png" alt="Synthesizer">
+                    <img src="thumbs/synth.jpg?v=20261231" alt="Synthesizer">
                 </div>
                 <div class="info">
                     <h2>Synthesizer</h2>
@@ -127,16 +120,50 @@
                 </div>
             </a>
 
+            <!-- Game: Glass Shatter -->
+            <a href="../game/shatter/shatter.html" class="item" target="_blank" rel="noopener">
+                <div class="preview">
+                    <img src="thumbs/glass.jpg?v=20261236" alt="flowers 4 u">
+                </div>
+                <div class="info">
+                    <h2>flowers 4 u</h2>
+                    <p>Relieve your tension by breaking some glass >:) A flower vending machine with four glass doors, cracks that grow like trees, and a bouquet behind each one.</p>
+                </div>
+            </a>
 
+            <!-- Casual Terrorist games -->
+            <a href="https://games.casualterrorist.com/ultrapremiumhoney/index.html" class="item" target="_blank" rel="noopener">
+                <div class="preview">
+                    <img src="thumbs/honey-play.jpg" alt="UltrapremiumHoney">
+                </div>
+                <div class="info">
+                    <h2>UltrapremiumHoney</h2>
+                    <p>pew pew, buzz buzz, sting sting</p>
+                </div>
+            </a>
+            <a href="https://games.casualterrorist.com/people/index.html" class="item" target="_blank" rel="noopener">
+                <div class="preview">
+                    <img src="thumbs/crosshairs-play.jpg" alt="Splitting Crosshairs">
+                </div>
+                <div class="info">
+                    <h2>Splitting Crosshairs</h2>
+                    <p>I spy with my little eye..</p>
+                </div>
+            </a>
+            <a href="https://games.casualterrorist.com/fishing/index.html" class="item" target="_blank" rel="noopener">
+                <div class="preview">
+                    <img src="thumbs/fishing-play.jpg" alt="Fishing">
+                </div>
+                <div class="info">
+                    <h2>Fishing</h2>
+                    <p>reel that thing in!!</p>
+                </div>
+            </a>
         </div>
 
     </div>
     <div id="admin-link-mobile"></div>
 </div>
-
-<script>
-    animate();
-</script>
 
 <footer class="mini-footer">
   <div class="content mini-footer-inner">

@@ -1,0 +1,88 @@
+/* Lesson pages (learning/www/*.html, learning/additional/*.html): one readable column of text beside the shared
+   .sidebar. Only the article is styled here; page title, .content and .sidebar are the shared ones. */
+
+.lesson {
+    flex: 1;
+    min-width: 0;
+    margin: 20px 0 5%;
+    font-size: 17px;
+    line-height: 1.65;
+    color: #555;
+    overflow-wrap: break-word;
+}
+.lesson > p, .lesson > ul, .lesson > ol, .lesson > h2, .lesson > h3, .lesson > h4 { max-width: 760px; }
+.lesson > :first-child { margin-top: 0; }
+
+.lesson h2 {
+    margin: 44px 0 14px;
+    padding-bottom: 8px;
+    font-size: 24px;
+    font-weight: normal;
+    color: #666666;
+    border-bottom: 1px solid #bcbcbc;
+}
+.lesson h3 { margin: 30px 0 8px; font-size: 19px; font-weight: normal; color: #45a049; }
+.lesson h4 { margin: 22px 0 6px; font-size: 17px; font-weight: 500; color: #666666; }
+.lesson p { margin: 0 0 14px; }
+.lesson ul, .lesson ol { margin: 0 0 16px; padding-left: 24px; }
+.lesson li { margin: 4px 0; }
+
+/* the !importants undo the site-wide phone rule that turns every link into a 44px flex box */
+.lesson a {
+    display: inline !important;
+    min-height: 0 !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    color: #47649a;
+    text-decoration: none;
+    border-bottom: 1px solid #c9d3e6;
+}
+.lesson a:hover { color: #45a049; border-bottom-color: currentColor; }
+
+.lesson code, .lesson pre { font-family: 'Courier New', monospace; font-size: 15px; }
+.lesson code { color: #444; }
+.lesson pre {
+    max-width: 760px;
+    box-sizing: border-box;
+    margin: 0 0 16px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    line-height: 1.5;
+    background: #fff;
+    border: 1px solid #d5d5d5;
+    tab-size: 4;
+}
+
+.lesson .greentext { font-family: 'Courier New', monospace; font-size: 15px; color: #789922; }
+.lesson-note, .lesson-byline { padding: 10px 14px; background: #f9f9f9; border: 1px solid #c9c9c9; font-size: 15px; }
+
+/* pictures: never larger than their own size */
+.lesson .shots { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; margin: 4px 0 20px; max-width: 760px; }
+.lesson .shots img { max-width: 100%; height: auto; max-height: 460px; width: auto; border: 1px solid #ddd; background: #fff; box-sizing: border-box; }
+.lesson .shots-2 img { max-width: calc(50% - 6px); max-height: 320px; }
+.lesson .shots-6 img { max-width: calc(33.33% - 8px); max-height: 200px; }
+
+.lesson .table-wrap { max-width: 760px; margin: 0 0 18px; overflow-x: auto; }
+.lesson table { width: 100%; border-collapse: collapse; background: #fff; font-size: 15px; line-height: 1.45; }
+.lesson th, .lesson td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; vertical-align: top; }
+.lesson th { background: #f0f0f0; font-weight: 500; }
+
+.lesson .checklist { list-style: none; padding: 0; }
+.lesson .checklist label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.lesson .checklist input { flex: 0 0 auto; width: 16px; height: 16px; min-height: 0; margin: 6px 0 0; accent-color: #45a049; }
+.lesson .checklist input:checked + span { color: #999; text-decoration: line-through; }
+
+.inspo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+.lesson .inspo-grid a { display: block !important; border: none; font-size: 14px; }
+.inspo-grid img { display: block; width: 100%; height: 145px; object-fit: cover; object-position: top; border: 1px solid #ccc; box-sizing: border-box; }
+.inspo-grid span { display: block; margin-top: 6px; }
+
+.lesson-pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+.lesson-pages img { width: 100%; height: auto; border: 1px solid #ccc; box-sizing: border-box; }
+
+@media (max-width: 768px) {
+    .lesson { width: 100%; font-size: 16px; }
+    .lesson .shots-2 img, .lesson .shots-6 img { max-width: calc(50% - 6px); }
+    .lesson-pages { grid-template-columns: 1fr; }
+}
+@media (min-width: 769px) { #lesson-nav { position: sticky; top: 100px; align-self: flex-start; max-height: calc(100vh - 120px); overflow-y: auto; } }

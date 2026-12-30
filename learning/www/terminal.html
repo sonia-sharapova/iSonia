@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customizing the Terminal</title>
+  <link rel="icon" href="/images/icons/heart3.png" />
+  <link rel="stylesheet" href="../../styles/stylesheet.css?v=20261232">
+  <link rel="stylesheet" href="../../styles/mobile.css">
+  <link rel="stylesheet" href="../../styles/forum.css">
+  <link rel="stylesheet" href="../www/lesson.css?v=20261229">
+  <script src="../../scripts/admin.js" defer></script>
+  <script src="/scripts/nav-menu.js?v=20261230" defer></script>
+  <script src="../www/lesson.js?v=20261229" defer></script>
+</head>
+<body class="m2 p-learning p-lesson">
+<nav class="navigation">
+  <a href="../../index.html" class="nav-item">HOME</a>
+  <a href="../../navigation/portfolio.html" class="nav-item" aria-current="page">PORTFOLIO</a>
+  <a href="../../navigation/resources.html" class="nav-item">RESOURCES</a>
+  <a href="../../creations/projects.html" class="nav-item">PROJECTS</a>
+  <a href="../../navigation/about.html" class="nav-item">ABOUT</a>
+</nav>
+
+<div class="board-bar">
+  <div class="content board-bar-inner">
+      <div class="board-list">
+        [
+        <a href="../../personal/anime.html" data-name="Anime">a</a>
+        <span class="board-sep">/</span>
+        <a href="../../random.html" data-name="Random">b</a>
+        <span class="board-sep">/</span>
+        <a href="../../learning/web/privacy-checklist.html" data-name="Tech">g</a>
+        <span class="board-sep">/</span>
+        <a href="../../photos.html" data-name="Photography">p</a>
+        <span class="board-sep">/</span>
+        <a href="../../navigation/resources/torrents.html" data-name="Torrents &amp; Streaming">t</a>
+        <span class="board-sep">/</span>
+        <a href="../../creations/games.html" data-name="Games">v</a>
+        <span class="board-sep">/</span>
+        <a href="../../navigation/learning/all.html" data-name="Do It Yourself">diy</a>
+        <span class="board-sep">/</span>
+        <span class="board-empty" data-name="Fashion">fa</span>
+        <span class="board-sep">/</span>
+        <a href="../../navigation/resources/design.html" data-name="Graphic Design">gd</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/books.html" data-name="Literature">lit</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/music.html" data-name="Music">mu</a>
+        <span class="board-sep">/</span>
+        <a href="../../creations/art.html" data-name="Papercraft &amp; Origami">po</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/movies.html" data-name="Television &amp; Film">tv</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/cards.html" data-name="Pok&eacute;mon">vp</a>
+        ]
+        <span class="board-admin">[<span id="admin-link-area"></span>]</span>
+      </div>
+      <div class="board-socials">
+        [<a href="https://github.com/sonia-sharapova" target="_blank" rel="noopener">github</a>][<a href="https://www.linkedin.com/in/sonia-sharapova/" target="_blank" rel="noopener">linkedin</a>][<a href="../../navigation/about.html">about</a>]
+      </div>
+  </div>
+</div>
+
+<div class="title-container">
+  <h1 class="page-title">Customizing the Terminal</h1>
+  <hr>
+  <a class="page-back" href="../../navigation/learning/fun-coding.html" style="text-decoration: none; font-size: 18px; color: #881010">← BACK TO FUN CODING</a>
+</div>
+
+<div class="content has-sidebar">
+  <!-- the lesson list is filled in by lesson.js -->
+  <nav class="sidebar" id="lesson-nav" aria-label="Lessons"></nav>
+  <article class="lesson">
+<p>Intro to Bash scripting. What we will do: customize our terminal so that it’s not ugly ^_^</p>
+<ul><li>Themes! Yay!</li><li>Cutie welcome messages</li><li>World of possibilities</li></ul>
+<div class="shots shots-1"><img src="img/terminal/image21.png" width="400" height="291" alt="Domo at a computer" loading="lazy"></div>
+<h2>Terminal &gt;_&lt;</h2>
+<p>Allows you to talk 2 ur computer. Find terminal in your Applications: cmd+space → search for ‘terminal’ → press enter.</p>
+<ul><li><strong>Terminal</strong>: interface for you to talk to your computer</li><li><strong>Scripting</strong>: the language with which to talk to ur computer</li></ul>
+<h2>Goal: themes, welcome messages</h2>
+<div class="shots shots-2"><img src="img/terminal/image9.png" width="1100" height="720" alt="Terminal welcome messages" loading="lazy"><img src="img/terminal/image3.png" width="622" height="600" alt="Terminal welcome messages" loading="lazy"></div>
+<p>For a theme: Terminal (upper left, next to the apple logo) → Settings → Profiles, and pick whatever you want.</p>
+<h2>Scripts: Bash? Shell? Zsh?</h2>
+<p><strong>zsh</strong>: symbol is %. Idk, lame.</p>
+<div class="shots shots-2"><img src="img/terminal/image2.jpg" width="1100" height="1393" alt="zsh" loading="lazy"><img src="img/terminal/image19.png" width="800" height="516" alt="zsh" loading="lazy"></div>
+<p><strong>bash</strong>: symbol is $. Bourne-again shell (jk, named after Stephen Bourne, og bourne shell; like “born-again” bc he made it better).</p>
+<div class="shots shots-2"><img src="img/terminal/image1.png" width="220" height="307" alt="bash" loading="lazy"><img src="img/terminal/image6.jpg" width="234" height="108" alt="bash" loading="lazy"></div>
+<p>Make sure you are in bash (not zsh):</p>
+<pre><code>name-name-blah-blah% exec bash</code></pre>
+<p>Should turn into:</p>
+<pre><code>name-name-blah-blah$</code></pre>
+<p>To go back (if u want):</p>
+<pre><code>$ exec zsh</code></pre>
+<h2>Check your directory: aka where u r in the comp</h2>
+<p>pwd == wya</p>
+<pre><code>$ pwd</code></pre>
+<p>Shows you your location in da file system.</p>
+<ul><li><strong>Directory</strong>: like a folder</li><li><strong>File</strong>: you know! A file!</li><li>Root directory: <code>~</code></li><li>Current: <code>.</code></li><li>Parent (up one): <code>..</code></li><li>Everything else: <code>./Folder/Folder/File</code></li></ul>
+<p>This would be <code>~/Documents/Work_Docs/Resumes/my_resume.pdf</code>:</p>
+<div class="shots shots-1"><img src="img/terminal/image4.png" width="1100" height="502" alt="A resume inside nested folders in Finder" loading="lazy"></div>
+<h2>Your files</h2>
+<p>From the root directory (can run <code>cd ~</code> to make sure), run:</p>
+<pre><code>$ ls
+$ ls -la</code></pre>
+<ul><li>ls: list everything in this directory</li><li>-l: long list (permissions)</li><li>-a: list ANYTHING (hidden files). Period in front means it’s private</li></ul>
+<p>Make sure you see the <code>.bashrc</code> file on the right. Alternatives: <code>.bash_profile</code>, or <code>.zshrc</code> for zsh.</p>
+<div class="shots shots-1"><img src="img/terminal/image5.png" width="1100" height="558" alt="ls -la output" loading="lazy"></div>
+<p>Left side: permissions. The first character says if it’s a directory; 2-5 are your permissions. Should have w, r, and x:</p>
+<ul><li>w: “write”</li><li>r: “read”</li><li>x: “execute”</li></ul>
+<h3>Permissions….</h3>
+<p>If you get the message “Don’t have access” (or something like that), run:</p>
+<pre><code>$ chmod +w ~/.bashrc     (writing permissions)
+$ chmod +x ~/.bashrc     (executing permissions)</code></pre>
+<h2>.bashrc file</h2>
+<p>This is the configuration file: scripts that execute every time a Bash session starts. Good for visuals and shortcuts. From the root directory, run:</p>
+<pre><code>$ vim ~/.bashrc</code></pre>
+<p>vim: Vi IMproved, text editor. You’re now in the text editor!! (It’ll have different text.)</p>
+<div class="shots shots-1"><img src="img/terminal/image23.png" width="1100" height="719" alt="An empty file in vim" loading="lazy"></div>
+<h3>1. Press the ‘i’ key</h3>
+<p>You should see “INSERT”. This means you can edit the file.</p>
+<div class="shots shots-1"><img src="img/terminal/image13.png" width="222" height="114" alt="INSERT mode" loading="lazy"></div>
+<h3>2. Type the following</h3>
+<pre><code>echo "...example text..."</code></pre>
+<p>But with whatever you want it to say. Note: lowkey hard to manipulate, so write somewhere else and copy paste BETWEEN the quotation marks.</p>
+<div class="shots shots-1"><img src="img/terminal/image20.png" width="1100" height="721" alt="ASCII art inside an echo" loading="lazy"></div>
+<h3>3. When done</h3>
+<p>Press [esc], then shift ; (or :), then:</p>
+<ul><li><code>:wq</code>: write then quit</li><li><code>:q!</code>: quit without saving</li></ul>
+<div class="shots shots-1"><img src="img/terminal/image11.png" width="196" height="122" alt=":wq in vim" loading="lazy"></div>
+<p>To view without editing:</p>
+<pre><code>$ cat ~/.bashrc</code></pre>
+<div class="shots shots-1"><img src="img/terminal/image16.png" width="1078" height="652" alt="cat output" loading="lazy"></div>
+<h2>Recap (format)</h2>
+<pre><code>echo -e "
+[insert text / picture]
+"</code></pre>
+<div class="shots shots-1"><img src="img/terminal/image15.png" width="1100" height="576" alt="A finished welcome message" loading="lazy"></div>
+<p>That’s all!!! Quit terminal and relaunch it to see your changes ^_^</p>
+<h2>Things to paste in</h2>
+<p>Kaomoji: <a href="https://kaomoji.ru/en/" target="_blank" rel="noopener">kaomoji.ru</a>, <a href="https://emojicombos.com/kaomoji" target="_blank" rel="noopener">emojicombos.com</a></p>
+<div class="shots shots-1"><img src="img/terminal/image25.jpg" width="540" height="654" alt="Kaomoji" loading="lazy"></div>
+<p>Ascii art: <a href="https://www.asciiart.eu/" target="_blank" rel="noopener">asciiart.eu</a></p>
+<div class="shots shots-6"><img src="img/terminal/image18.png" width="403" height="383" alt="ASCII art" loading="lazy"><img src="img/terminal/image8.png" width="365" height="239" alt="ASCII art" loading="lazy"><img src="img/terminal/image17.jpg" width="226" height="248" alt="ASCII art" loading="lazy"><img src="img/terminal/image10.jpg" width="236" height="236" alt="ASCII art" loading="lazy"><img src="img/terminal/image14.jpg" width="236" height="236" alt="ASCII art" loading="lazy"><img src="img/terminal/image12.jpg" width="363" height="315" alt="ASCII art" loading="lazy"></div>
+<h2>Bash commands learned</h2>
+<div class="table-wrap"><table><tr><th>Command</th><th>What it does</th></tr><tr><td><code>pwd</code></td><td>print working directory path</td></tr><tr><td><code>cd</code></td><td>change directory</td></tr><tr><td><code>ls</code></td><td>list</td></tr><tr><td><code>ls -a</code></td><td>list all</td></tr><tr><td><code>ls -l</code></td><td>list permissions</td></tr><tr><td><code>.</code></td><td>current</td></tr><tr><td><code>..</code></td><td>parent directory</td></tr><tr><td><code>/</code></td><td>path</td></tr><tr><td><code>echo ""</code></td><td>say this</td></tr><tr><td><code>vim</code></td><td>enter the text editor</td></tr><tr><td><code>cat</code></td><td>view all contents</td></tr><tr><td><code>chmod</code></td><td>change permissions (r: read, w: write, x: execute)</td></tr></table></div>
+  </article>
+  <div id="admin-link-mobile"></div>
+</div>
+
+<footer class="mini-footer">
+  <div class="content mini-footer-inner">
+    <div class="mini-footer-row">
+      [<a href="../../index.html">soniapolis</a>][2026][<span id="admin-link-footer"></span>]
+    </div>
+    <div class="mini-footer-row">
+      [<a href="mailto:sonia@soniapolis.com">email</a>][<a href="../../navigation/about.html">about</a>][<a href="../../index.html?contact=1">message</a>]
+    </div>
+  </div>
+</footer>
+</body>
+</html>

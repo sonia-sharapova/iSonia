@@ -4,12 +4,272 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portfolio</title>
-  <!-- Each project is its own page under portfolio/; this is the "See all" target from the Projects page. -->
-  <meta http-equiv="refresh" content="0; url=portfolio/imaging.html">
-  <link rel="canonical" href="portfolio/imaging.html">
-  <script>window.location.replace('portfolio/imaging.html' + window.location.hash);</script>
+  <link rel="icon" href="/images/icons/heart3.png" />
+  <link rel="stylesheet" href="../styles/stylesheet.css?v=20261232">
+  <link rel="stylesheet" href="../styles/mobile.css">
+  <script src="../scripts/admin.js" defer></script>
+  <link rel="stylesheet" href="../styles/forum.css">
+  <link rel="stylesheet" href="../styles/row-nav.css?v=20261231">
+  <link rel="stylesheet" href="../styles/magazine.css?v=20261236">
+  <script src="/scripts/nav-menu.js?v=20261230" defer></script>
 </head>
-<body>
-  <p>Portfolio: <a href="portfolio/imaging.html">Cardiac Imaging</a>.</p>
+<body class="m2 p-portfolio-hub">
+<nav class="navigation">
+  <a href="../index.html" class="nav-item">HOME</a>
+  <a href="../navigation/portfolio.html" class="nav-item" aria-current="page">PORTFOLIO</a>
+  <a href="../navigation/resources.html" class="nav-item">RESOURCES</a>
+  <a href="../creations/projects.html" class="nav-item">PROJECTS</a>
+  <a href="../navigation/about.html" class="nav-item">ABOUT</a>
+</nav>
+
+<div class="board-bar">
+  <div class="content board-bar-inner">
+      <div class="board-list">
+        [
+        <a href="../personal/anime.html" data-name="Anime">a</a>
+        <span class="board-sep">/</span>
+        <a href="../random.html" data-name="Random">b</a>
+        <span class="board-sep">/</span>
+        <a href="../learning/web/privacy-checklist.html" data-name="Tech">g</a>
+        <span class="board-sep">/</span>
+        <a href="../photos.html" data-name="Photography">p</a>
+        <span class="board-sep">/</span>
+        <a href="../navigation/resources/torrents.html" data-name="Torrents &amp; Streaming">t</a>
+        <span class="board-sep">/</span>
+        <a href="../creations/games.html" data-name="Games">v</a>
+        <span class="board-sep">/</span>
+        <a href="../navigation/learning/all.html" data-name="Do It Yourself">diy</a>
+        <span class="board-sep">/</span>
+        <span class="board-empty" data-name="Fashion">fa</span>
+        <span class="board-sep">/</span>
+        <a href="../navigation/resources/design.html" data-name="Graphic Design">gd</a>
+        <span class="board-sep">/</span>
+        <a href="../personal/books.html" data-name="Literature">lit</a>
+        <span class="board-sep">/</span>
+        <a href="../personal/music.html" data-name="Music">mu</a>
+        <span class="board-sep">/</span>
+        <a href="../creations/art.html" data-name="Papercraft &amp; Origami">po</a>
+        <span class="board-sep">/</span>
+        <a href="../personal/movies.html" data-name="Television &amp; Film">tv</a>
+        <span class="board-sep">/</span>
+        <a href="../personal/cards.html" data-name="Pok&eacute;mon">vp</a>
+        ]
+        <span class="board-admin">[<span id="admin-link-area"></span>]</span>
+      </div>
+      <div class="board-socials">
+        [<a href="https://github.com/sonia-sharapova" target="_blank" rel="noopener">github</a>][<a href="https://www.linkedin.com/in/sonia-sharapova/" target="_blank" rel="noopener">linkedin</a>][<a href="../navigation/about.html">about</a>]
+      </div>
+  </div>
+</div>
+
+<div class="title-container">
+  <div class="title-row">
+    <h1 class="page-title" data-eyebrow="What I’ve made">Portfolio</h1>
+    <nav class="row-nav" aria-label="On this page">
+      <a href="#selected">Projects</a>
+      <a href="#web-apps">Web Apps</a>
+      <a href="#websites">Websites</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#guides">Guides</a>
+      <a href="portfolio/resume.html">Resume</a>
+    </nav>
+  </div>
+  <hr>
+</div>
+
+<div class="content">
+  <div class="mag">
+    <section class="mag-sec" id="selected">
+      <div class="pf-grid">
+        <article class="pf-entry">
+          <h3><a href="portfolio/imaging.html">Cardiac Imaging</a></h3>
+          <div class="pf-meta"><span>Medical imaging</span><span>Python, Go</span></div>
+          <div class="pf-body">
+            <a class="pf-pics" data-label="Cardiac Imaging" href="portfolio/imaging.html" tabindex="-1"><img src="../images/projects/imaging/scan2.gif" alt="" loading="lazy"><img src="../images/projects/imaging/scan_gif.gif" alt="" loading="lazy"><img src="../images/projects/imaging/scan3.gif" alt="" loading="lazy"><img src="../images/projects/imaging/scan1.gif" alt="" loading="lazy"></a>
+            <div class="pf-text"><p>Eeeeek! Cardiac MRI scans overlaid with vectors showing the motion of the heart: the direction and the magnitude. Making it parallel (in Python and Go) got me a best-case speedup of 2.31x – yippee!</p><p class="mag-go"><a href="portfolio/imaging.html">Read more</a><a href="https://github.com/sonia-sharapova/OpticalFlow" target="_blank" rel="noopener" class="ext">Code</a></p></div>
+          </div>
+        </article>
+        <article class="pf-entry">
+          <h3><a href="portfolio/tracing.html">Ray Tracing</a></h3>
+          <div class="pf-meta"><span>Graphics</span><span>OpenMP, CUDA</span></div>
+          <div class="pf-body">
+            <a class="pf-pics" data-label="Ray Tracing" href="portfolio/tracing.html" tabindex="-1"><img src="../images/projects/ray_tracing/spheres.png" alt="" loading="lazy"></a>
+            <div class="pf-text"><p>Did you know you can make 3D shapes just by calculating the correct pixel intensity? Serial vs. parallel vs. CUDA, and across different GPUs nonetheless &gt;:)</p><p class="mag-go"><a href="portfolio/tracing.html">Read more</a><a href="https://github.com/sonia-sharapova/RayTracing_HPC" target="_blank" rel="noopener" class="ext">Code</a></p></div>
+          </div>
+        </article>
+        <article class="pf-entry">
+          <h3><a href="portfolio/nn.html">Neural Network in C</a></h3>
+          <div class="pf-meta"><span>Machine learning</span><span>C, cBLAS, cuBLAS</span></div>
+          <div class="pf-body">
+            <a class="pf-pics" data-label="Neural Network in C" href="portfolio/nn.html" tabindex="-1"><img src="../creations/thumbs/neural-net.jpg" alt="" loading="lazy"></a>
+            <div class="pf-text"><p>You think you know a Neural Net until you have to build it in C... And who loooooves matrix-matrix multiplications?? GPUs!!</p><p class="mag-go"><a href="portfolio/nn.html">Read more</a><a href="https://github.com/sonia-sharapova/ParallelNeuralNet" target="_blank" rel="noopener" class="ext">Code</a></p></div>
+          </div>
+        </article>
+        <article class="pf-entry">
+          <h3><a href="../projects/bezier.html">Plotting Bezier Curves</a></h3>
+          <div class="pf-meta"><span>Interactive</span><span>JavaScript</span></div>
+          <div class="pf-body">
+            <a class="pf-pics" data-label="Plotting Bezier Curves" href="../projects/bezier.html" tabindex="-1"><img src="learning/thumbs/bezier.jpg" alt="" loading="lazy"></a>
+            <div class="pf-text"><p>Play with de Casteljau’s algorithm! Three control points, one slider, and a curve drawn out of straight lines.</p><p class="mag-go"><a href="../projects/bezier.html">Open</a></p></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="mag-sec" id="web-apps">
+      <div class="mag-head"><h2>Web Apps</h2></div>
+      <div class="pf-grid pf-framed">
+        <article class="pf-entry" id="cable-cutter">
+          <div class="pf-strip"><h3><a href="https://cable-cutter.soniapolis.com/" target="_blank" rel="noopener" class="ext">cable-cutter.soniapolis.com</a></h3><span></span></div>
+          <div class="pf-body">
+            <a class="pf-pics" data-label="cable-cutter.soniapolis.com" href="portfolio/web.html#cable-cutter" tabindex="-1"><img src="portfolio/shots/cable.jpg" alt="" loading="lazy"></a>
+            <div class="pf-text"><p>Look up any cable, adapter, connector or device, and find the route between two of them, starting from what you already own.</p></div>
+          </div>
+        </article>
+        <article class="pf-entry" id="agent-atlas">
+          <div class="pf-strip"><h3><a href="https://agentatlas.soniapolis.com/" target="_blank" rel="noopener" class="ext">agentatlas.soniapolis.com</a></h3><span></span></div>
+          <div class="pf-body">
+            <a class="pf-pics" data-label="agentatlas.soniapolis.com" href="portfolio/web.html#agent-atlas" tabindex="-1"><img src="portfolio/shots/atlas.jpg" alt="" loading="lazy"></a>
+            <div class="pf-text"><p>Which AI models and agents to combine on your hardware, and exactly how to connect them.</p></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="mag-sec" id="websites">
+      <div class="mag-head"><h2>Self-Hosted Websites (by me)</h2></div>
+      <div class="pf-grid pf-framed pf-three">
+        <article class="pf-entry" id="soniapolis">
+          <div class="pf-strip"><h3><a href="https://soniapolis.com/" target="_blank" rel="noopener" class="ext">soniapolis.com</a></h3><span></span></div>
+          <div class="pf-body">
+            <a class="pf-pics" data-label="soniapolis.com" href="portfolio/web.html#soniapolis" tabindex="-1"><img src="../creations/thumbs/soniapolis.jpg" alt="" loading="lazy"></a>
+            <div class="pf-text"><p>This site! Designed, built and self-hosted by me from scratch.</p></div>
+          </div>
+        </article>
+        <article class="pf-entry" id="amazing-paragraph">
+          <div class="pf-strip"><h3><a href="https://amazingparagraph.com/" target="_blank" rel="noopener" class="ext">amazingparagraph.com</a></h3><span></span></div>
+          <div class="pf-body">
+            <a class="pf-pics" data-label="amazingparagraph.com" href="portfolio/web.html#amazing-paragraph" tabindex="-1"><img src="portfolio/shots/amazing2.jpg" alt="" loading="lazy"></a>
+            <div class="pf-text"><p>The Amazing Paragraph: a literary magazine that only publishes paragraphs.</p></div>
+          </div>
+        </article>
+        <article class="pf-entry" id="martagirl">
+          <div class="pf-strip"><h3><a href="https://martagirl.com/" target="_blank" rel="noopener" class="ext">martagirl.com</a></h3><span></span></div>
+          <div class="pf-body">
+            <a class="pf-pics" data-label="martagirl.com" href="portfolio/web.html#martagirl" tabindex="-1"><img src="../images/projects/web/martagirl.png" alt="" loading="lazy"></a>
+            <div class="pf-text"><p>A portfolio for my sister :) This was my first time self-hosting a website!</p><p class="mag-go"><a href="https://github.com/sonia-sharapova/martagirl" target="_blank" rel="noopener" class="ext">Code</a></p></div>
+          </div>
+        </article>
+        <article class="pf-entry" id="casualterrorist">
+          <div class="pf-strip"><h3><a href="https://casualterrorist.com/" target="_blank" rel="noopener" class="ext">casualterrorist.com</a></h3><span></span></div>
+          <div class="pf-body">
+            <a class="pf-pics" data-label="casualterrorist.com" href="portfolio/web.html#casualterrorist" tabindex="-1"><img src="../images/projects/web/portfolio.png" alt="" loading="lazy"></a>
+            <div class="pf-text"><p>@casual.terrorist’s page to showcase recent works, sell merchandise and receive commissions.</p><p class="mag-go"><a href="https://github.com/sonia-sharapova/casualterrorist" target="_blank" rel="noopener" class="ext">Code</a></p></div>
+          </div>
+        </article>
+        <article class="pf-entry" id="matt-and-marta">
+          <div class="pf-strip"><h3><a href="portfolio/web.html#matt-and-marta">matt-and-marta.com</a></h3><span>offline</span></div>
+          <div class="pf-body">
+            <a class="pf-pics" data-label="matt-and-marta.com" href="portfolio/web.html#matt-and-marta" tabindex="-1"><img src="../images/projects/web/wedding1.png" alt="" loading="lazy"></a>
+            <div class="pf-text"><p>A wedding website for my sister and my brother-in-law, with a self-hosted rsvp form.</p><p class="mag-go"><a href="portfolio/web.html#matt-and-marta">Previews</a><a href="https://github.com/sonia-sharapova/matt-and-marta" target="_blank" rel="noopener" class="ext">Code</a></p></div>
+          </div>
+        </article>
+        <article class="pf-entry" id="soniapolis-v1">
+          <div class="pf-strip"><h3><a href="portfolio/web.html#soniapolis-v1">soniapolis version 1</a></h3><span></span></div>
+          <div class="pf-body">
+            <a class="pf-pics" data-label="soniapolis version 1" href="portfolio/web.html#soniapolis-v1" tabindex="-1"><img src="../images/projects/web/SoniapolisV1/home.png" alt="" loading="lazy"></a>
+            <div class="pf-text"><p>The first version of this site.</p><p class="mag-go"><a href="portfolio/web.html#soniapolis-v1">Previews</a></p></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="mag-sec" id="privacy">
+      <div class="mag-head"><h2><a href="learning/privacy.html">Privacy Tools</a></h2></div>
+      <article class="it-card it-wide" id="privacy4all">
+        <div class="it-top"><span class="it-no">Site</span><h3><a href="https://soniapolis.com/privacy4all/" target="_blank" rel="noopener" class="ext">privacy4all</a></h3><span class="it-kind">Privacy</span></div>
+        <div class="it-box">
+          <a class="np-pic" data-label="privacy4all" href="https://soniapolis.com/privacy4all/" target="_blank" rel="noopener" tabindex="-1"><img src="../images/projects/web/privacy4all/home.png" alt="" loading="lazy"></a>
+          <div class="it-text">
+            <p>All things security, privacy and protection! Manuals that are digestible for any experience level.</p>
+            <ul class="it-list">
+              <li>Privacy starter kit</li>
+              <li>Privacy checklist</li>
+              <li>Password check</li>
+              <li>Delete yourself from the web</li>
+              <li>Takedown templates</li>
+              <li>Private alternatives</li>
+              <li>Browser recommendations</li>
+              <li>Digestible manuals</li>
+            </ul>
+            <p class="mag-go"><a href="portfolio/web.html#privacy4all">Previews</a><a href="https://github.com/sonia-sharapova/privacy4all" target="_blank" rel="noopener" class="ext">Code</a></p>
+          </div>
+        </div>
+      </article>
+      <div class="pf-buttons pf-under">
+        <a href="../learning/www/privacy-checklist.html">Privacy Checklist<span>Take back control of your data.</span></a>
+        <a href="../learning/www/pirate-bay.html">The Pirate Bay<span>Getting there, and staying safe.</span></a>
+      </div>
+    </section>
+
+    <section class="mag-sec" id="guides">
+      <div class="mag-head"><h2><a href="learning/all.html">References and Guides</a></h2><a class="mag-aside" href="learning/all.html">See all &rarr;</a></div>
+      <div class="pf-row">
+        <h3>Algorithms, AI &amp; HPC</h3>
+        <div class="pf-tiles">
+          <a href="../learning/alg/alg.html" target="_blank" rel="noopener"><img src="learning/thumbs/algorithms.jpg" alt="" loading="lazy">Algorithms</a>
+          <a href="../learning/ml/machine_learning.html" target="_blank" rel="noopener"><img src="learning/thumbs/machine-learning.jpg" alt="" loading="lazy">Machine Learning</a>
+          <a href="../learning/parallel/parallel.html" target="_blank" rel="noopener"><img src="learning/thumbs/hpc.jpg" alt="" loading="lazy">Parallel Programming</a>
+          <a href="../learning/HPC/HPC.html" target="_blank" rel="noopener"><img src="learning/thumbs/hpc-overview.jpg?v=20261231" alt="" loading="lazy">High Performance Computing</a>
+          <a href="../learning/parallel/go.html" target="_blank" rel="noopener"><img src="learning/thumbs/go.jpg?v=20261231" alt="" loading="lazy">GoLang</a>
+          <a href="../projects/bezier.html"><img src="learning/thumbs/bezier.jpg" alt="" loading="lazy">Plotting Bezier Curves</a>
+        </div>
+      </div>
+      <div class="pf-row">
+        <h3><a href="learning/websites-101.html">Websites 101</a></h3>
+        <div class="pf-box"><div class="pf-buttons">
+          <a href="../learning/www/make-a-website.html">Make a Website</a>
+          <a href="../learning/www/getting-started.html">Getting Started</a>
+          <a href="../learning/www/web-utilities.html">Web Utilities</a>
+          <a href="../learning/www/github.html">GitHub</a>
+          <a href="../learning/www/html-101.html">HTML 101</a>
+          <a href="../learning/www/css-101.html">CSS 101</a>
+          <a href="../learning/www/first-web-page.html">Baby’s First Web Page</a>
+          <a href="../learning/www/online-portfolio.html">Your Online Portfolio</a>
+          <a href="../learning/www/netlify-dns.html">Connecting Your Domain</a>
+          <a href="../learning/www/vps.html">Setting Up a VPS</a>
+          <a href="../learning/www/inspo.html">Website Inspo</a>
+          <a href="learning/websites-101.html#web-design-tutorials">Web Design Tutorials</a>
+        </div></div>
+      </div>
+      <div class="pf-row">
+        <h3><a href="learning/fun-coding.html">Fun Coding</a></h3>
+        <div class="pf-tiles">
+          <a href="../learning/www/terminal.html"><img src="learning/thumbs/terminal.jpg" alt="" loading="lazy">Customizing the Terminal</a>
+          <a href="portfolio/os.html"><img src="../creations/thumbs/tp.jpg?v=20261231" alt="" loading="lazy">ThinkPad Customizations</a>
+        </div>
+      </div>
+      <div class="pf-row">
+        <h3><a href="learning/guest-lessons.html">Guest Lessons</a></h3>
+        <div class="pf-tiles">
+          <a href="../learning/additional/kindle.html"><img src="learning/thumbs/kindle.jpg" alt="" loading="lazy">Jailbreaking Your Kindle, by Drew Hannaoui</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  <div id="admin-link-mobile"></div>
+</div>
+
+<footer class="mini-footer">
+  <div class="content mini-footer-inner">
+    <div class="mini-footer-row">
+      [<a href="../index.html">soniapolis</a>][2026][<span id="admin-link-footer"></span>]
+    </div>
+    <div class="mini-footer-row">
+      [<a href="mailto:sonia@soniapolis.com">email</a>][<a href="../navigation/about.html">about</a>][<a href="../index.html?contact=1">message</a>]
+    </div>
+  </div>
+</footer>
 </body>
 </html>

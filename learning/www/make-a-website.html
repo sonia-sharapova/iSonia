@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make a Website</title>
+  <link rel="icon" href="/images/icons/heart3.png" />
+  <link rel="stylesheet" href="../../styles/stylesheet.css?v=20261232">
+  <link rel="stylesheet" href="../../styles/mobile.css">
+  <link rel="stylesheet" href="../../styles/forum.css">
+  <link rel="stylesheet" href="../www/lesson.css?v=20261229">
+  <script src="../../scripts/admin.js" defer></script>
+  <script src="/scripts/nav-menu.js?v=20261230" defer></script>
+  <script src="../www/lesson.js?v=20261229" defer></script>
+</head>
+<body class="m2 p-learning p-lesson">
+<nav class="navigation">
+  <a href="../../index.html" class="nav-item">HOME</a>
+  <a href="../../navigation/portfolio.html" class="nav-item" aria-current="page">PORTFOLIO</a>
+  <a href="../../navigation/resources.html" class="nav-item">RESOURCES</a>
+  <a href="../../creations/projects.html" class="nav-item">PROJECTS</a>
+  <a href="../../navigation/about.html" class="nav-item">ABOUT</a>
+</nav>
+
+<div class="board-bar">
+  <div class="content board-bar-inner">
+      <div class="board-list">
+        [
+        <a href="../../personal/anime.html" data-name="Anime">a</a>
+        <span class="board-sep">/</span>
+        <a href="../../random.html" data-name="Random">b</a>
+        <span class="board-sep">/</span>
+        <a href="../../learning/web/privacy-checklist.html" data-name="Tech">g</a>
+        <span class="board-sep">/</span>
+        <a href="../../photos.html" data-name="Photography">p</a>
+        <span class="board-sep">/</span>
+        <a href="../../navigation/resources/torrents.html" data-name="Torrents &amp; Streaming">t</a>
+        <span class="board-sep">/</span>
+        <a href="../../creations/games.html" data-name="Games">v</a>
+        <span class="board-sep">/</span>
+        <a href="../../navigation/learning/all.html" data-name="Do It Yourself">diy</a>
+        <span class="board-sep">/</span>
+        <span class="board-empty" data-name="Fashion">fa</span>
+        <span class="board-sep">/</span>
+        <a href="../../navigation/resources/design.html" data-name="Graphic Design">gd</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/books.html" data-name="Literature">lit</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/music.html" data-name="Music">mu</a>
+        <span class="board-sep">/</span>
+        <a href="../../creations/art.html" data-name="Papercraft &amp; Origami">po</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/movies.html" data-name="Television &amp; Film">tv</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/cards.html" data-name="Pok&eacute;mon">vp</a>
+        ]
+        <span class="board-admin">[<span id="admin-link-area"></span>]</span>
+      </div>
+      <div class="board-socials">
+        [<a href="https://github.com/sonia-sharapova" target="_blank" rel="noopener">github</a>][<a href="https://www.linkedin.com/in/sonia-sharapova/" target="_blank" rel="noopener">linkedin</a>][<a href="../../navigation/about.html">about</a>]
+      </div>
+  </div>
+</div>
+
+<div class="title-container">
+  <h1 class="page-title">Make a Website</h1>
+  <hr>
+  <a class="page-back" href="../../navigation/learning/websites-101.html" style="text-decoration: none; font-size: 18px; color: #881010">← BACK TO WEBSITES 101</a>
+</div>
+
+<div class="content has-sidebar">
+  <!-- the lesson list is filled in by lesson.js -->
+  <nav class="sidebar" id="lesson-nav" aria-label="Lessons"></nav>
+  <article class="lesson">
+<p>Claim ownership in the era of streaming. A beginner’s guide to setting up your own site, step by step. I promise it is easier than it seems.</p>
+<h2>START HERE</h2>
+<p>Your website is your home on the internet, so let’s treat making one like building a house. You may be eager to decorate, but first you need <strong>an address</strong> so people can find you, and <strong>a plot of land</strong> to build on.</p>
+<div class="table-wrap"><table><tr><th>On the web</th><th>In our metaphor</th><th>What it means</th></tr><tr><td>The internet</td><td>Earth</td><td>Huge, and contains everything.</td></tr><tr><td>A website</td><td>A building</td><td>khanacademy.org is a school. soniapolis.com is my apartment :)</td></tr><tr><td>Domain name</td><td>Street address</td><td>The name people type to find you.</td></tr><tr><td>Web hosting</td><td>Plot of land</td><td>Space on an always-on computer where your files live.</td></tr><tr><td>DNS records</td><td>The city’s address book</td><td>They connect your address to your land.</td></tr></table></div>
+<p><strong>The path:</strong> get a domain, choose a host, connect the two, then build.</p>
+<p class="greentext">&gt;what I use: GoDaddy for the domain, Netlify for hosting</p>
+<h2>1. GET YOUR ADDRESS: THE DOMAIN</h2>
+<p>A <strong>domain name</strong> is the unique name you give your site, like soniapolis.com. Registering one gives you the right to use that name. It does not give you a website. Good names get taken, so register yours early, even if you don’t have big plans for it yet.</p>
+<h3>Parts of an address</h3>
+<p>Take www.example.com:</p>
+<ul><li>.com is the <strong>top-level domain (TLD)</strong>, the neighborhood. Others include .org (often organizations), .net, .edu (schools) and country codes like .uk or .ca.</li><li>example is the <strong>second-level domain</strong>, the part you choose. This is the creative bit.</li><li>www is a common <strong>subdomain</strong> (short for World Wide Web). Visitors usually don’t need to type it.</li></ul>
+<h3>Why you need one</h3>
+<ul><li><strong>People can find you.</strong> Computers use numeric IP addresses. Names are far easier to remember, like a street address versus map coordinates.</li><li><strong>It’s your identity.</strong> SarasSmoothies.com tells people exactly what you do.</li><li><strong>It looks established.</strong> Your own domain reads better than myblog.freeservice.com.</li></ul>
+<h3>Choosing a good name</h3>
+<ul><li>Keep it short and easy to spell and say.</li><li>Skip hyphens and confusing numbers (my-bakery4u.com).</li><li>Hint at what you do: MikesBikeRepair.com beats MikesHobby.com.</li><li>.com is the most recognized. If yours is taken, try another ending such as .co, .io or your country code.</li></ul>
+<p>More: <a href="https://www.thesitewizard.com/archive/domainname.shtml" target="_blank" rel="noopener">Tips on choosing a domain name</a></p>
+<h3>Pick a registrar</h3>
+<p>A <strong>registrar</strong> is a company authorized to reserve domain names for you. ICANN oversees the system, but you register through a registrar, not through ICANN. You are renting the name, usually for 1 to 10 years, and then you renew it.</p>
+<div class="table-wrap"><table><tr><th>Registrar</th><th>Good to know</th></tr><tr><td><a href="https://www.cloudflare.com/products/registrar/" target="_blank" rel="noopener">Cloudflare</a></td><td>Sells at cost. You must use Cloudflare’s nameservers.</td></tr><tr><td><a href="https://porkbun.com" target="_blank" rel="noopener">Porkbun</a></td><td>Low price that stays about the same at renewal.</td></tr><tr><td><a href="https://www.namecheap.com" target="_blank" rel="noopener">Namecheap</a></td><td>Cheap first year, higher renewal. Free domain privacy.</td></tr><tr><td><a href="https://www.godaddy.com" target="_blank" rel="noopener">GoDaddy</a></td><td>Very large and popular. Watch the renewal price and paid extras.</td></tr><tr><td><a href="https://domains.squarespace.com" target="_blank" rel="noopener">Squarespace</a></td><td>Took over Google Domains, which no longer exists.</td></tr></table></div>
+<p>A .com usually costs about <strong>$10 to $25 a year</strong>. First-year deals can be far lower than the renewal, so check both (prices checked December 2026).</p>
+<h3>Register it</h3>
+<ul><li>Brainstorm a few options, since your first choice may be taken. Check them at <a href="https://instantdomainsearch.com/" target="_blank" rel="noopener">Instant Domain Search</a>.</li><li>Search for your name on the registrar’s site and add it to your cart.</li><li>Turn on <strong>domain privacy</strong> (also called WHOIS privacy) to keep your details out of public records.</li><li>Make sure <strong>you</strong> are listed as the owner, not a web host or a friend. Whoever owns it controls it.</li><li>Pay, confirm any verification email, and turn on auto-renew.</li></ul>
+<p>Until you add your own content, your domain may show a placeholder “parked” page. That’s normal.</p>
+<h2>2. GET YOUR LAND: WEB HOSTING</h2>
+<p>A <strong>web host</strong> runs always-on computers called <strong>servers</strong> and rents you space for your files. You could use your own computer, but if it sleeps or your internet drops, your site disappears. A host is built to stay online day and night.</p>
+<h3>Free hosting for simple sites</h3>
+<ul><li><a href="https://www.netlify.com" target="_blank" rel="noopener">Netlify</a> (what I use): drag and drop your site folder, or deploy from GitHub. Supports custom domains. The free plan has 300 credits a month as a hard limit, and each live (production) deploy uses 15, so batch your changes. New projects may start private until you publish them.</li><li><a href="https://docs.github.com/en/pages" target="_blank" rel="noopener">GitHub Pages</a>: free for public repositories on a free GitHub account, with custom domain support.</li></ul>
+<p class="greentext">&gt;free web hosts come and go with alarming frequency. keep a copy of your files</p>
+<h3>Paid hosting: choose your unit size</h3>
+<div class="table-wrap"><table><tr><th>Type</th><th>Like...</th><th>Best for</th></tr><tr><td>Shared</td><td>An apartment</td><td>Beginners, blogs, small business sites. Affordable; you share one server.</td></tr><tr><td>WordPress</td><td>A serviced apartment</td><td>WordPress sites. The host handles much of the upkeep.</td></tr><tr><td>VPS</td><td>A condo</td><td>Growing sites that need more control and guaranteed resources.</td></tr><tr><td>Dedicated</td><td>A house</td><td>Very large, busy sites. A whole server to yourself.</td></tr></table></div>
+<p>Popular paid hosts include Hostinger, Bluehost, SiteGround and WP Engine (WordPress). Many registrars sell hosting too. For most beginners who want WordPress, shared WordPress hosting is a sensible start.</p>
+<p>Want to run your own server? Rent one from a provider such as Vultr and follow <a href="https://landchad.net/basic/server/" target="_blank" rel="noopener">LandChad’s server guide</a>.</p>
+<p>Before paying, read <a href="https://www.thesitewizard.com/archive/findhost.shtml" target="_blank" rel="noopener">How to Choose a Web Host</a> and check the <a href="https://www.thesitewizard.com/webhosting/fine-print-resource-usage-limits.shtml" target="_blank" rel="noopener">limits in the fine print</a>.</p>
+<h2>3. CONNECT THEM: DNS</h2>
+<p>Right now you have an address that points nowhere and land with no address. <strong>DNS (Domain Name System) records</strong> connect them. If your host and registrar are the same company, this may be done for you.</p>
+<h3>GoDaddy + Netlify</h3>
+<ul><li>In Netlify, open your project, go to <strong>Domain management</strong>, and add your domain.</li><li>In GoDaddy, open <strong>Domain Portfolio</strong>, select your domain, then select <strong>DNS</strong>.</li><li>Add or edit the two records below. Remove any old “Parked” A record for @.</li><li>Back in Netlify, wait for verification. It can take up to a day or so. Netlify then sets up HTTPS (the padlock).</li></ul>
+<div class="table-wrap"><table><tr><th>Type</th><th>Name</th><th>Value</th></tr><tr><td>A</td><td>@</td><td>75.2.60.5</td></tr><tr><td>CNAME</td><td>www</td><td>your-site-name.netlify.app</td></tr></table></div>
+<p>Netlify recommends making www your primary domain when DNS stays with your registrar. If Netlify shows different values for your project, use those. <a href="https://docs.netlify.com/manage/domains/configure-domains/configure-external-dns/" target="_blank" rel="noopener">Netlify’s DNS guide</a></p>
+<h3>GoDaddy + GitHub Pages</h3>
+<ul><li>In your repository, go to <strong>Settings</strong>, then <strong>Pages</strong>, enter your custom domain and save.</li><li>At GoDaddy, add four <strong>A</strong> records for @: 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153.</li><li>Add a <strong>CNAME</strong> for www pointing to your-username.github.io.</li><li>Turn on <strong>Enforce HTTPS</strong> once it becomes available (up to 24 hours).</li></ul>
+<p>Using something else? See <a href="https://www.thesitewizard.com/domain/point-domain-name-website.shtml" target="_blank" rel="noopener">how to point a domain to your website</a>.</p>
+<h2>4. BUILD THE HOUSE</h2>
+<p>Now the fun part. Your first goal is simply to <strong>get something onto the web</strong>. You can decorate later.</p>
+<h3>Option A: write it yourself</h3>
+<ul><li>Make a folder for your site.</li><li>In a text editor, create a file named index.html containing the code below.</li><li>Open it in your browser to preview it.</li><li>Upload the folder to your host (drag and drop it on Netlify, or push it to GitHub).</li></ul>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;My corner of the web&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello, world!&lt;/h1&gt;
+    &lt;p&gt;My digital archive and space.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<h3>Option B: use WordPress</h3>
+<p>WordPress lets you design a site without writing code. Choose a host with WordPress hosting, use its one-click install, pick a theme and start adding pages.</p>
+<h3>Uploading to a traditional host</h3>
+<p>Some hosts need an <strong>FTP client</strong> to copy files from your computer to theirs. <a href="https://filezilla-project.org/" target="_blank" rel="noopener">FileZilla</a> is free. Use SFTP if your host offers it. Guide: <a href="https://www.thesitewizard.com/gettingstarted/howtoupload.shtml" target="_blank" rel="noopener">How to upload your website</a></p>
+<h2>CHECKLIST</h2>
+<ul class="checklist"><li><label><input type="checkbox"> <span>Domain registered in my name</span></label></li><li><label><input type="checkbox"> <span>Privacy and auto-renew on</span></label></li><li><label><input type="checkbox"> <span>Host account created</span></label></li><li><label><input type="checkbox"> <span>First page uploaded</span></label></li><li><label><input type="checkbox"> <span>DNS records added</span></label></li><li><label><input type="checkbox"> <span>Site loads with and without www</span></label></li><li><label><input type="checkbox"> <span>Padlock (HTTPS) shows</span></label></li><li><label><input type="checkbox"> <span>Backup of my files saved</span></label></li></ul>
+<h2>RESOURCES</h2>
+<ul><li><a href="https://www.thesitewizard.com/gettingstarted/startwebsite.shtml" target="_blank" rel="noopener">The Site Wizard: how to make a website</a></li><li><a href="https://www.thesitewizard.com/domain/index.shtml" target="_blank" rel="noopener">Domain name FAQs</a></li><li><a href="https://landchad.net" target="_blank" rel="noopener">LandChad: build a site on your own server</a></li><li><a href="https://www.thefreecountry.com/webmaster/htmleditors.shtml" target="_blank" rel="noopener">Free HTML and CSS editors</a></li><li><a href="https://www.thefreecountry.com/programming/editors.shtml" target="_blank" rel="noopener">Free programmers’ text editors</a></li><li><a href="https://www.thefreecountry.com/webmaster/freeftpclients.shtml" target="_blank" rel="noopener">Free FTP clients</a></li><li><a href="https://www.thefreecountry.com/webhosting/freewebhosts.shtml" target="_blank" rel="noopener">Free web hosts</a></li><li><a href="https://www.thefreecountry.com/webhosting/budget1.shtml" target="_blank" rel="noopener">Budget web hosts</a></li><li><a href="https://www.thefreecountry.com/webmaster/index.shtml" target="_blank" rel="noopener">More webmaster resources</a></li></ul>
+  </article>
+  <div id="admin-link-mobile"></div>
+</div>
+
+<footer class="mini-footer">
+  <div class="content mini-footer-inner">
+    <div class="mini-footer-row">
+      [<a href="../../index.html">soniapolis</a>][2026][<span id="admin-link-footer"></span>]
+    </div>
+    <div class="mini-footer-row">
+      [<a href="mailto:sonia@soniapolis.com">email</a>][<a href="../../navigation/about.html">about</a>][<a href="../../index.html?contact=1">message</a>]
+    </div>
+  </div>
+</footer>
+</body>
+</html>

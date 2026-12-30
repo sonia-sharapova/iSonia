@@ -97,3 +97,7 @@
 
 /* music.html's album grid isn't in a two-column grid, so the list just follows it */
 .archive-main > .grid ~ .media-res { margin-top: 50px; }
+/* phones: mobile.css makes links centred tap targets; in these lists they read as text */
+@media (max-width: 768px) {
+    .media-res-links a, .media-res-more { display: inline-block !important; min-height: 0 !important; min-width: 0 !important; padding: 4px 0; text-align: left; }
+}

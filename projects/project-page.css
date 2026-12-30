@@ -1,0 +1,67 @@
+/* The look shared by Connect the Dots, Draw ASCII Art and the webcam pages: the synthesizer's boxes, controls and buttons
+   (synth.html). Loaded last, on <body class="m2 pp">, so it wins over camera.css and the pages' own older styles. */
+.pp .pp-cols { display: flex; align-items: stretch; gap: 20px; margin-top: 26px; margin-bottom: 50px; font-family: 'Optima', arial, sans-serif; color: #666; }
+.pp .left-panel, .pp .right-panel, .pp .canvas-container { box-sizing: border-box; min-width: 0 !important; max-width: none; height: auto !important; margin: 0; padding: 18px; border: 1px solid #c3d0d4; border-radius: 3px; background: #e4edf0; box-shadow: none; color: #666; }
+.pp .left-panel { display: block !important; flex: 0 0 240px; }
+.pp .right-panel { flex: 0 0 240px; }
+.pp .canvas-container { flex: 1 1 0; }
+.pp .canvas-container > * { max-width: none !important; }
+.pp .info-section { margin: 0 !important; padding: 0; text-align: left; }
+.pp .info-section hr { display: none; }
+.pp .pp-cols h2 { width: 100%; box-sizing: border-box; margin: 0 0 12px !important; padding-bottom: 7px; border-bottom: 1px solid #c3d0d4; font-size: 20px !important; font-weight: 400; line-height: 1.3; text-align: left; color: #666; }
+.pp .info-section p, .pp .info-section li { margin: 0 0 12px; font-size: 16px !important; line-height: 1.5 !important; color: #666; }
+.pp .info-section ol { margin: 0; padding-left: 20px; }
+.pp .info-section li { margin-bottom: 6px; }
+.pp .info-section h2:not(:first-child) { margin-top: 24px !important; }
+.pp .info-section b { font-weight: 400; color: #45a049; }
+.pp .gallery-header { display: flex; align-items: baseline; margin: 24px 0 12px !important; border-bottom: 1px solid #c3d0d4; }
+.pp .gallery-header h2 { width: auto; margin: 0 !important; border: 0; }
+.pp .see-all-link { margin-left: auto; font-size: 14px; color: #47649a; text-decoration: none; }
+.pp .see-all-link:hover { color: #45a049; }
+.pp .gallery-grid img { box-sizing: border-box; border: 1px solid #bcbcbc; border-radius: 2px; background: #fff; }
+
+/* buttons, menus, sliders */
+.pp .pp-cols button, .pp .pp-cols .button {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 0 !important; height: auto !important; box-sizing: border-box; margin: 0; padding: 10px 14px !important;
+    border: 1px solid #ccc !important; border-radius: 3px; background: #fafafa !important; box-shadow: none; filter: none;
+    font-family: 'Optima', arial, sans-serif; font-size: 15px !important; line-height: 1.25; color: #666; cursor: pointer; transition: all 0.3s ease;
+}
+.pp .pp-cols button:hover:not(:disabled), .pp .pp-cols button:focus-visible, .pp .pp-cols .button:hover { background: #fff !important; color: #45a049; box-shadow: 0 2px 8px rgb(200, 236, 243); outline: none; }
+.pp .pp-cols button:disabled { opacity: 0.5; cursor: default; }
+.pp .charset-option { border-width: 1px !important; border-radius: 3px !important; }
+.pp .charset-option:has(input:checked) { border-color: #45a049 !important; background: #fff; }
+.pp .charset-option .charset-label { font-weight: 400; }
+.pp .pp-cols #flipButton { color: #666; }
+.pp .pp-cols #flipButton:hover:not(:disabled) { color: #45a049; }
+.pp #startCamera { color: #45a049; }
+.pp #stopCamera { color: #881010; }
+.pp .pp-cols .size-preset { padding: 6px 0 !important; font-size: 13px !important; }
+.pp .pp-cols select { width: 100%; box-sizing: border-box; min-height: 0; margin: 0; padding: 9px 10px; border: 1px solid #bcbcbc !important; border-radius: 2px; background: #fff; filter: none; font-family: 'Optima', arial, sans-serif; font-size: 15px; color: #666; }
+.pp .camControl { width: 100%; gap: 10px; margin: 0; }
+.pp .video-container + .camControl { margin-top: 14px !important; }
+.pp .canvas-container > .camControl:first-child { margin-bottom: 14px; }
+.pp .slider-controls { max-width: none; gap: 16px; margin: 0; font-family: 'Optima', arial, sans-serif; font-size: 16px; color: #666; }
+.pp .slider-controls br:only-child, .pp .slider-controls > br { display: none; }
+.pp .slider-controls .controls { justify-content: flex-start; gap: 8px; margin: 0; }
+.pp .pp-cols label { font-size: 16px; line-height: 1.4; color: #666; }
+.pp .pp-cols label small { font-size: 13px; color: #7d8a8f; }
+.pp .slider, .pp .slider-accent { -webkit-appearance: none; appearance: none; width: 100%; height: 18px; margin: 0; padding: 0; background: linear-gradient(#aebcc1, #aebcc1) center / 100% 2px no-repeat; opacity: 1; cursor: pointer; }
+.pp .slider::-webkit-slider-thumb, .pp .slider-accent::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border: 0; border-radius: 50%; background: #45a049; }
+.pp .slider::-moz-range-thumb, .pp .slider-accent::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #45a049; }
+
+/* the picture */
+.pp .pp-cols canvas { border: 1px solid #bcbcbc; border-radius: 2px; box-shadow: none; }
+.pp .video-container { box-sizing: border-box; max-width: none; margin: 0; border: 1px solid #bcbcbc; border-radius: 2px; }
+.pp .video-container canvas { max-width: none !important; border: 0; }
+.pp #cameraPlaceholder span { font-family: 'Optima', arial, sans-serif; font-size: 17px; }
+
+@media (max-width: 1200px) {      /* the words and the gallery go under the picture */
+    .pp .pp-cols { flex-wrap: wrap; }
+    .pp .left-panel { order: 3; flex: 1 0 100%; }
+    .pp .gallery-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+    .pp .pp-cols { flex-direction: column; flex-wrap: nowrap; gap: 14px; margin-top: 12px; }
+    .pp .left-panel, .pp .right-panel, .pp .canvas-container { flex: none; width: 100%; padding: 12px; }
+    .pp .pp-cols button { padding: 10px 6px !important; font-size: 13.5px !important; gap: 0; white-space: normal !important; }
+}

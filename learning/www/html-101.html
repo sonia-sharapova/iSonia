@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML 101</title>
+  <link rel="icon" href="/images/icons/heart3.png" />
+  <link rel="stylesheet" href="../../styles/stylesheet.css?v=20261232">
+  <link rel="stylesheet" href="../../styles/mobile.css">
+  <link rel="stylesheet" href="../../styles/forum.css">
+  <link rel="stylesheet" href="../www/lesson.css?v=20261229">
+  <script src="../../scripts/admin.js" defer></script>
+  <script src="/scripts/nav-menu.js?v=20261230" defer></script>
+  <script src="../www/lesson.js?v=20261229" defer></script>
+</head>
+<body class="m2 p-learning p-lesson">
+<nav class="navigation">
+  <a href="../../index.html" class="nav-item">HOME</a>
+  <a href="../../navigation/portfolio.html" class="nav-item" aria-current="page">PORTFOLIO</a>
+  <a href="../../navigation/resources.html" class="nav-item">RESOURCES</a>
+  <a href="../../creations/projects.html" class="nav-item">PROJECTS</a>
+  <a href="../../navigation/about.html" class="nav-item">ABOUT</a>
+</nav>
+
+<div class="board-bar">
+  <div class="content board-bar-inner">
+      <div class="board-list">
+        [
+        <a href="../../personal/anime.html" data-name="Anime">a</a>
+        <span class="board-sep">/</span>
+        <a href="../../random.html" data-name="Random">b</a>
+        <span class="board-sep">/</span>
+        <a href="../../learning/web/privacy-checklist.html" data-name="Tech">g</a>
+        <span class="board-sep">/</span>
+        <a href="../../photos.html" data-name="Photography">p</a>
+        <span class="board-sep">/</span>
+        <a href="../../navigation/resources/torrents.html" data-name="Torrents &amp; Streaming">t</a>
+        <span class="board-sep">/</span>
+        <a href="../../creations/games.html" data-name="Games">v</a>
+        <span class="board-sep">/</span>
+        <a href="../../navigation/learning/all.html" data-name="Do It Yourself">diy</a>
+        <span class="board-sep">/</span>
+        <span class="board-empty" data-name="Fashion">fa</span>
+        <span class="board-sep">/</span>
+        <a href="../../navigation/resources/design.html" data-name="Graphic Design">gd</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/books.html" data-name="Literature">lit</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/music.html" data-name="Music">mu</a>
+        <span class="board-sep">/</span>
+        <a href="../../creations/art.html" data-name="Papercraft &amp; Origami">po</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/movies.html" data-name="Television &amp; Film">tv</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/cards.html" data-name="Pok&eacute;mon">vp</a>
+        ]
+        <span class="board-admin">[<span id="admin-link-area"></span>]</span>
+      </div>
+      <div class="board-socials">
+        [<a href="https://github.com/sonia-sharapova" target="_blank" rel="noopener">github</a>][<a href="https://www.linkedin.com/in/sonia-sharapova/" target="_blank" rel="noopener">linkedin</a>][<a href="../../navigation/about.html">about</a>]
+      </div>
+  </div>
+</div>
+
+<div class="title-container">
+  <h1 class="page-title">HTML 101</h1>
+  <hr>
+  <a class="page-back" href="../../navigation/learning/websites-101.html" style="text-decoration: none; font-size: 18px; color: #881010">← BACK TO WEBSITES 101</a>
+</div>
+
+<div class="content has-sidebar">
+  <!-- the lesson list is filled in by lesson.js -->
+  <nav class="sidebar" id="lesson-nav" aria-label="Lessons"></nav>
+  <article class="lesson">
+<p>EZ-PZ soon u will have your own place on the world wide web!! But before you start, I HIGHLY recommend drawing out what you want your site 2 look like on a piece of paper (any pages, pictures, info etc..)</p>
+<p>Once you have an idea of what you want to make, you can get started &gt;:)</p>
+<h2>Step 1: Organization (IMPORTANT)</h2>
+<p>SET UP YOUR PROJECT FILE STRUCTURE!!! This will be hard to change later..</p>
+<p>Example Project Structure Layout:</p>
+<div class="shots shots-1"><img src="img/html-101/01.png" width="307" height="293" alt="Example project folder structure" loading="lazy"></div>
+<p>Labels:</p>
+<ul><li>Folders (Directories)</li><li>Files</li></ul>
+<div class="table-wrap"><table><tr><th><strong>File/Folder</strong></th><th><strong>Description</strong></th></tr><tr><td>project-name/ (root directory)</td><td>This is the main folder containing all the files and subfolders for your website.</td></tr><tr><td>index.html</td><td>The main HTML file. Usually the homepage or entry point.</td></tr><tr><td>pages/</td><td>Folder for HTML files</td></tr><tr><td>any-other.html</td><td>Can also have other HTML files in root directory</td></tr><tr><td>css/</td><td>Folder for your style sheets</td></tr><tr><td>styles.css</td><td>Main stylesheet where you define the design and layout of your website</td></tr><tr><td>js/ (optional)</td><td>Folder for JavaScript files (add interactivity)</td></tr><tr><td>images/</td><td>A folder to store all image assets (can include logos/icons/pictures)</td></tr><tr><td>assets/</td><td>General-purpose folder for other resources like videos, PDFs, or audio files.</td></tr><tr><td>fonts/ (optional)</td><td>Folder for any custom fonts (careful with which are supported and where)</td></tr><tr><td>README.md (optional)</td><td>Text file to document the project. Can explain structure or dependencies.</td></tr></table></div>
+<h2>HTML vs CSS</h2>
+<p>‘Form Follows Function’</p>
+<p>In terms of their functionality, you can think of HTML as the main structure of your program and CSS as the decoration to it.</p>
+<p>CSS is just the <strong>yassification</strong> of HTML – HTML can function on its own, but doesn’t have star power ! &gt;_&lt; snooze</p>
+<p>Or if HTML is the cake and CSS is the icing. The structural integrity of the cake depends on how the tiers (HTML) are set up but we can decorate it however we’d like (CSS).</p>
+<p>HTML 						☆CSS☆</p>
+<div class="shots shots-2"><img src="img/html-101/02.jpg" width="244" height="400" alt="Cake tiers: the HTML" loading="lazy"><img src="img/html-101/03.jpg" width="236" height="314" alt="Decorated cake: the CSS" loading="lazy"></div>
+<p>OKOK I’m a visual learner so lets CODE!</p>
+<h2>OK Let's Get Started!</h2>
+<p>Make your first HTML File!</p>
+<p>(this is in PhpStorm but it could be anywhere)</p>
+<div class="shots shots-1"><img src="img/html-101/04.jpg" width="1100" height="782" alt="New → HTML File in PhpStorm" loading="lazy"></div>
+<p>Call it index.html</p>
+<div class="shots shots-1"><img src="img/html-101/05.png" width="716" height="194" alt="Naming the file index.html" loading="lazy"></div>
+<p>WHAT’S ALL THIS??</p>
+<p>(PhpStorm gives you a default structure but don’t fret if u dont have it)</p>
+<div class="shots shots-1"><img src="img/html-101/06.png" width="588" height="570" alt="The default HTML code" loading="lazy"></div>
+<h2>Reading HTML C*de</h2>
+<p>How should we interpret this ? ? Don’t worry, it’s act. supes easy.</p>
+<p>If you notice, almost every ‘word’ appears twice. This is bc HTML is nicely set up in building blocks, making everything nice and compartmentalized (˶ˆᗜˆ˵) !!</p>
+<p>Think of each section like a little box that holds something u want to use.</p>
+<p>BUT! Don’t be greedy: each time u open a box, u have to close it.</p>
+<pre><code>&lt;box&gt;    : open box
+   ~ take something out ~
+&lt;/box&gt;   : close box (with a slash)</code></pre>
+<p>Like Bento Box:</p>
+<ul><li>Purpose is the same between boxes</li><li>You can customize what the food goes where and what it looks like!</li><li>If sections are different, you want them closed off from the rest!</li></ul>
+<div class="shots shots-2"><img src="img/html-101/07.jpg" width="236" height="236" alt="Bento boxes" loading="lazy"><img src="img/html-101/08.jpg" width="236" height="236" alt="More bento boxes" loading="lazy"></div>
+<p>Breaking down the default (base) code:</p>
+<pre><code>&lt;!DOCTYPE html&gt;          - Defines document as HTML (idrk what else..)
+&lt;html lang="en"&gt;         - starts the HTML document + specifies language (english here)
+&lt;head&gt;                   - contains metadata (info about file. titles/styles/etc.)
+  &lt;meta charset="UTF-8"&gt; - idk lol
+  &lt;title&gt;
+    [Title]              - Name of site (shown in browser)
+  &lt;/title&gt;
+&lt;/head&gt;                  - close
+&lt;body&gt;                   - container for all visible contents on ur page
+  [everything you want to see should b here]
+&lt;/body&gt;                  - close up !
+&lt;/html&gt;</code></pre>
+<p>Can be visualized as:</p>
+<div class="shots shots-1"><img src="img/html-101/09.png" width="886" height="642" alt="Nested boxes: html, head, title, body" loading="lazy"></div>
+<h2>HTML Elements</h2>
+<p>Compartmentalizing everything!!</p>
+<pre><code>&lt;tag&gt; content &lt;/tag&gt;</code></pre>
+<p>The tail (/) ends whatever section you were in.</p>
+<div class="table-wrap"><table><tr><th><strong>Tag</strong></th><th><strong>Description</strong></th><th><strong>Note</strong></th></tr><tr><td>&lt;h1&gt;</td><td>Main heading</td><td>h1 through h6</td></tr><tr><td>&lt;p&gt;</td><td>Paragraph</td><td>breaks up body text</td></tr><tr><td>&lt;br&gt; or &lt;hr&gt;</td><td>Break / Line break</td><td>no tail needed!</td></tr><tr><td>&lt;a&gt;</td><td>Link (pressable)</td><td>can be used w buttons</td></tr><tr><td>&lt;img&gt;</td><td>Image</td><td></td></tr><tr><td>&lt;header&gt;</td><td>Header section</td><td></td></tr><tr><td>&lt;footer&gt;</td><td>Footer section</td><td></td></tr><tr><td>&lt;div&gt;</td><td>Content block</td><td>can be modified</td></tr></table></div>
+<h3>Crash Course on HTML Attributes!</h3>
+<p>OK time for your first program ^_^</p>
+<p>Go to your html code and start coding!</p>
+<h3>Comments</h3>
+<p>Like little arrows</p>
+<p>Everything between &lt;!-- and --&gt; is not read by program you can say anything.</p>
+<pre><code>&lt;!--Leave a like in the comment section!--&gt;</code></pre>
+<h3>HTML Headings:</h3>
+<pre><code>&lt;h1&gt; (most important)</code></pre>
+<p>… to …</p>
+<pre><code>&lt;h6&gt; (least important)</code></pre>
+<p>Try writing this code:</p>
+<pre><code>&lt;body&gt;
+ &lt;h1&gt;(h1) AAAAAAAAA&lt;/h1&gt;
+ &lt;h2&gt;(h2) AAAAAAaaa&lt;/h2&gt;
+ &lt;h3&gt;(h3) AAAAAaaa&lt;/h3&gt;
+ &lt;h4&gt;(h4) AAAaaaa&lt;/h4&gt;
+ &lt;h5&gt;(h5) Aaoooo&lt;/h5&gt;
+ &lt;h6&gt;(h6) ooooo&lt;/h6&gt;
+&lt;/body&gt;</code></pre>
+<div class="shots shots-1"><img src="img/html-101/10.png" width="310" height="294" alt="Headings h1 to h6 in a browser" loading="lazy"></div>
+<p>Open your .html file in a browser and you should see this -&gt;</p>
+<p>(You can usually do this by right-clicking on code and have option to see on web)</p>
+<p>In PhpStorm you should be able to pick from this menu, right of the code:</p>
+<div class="shots shots-1"><img src="img/html-101/11.png" width="276" height="68" alt="Browser icons in PhpStorm" loading="lazy"></div>
+<h3>HTML Paragraphs</h3>
+<ul><li>&lt;p&gt; tag</li><li>Always starts on a new line. Margin before and after paragraph.</li></ul>
+<h3>HTML Links:</h3>
+<ul><li><code>&lt;a href="https://insta.com"&gt; selfie moment &lt;/a&gt;</code></li><li>href: specifies destination (url)</li></ul>
+<h3>HTML Images:</h3>
+<ul><li>&lt;img&gt;</li><li><code>&lt;img src="path/to/img" alt="what_image" width="100" height="200"&gt;</code></li></ul>
+<p>Src can also be a link to an image.</p>
+<ul><li>src: source file</li><li>alt: alternative text</li><li>width/height in pixels orrr % of screen</li></ul>
+<h3>Nesting</h3>
+<p>Elements can contain other elements.</p>
+<p>Like a russian nesting doll!</p>
+<h3>HTML Attributes</h3>
+<ul><li>Additional info</li><li>Specifies at head, like a nametag</li><li><code>name="value"</code></li></ul>
+<h3>&lt;div&gt; Element</h3>
+<p>Default block element</p>
+<ul><li>Takes up all available width</li><li>Often used to group sections of a web page together</li><li>For centering: margin:auto;</li></ul>
+<h2>HTML Style / CSS Properties</h2>
+<p>✩࿐࿔  Elements can have a style ✩࿐࿔</p>
+<p>Style attribute:</p>
+<ul><li>Color</li><li>Font</li><li>Size</li><li>Etc.</li></ul>
+<p>Usage:</p>
+<pre><code>&lt;tagname style="property:value;"&gt;</code></pre>
+<p>Property can be smth like:</p>
+<ul><li>background-color</li><li>color</li><li>font-family</li><li>font-size</li><li>text-align</li></ul>
+<p>Ex: <code>style="color:red;"</code></p>
+<div class="shots shots-1"><img src="img/html-101/12.png" width="932" height="928" alt="Examples of inline styles" loading="lazy"></div>
+<h3>Colour Schemes</h3>
+<ul><li>Word (e.g., Blue)</li><li>Hex (e.g., #386B77)</li><li>rgba (e.g., rgba(255, 99, 71, 0.5))</li></ul>
+<p>You can set opacity with rgba() colour scheme:</p>
+<p>Try it urself :p</p>
+<pre><code>&lt;body&gt;
+ &lt;h1 style="background-color:rgba(51, 99, 71, 0);"&gt;rgba(255, 99, 71, 0)&lt;/h1&gt;
+ &lt;h1 style="background-color:rgba(51, 99, 71, 0.2);"&gt;rgba(255, 99, 71, 0.2)&lt;/h1&gt;
+ &lt;h1 style="background-color:rgba(51, 99, 71, 0.4);"&gt;rgba(255, 99, 71, 0.4)&lt;/h1&gt;
+ &lt;h1 style="background-color:rgba(51, 99, 71, 0.6);"&gt;rgba(255, 99, 71, 0.6)&lt;/h1&gt;
+ &lt;h1 style="background-color:rgba(51, 99, 71, 0.8);"&gt;rgba(255, 99, 71, 0.8)&lt;/h1&gt;
+ &lt;h1 style="background-color:rgba(51, 99, 71, 1);"&gt;rgba(255, 99, 71, 1)&lt;/h1&gt;
+&lt;/body&gt;</code></pre>
+<div class="shots shots-1"><img src="img/html-101/13.png" width="399" height="387" alt="The same colour at six opacities" loading="lazy"></div>
+<p>This is technically CSS (inline CSS)</p>
+<p>BUT! Wowee thats a lot of copy and pasting.. but can still be useful for styling a single element.</p>
+<p>Lets consolidate</p>
+<p><a href="css-101.html">Onto CSS stylesheets</a>!!! The beauty of it all</p>
+  </article>
+  <div id="admin-link-mobile"></div>
+</div>
+
+<footer class="mini-footer">
+  <div class="content mini-footer-inner">
+    <div class="mini-footer-row">
+      [<a href="../../index.html">soniapolis</a>][2026][<span id="admin-link-footer"></span>]
+    </div>
+    <div class="mini-footer-row">
+      [<a href="mailto:sonia@soniapolis.com">email</a>][<a href="../../navigation/about.html">about</a>][<a href="../../index.html?contact=1">message</a>]
+    </div>
+  </div>
+</footer>
+</body>
+</html>

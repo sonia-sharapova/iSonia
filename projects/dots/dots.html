@@ -4,118 +4,82 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dot-to-Dot Generator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connect the Dots</title>
     <link rel="icon" href="/images/icons/heart3.png" />
-    <link rel="stylesheet" href="../../styles/stylesheet.css">
+    <link rel="stylesheet" href="../../styles/stylesheet.css?v=20261232">
 
     <style>
-
-        .content {
-            max-width: 80%;
-            margin: 0 auto;
-            padding-top: 10px;
-        }
-
-        .navigation {
-            z-index: 2; /* Make sure navigation stays above folders */
-        }
-
-        .canvas-container {
-            position: relative;
-            margin: 20px 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 350px;
-            background: #f5f5f5;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
-
-        canvas {
-            max-width: 100%;
-            display: none;
-        }
-
-        .placeholder {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: #666;
-            text-align: center;
-            padding: 20px;
-        }
-
-        .placeholder img {
-            max-width: 200px;
-            margin-bottom: 20px;
-            opacity: 0.7;
-        }
-
-        .placeholder p {
-            margin: 5px 0;
-            font-size: 16px;
-        }
-
-        .controls {
-            margin: 20px 0;
-            display: flex;
-            gap: 10px;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .button {
-            padding: 10px 20px;
-            background-color: #3b5998;
-            color: white;
-            border: none;
-            border-radius: 2px;
-            cursor: pointer;
-            transition: background-color 0.3s;
-        }
-
-        .button:disabled {
-            background-color: #cccccc;
-            cursor: not-allowed;
-        }
-
-        .button:hover:not(:disabled) {
-            background-color: #0056b3;
-        }
-
-        #imageInput {
-            display: none;
-        }
+        .pp .pp-cols.dots { display: block; }
+        .dots .canvas-container { position: relative; display: flex; align-items: center; justify-content: center; min-height: 420px; }
+        .dots canvas { display: none; max-width: 100%; background: #fff; }
+        .dots .placeholder { padding: 20px; text-align: center; }
+        .dots .placeholder img { max-width: 180px; margin-bottom: 14px; opacity: 0.7; }
+        .dots .placeholder p { margin: 5px 0; font-size: 16px; }
+        .dots .controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; }
+        #imageInput { display: none; }
     </style>
-  <script src="/scripts/nav-menu.js?v=20261202" defer></script>
+  <script src="/scripts/nav-menu.js?v=20261230" defer></script>
+  <link rel="stylesheet" href="../../styles/mobile.css">
+  <link rel="stylesheet" href="../../styles/forum.css">
+  <link rel="stylesheet" href="../project-page.css?v=20261234">
+  <script src="/scripts/admin.js" defer></script>
 </head>
-<body>
+<body class="m2 pp">
 <nav class="navigation">
   <a href="../../index.html" class="nav-item">HOME</a>
-  <a href="../../creations/projects.html" class="nav-item" aria-current="page">PORTFOLIO</a>
+  <a href="../../navigation/portfolio.html" class="nav-item">PORTFOLIO</a>
   <a href="../../navigation/resources.html" class="nav-item">RESOURCES</a>
-  <a href="../../navigation/archive.html" class="nav-item">ARCHIVE</a>
+  <a href="../../creations/projects.html" class="nav-item" aria-current="page">PROJECTS</a>
   <a href="../../navigation/about.html" class="nav-item">ABOUT</a>
 </nav>
 
-<div class="title-container">
-    <div class="nav-links">
-        <a href="../../index.html" class="sub-nav-item">SEE: </a>
-        <a href="../../creations/blogs.html" class="sub-nav-item">writing</a>
-        <a href="../../photos.html" class="sub-nav-item">photography</a>
-        <a href="../../creations/art.html" class="sub-nav-item">art</a>
-    </div>
-    <h1 class="page-title">..CONNECTING..DOTS..</h1>
-    <hr>
-    <a href="../../creations/interactive.html" style="text-decoration: none; font-size: 18px; color: #881010">← BACK TO PROJECTS</a>
-    <a href="../../creations/projects.html" style="text-decoration: none; font-size: 18px; color: #881010; margin-left: 24px;">← BACK TO ALL PROJECTS</a>
+<div class="board-bar">
+  <div class="content board-bar-inner">
+      <div class="board-list">
+        [
+        <a href="../../personal/anime.html" data-name="Anime">a</a>
+        <span class="board-sep">/</span>
+        <a href="../../random.html" data-name="Random">b</a>
+        <span class="board-sep">/</span>
+        <a href="../../learning/web/privacy-checklist.html" data-name="Tech">g</a>
+        <span class="board-sep">/</span>
+        <a href="../../photos.html" data-name="Photography">p</a>
+        <span class="board-sep">/</span>
+        <a href="../../navigation/resources/torrents.html" data-name="Torrents &amp; Streaming">t</a>
+        <span class="board-sep">/</span>
+        <a href="../../creations/games.html" data-name="Games">v</a>
+        <span class="board-sep">/</span>
+        <a href="../../navigation/learning/all.html" data-name="Do It Yourself">diy</a>
+        <span class="board-sep">/</span>
+        <span class="board-empty" data-name="Fashion">fa</span>
+        <span class="board-sep">/</span>
+        <a href="../../navigation/resources/design.html" data-name="Graphic Design">gd</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/books.html" data-name="Literature">lit</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/music.html" data-name="Music">mu</a>
+        <span class="board-sep">/</span>
+        <a href="../../creations/art.html" data-name="Papercraft &amp; Origami">po</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/movies.html" data-name="Television &amp; Film">tv</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/cards.html" data-name="Pok&eacute;mon">vp</a>
+        ]
+        <span class="board-admin">[<span id="admin-link-area"></span>]</span>
+      </div>
+      <div class="board-socials">
+        [<a href="https://github.com/sonia-sharapova" target="_blank" rel="noopener">github</a>][<a href="https://www.linkedin.com/in/sonia-sharapova/" target="_blank" rel="noopener">linkedin</a>][<a href="../../navigation/about.html">about</a>]
+      </div>
+  </div>
 </div>
-<main class="content">
+
+<div class="title-container">
+  <h1 class="page-title" data-eyebrow="Projects">Connect the Dots</h1>
+  <hr>
+  <a class="page-back" href="../../creations/projects.html" style="text-decoration: none; font-size: 18px; color: #881010">← BACK TO PROJECTS</a>
+</div>
+<main class="content pp-cols dots">
     <div class="controls">
         <label for="imageInput" class="button">Upload Image</label>
         <input type="file" id="imageInput" accept="image/*">
@@ -131,17 +95,15 @@
         </div>
     </div>
 </main>
-<footer>
-    <div class="socials">
-        <a href="https://github.com/sonia-sharapova">GitHub</a>|
-        <a href="https://www.linkedin.com/in/sonia-sharapova/">LinkedIn</a>|
-        <a href="https://www.instagram.com/sonia.s.ru/">Instagram</a>
+<footer class="mini-footer">
+  <div class="content mini-footer-inner">
+    <div class="mini-footer-row">
+      [<a href="../../index.html">soniapolis</a>][2026][<span id="admin-link-footer"></span>]
     </div>
-
-    <div>
-        Contact Links<br>
-        2026
+    <div class="mini-footer-row">
+      [<a href="mailto:sonia@soniapolis.com">email</a>][<a href="../../navigation/about.html">about</a>][<a href="../../index.html?contact=1">message</a>]
     </div>
+  </div>
 </footer>
 <!-- Load your React component -->
 <script src="dots.js"></script>

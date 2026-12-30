@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting Started</title>
+  <link rel="icon" href="/images/icons/heart3.png" />
+  <link rel="stylesheet" href="../../styles/stylesheet.css?v=20261232">
+  <link rel="stylesheet" href="../../styles/mobile.css">
+  <link rel="stylesheet" href="../../styles/forum.css">
+  <link rel="stylesheet" href="../www/lesson.css?v=20261229">
+  <script src="../../scripts/admin.js" defer></script>
+  <script src="/scripts/nav-menu.js?v=20261230" defer></script>
+  <script src="../www/lesson.js?v=20261229" defer></script>
+</head>
+<body class="m2 p-learning p-lesson">
+<nav class="navigation">
+  <a href="../../index.html" class="nav-item">HOME</a>
+  <a href="../../navigation/portfolio.html" class="nav-item" aria-current="page">PORTFOLIO</a>
+  <a href="../../navigation/resources.html" class="nav-item">RESOURCES</a>
+  <a href="../../creations/projects.html" class="nav-item">PROJECTS</a>
+  <a href="../../navigation/about.html" class="nav-item">ABOUT</a>
+</nav>
+
+<div class="board-bar">
+  <div class="content board-bar-inner">
+      <div class="board-list">
+        [
+        <a href="../../personal/anime.html" data-name="Anime">a</a>
+        <span class="board-sep">/</span>
+        <a href="../../random.html" data-name="Random">b</a>
+        <span class="board-sep">/</span>
+        <a href="../../learning/web/privacy-checklist.html" data-name="Tech">g</a>
+        <span class="board-sep">/</span>
+        <a href="../../photos.html" data-name="Photography">p</a>
+        <span class="board-sep">/</span>
+        <a href="../../navigation/resources/torrents.html" data-name="Torrents &amp; Streaming">t</a>
+        <span class="board-sep">/</span>
+        <a href="../../creations/games.html" data-name="Games">v</a>
+        <span class="board-sep">/</span>
+        <a href="../../navigation/learning/all.html" data-name="Do It Yourself">diy</a>
+        <span class="board-sep">/</span>
+        <span class="board-empty" data-name="Fashion">fa</span>
+        <span class="board-sep">/</span>
+        <a href="../../navigation/resources/design.html" data-name="Graphic Design">gd</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/books.html" data-name="Literature">lit</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/music.html" data-name="Music">mu</a>
+        <span class="board-sep">/</span>
+        <a href="../../creations/art.html" data-name="Papercraft &amp; Origami">po</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/movies.html" data-name="Television &amp; Film">tv</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/cards.html" data-name="Pok&eacute;mon">vp</a>
+        ]
+        <span class="board-admin">[<span id="admin-link-area"></span>]</span>
+      </div>
+      <div class="board-socials">
+        [<a href="https://github.com/sonia-sharapova" target="_blank" rel="noopener">github</a>][<a href="https://www.linkedin.com/in/sonia-sharapova/" target="_blank" rel="noopener">linkedin</a>][<a href="../../navigation/about.html">about</a>]
+      </div>
+  </div>
+</div>
+
+<div class="title-container">
+  <h1 class="page-title">Getting Started</h1>
+  <hr>
+  <a class="page-back" href="../../navigation/learning/websites-101.html" style="text-decoration: none; font-size: 18px; color: #881010">← BACK TO WEBSITES 101</a>
+</div>
+
+<div class="content has-sidebar">
+  <!-- the lesson list is filled in by lesson.js -->
+  <nav class="sidebar" id="lesson-nav" aria-label="Lessons"></nav>
+  <article class="lesson">
+<h2>Software Requirements:</h2>
+<p>Technically, you can use any text editor – be it word, note, even vim. Just as long as you can create a file that ends in .html or .css</p>
+<p>Double clicking on this file should open the file in your browser as a web page.</p>
+<p>What I like to use:</p>
+<ul><li>PhpStorm<ul><li><a href="https://www.jetbrains.com/phpstorm/download/" target="_blank" rel="noopener">Free trial</a></li><li><a href="https://www.jetbrains.com/phpstorm/buy/?section=discounts&amp;billing=monthly" target="_blank" rel="noopener">Discounts</a></li><li>Look for this on right hand side of opened html code to open page in browser:</li></ul></li></ul>
+<div class="shots shots-1"><img src="img/getting-started/01.png" width="314" height="186" alt="Browser icons in PhpStorm" loading="lazy"></div>
+<ul><li>Visual Studio Code (Free!)<ul><li>Get <a href="https://marketplace.visualstudio.com/items?itemName=george-alisson.html-preview-vscode" target="_blank" rel="noopener">this</a> HTML Preview Extension to preview pages.</li></ul></li></ul>
+<div class="shots shots-1"><img src="img/getting-started/02.png" width="512" height="144" alt="The HTML Preview extension for VS Code" loading="lazy"></div>
+<ul><li>To open your .html file, right click on your file and select a viewing option</li></ul>
+<div class="shots shots-1"><img src="img/getting-started/03.png" width="814" height="178" alt="Right-click menu: Show in Browser" loading="lazy"></div>
+<ul><li>For quick visual learning (JavaScript/CSS):<ul><li><a href="https://editor.p5js.org/" target="_blank" rel="noopener">p5js</a></li></ul></li></ul>
+<h2>Creating HTML Files:</h2>
+<p>Create a file called ‘index.html’</p>
+<p>Copy the following contents into it:</p>
+<pre><code>&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt; Title &lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt; Oh m gee, big text &lt;/h1&gt;
+    &lt;p&gt; hmm, smaller text &lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Double-Click to open with your browser.</p>
+<div class="shots shots-1"><img src="img/getting-started/04.jpg" width="1100" height="688" alt="index.html open in PhpStorm" loading="lazy"></div>
+<div class="shots shots-1"><img src="img/getting-started/05.png" width="483" height="548" alt="The finished page: “Oh m gee, big text”" loading="lazy"></div>
+<h2>Creating CSS Files</h2>
+<p>Create a new file named stylesheet.css (or styles.css) inside of the css/ folder</p>
+<div class="shots shots-1"><img src="img/getting-started/06.png" width="1012" height="1236" alt="New → Stylesheet in PhpStorm" loading="lazy"></div>
+<p>But they have to talk with each other, so link this new css file to your index.html using the &lt;link&gt; tag</p>
+<p>Make sure this is in the &lt;head&gt; section</p>
+<pre><code>&lt;head&gt;
+ &lt;meta charset="UTF-8"&gt;
+ &lt;title&gt;My Site&lt;/title&gt;
+ &lt;link rel="stylesheet" href="css/stylesheet.css"&gt;
+&lt;/head&gt;</code></pre>
+<h2>Main Elements to HTML5</h2>
+<ul><li>p, h1, h2, a, img, hr, ul, li, ol</li><li>display property</li><li>Tables: table, tr, th, td</li><li>Validation</li><li>Escape characters <a href="https://en.wikipedia.org/wiki/Character_encodings_in_HTML" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Character_encodings_in_HTML</a></li></ul>
+  </article>
+  <div id="admin-link-mobile"></div>
+</div>
+
+<footer class="mini-footer">
+  <div class="content mini-footer-inner">
+    <div class="mini-footer-row">
+      [<a href="../../index.html">soniapolis</a>][2026][<span id="admin-link-footer"></span>]
+    </div>
+    <div class="mini-footer-row">
+      [<a href="mailto:sonia@soniapolis.com">email</a>][<a href="../../navigation/about.html">about</a>][<a href="../../index.html?contact=1">message</a>]
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -141,10 +141,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const cell = document.createElement('div');
             cell.className = 'grid-item';
             cell.dataset.index = i;
-            cell.style.border = '3px solid red'; // Temporary high-visibility border for testing
+            cell.style.border = '1px solid #8fa9b3';
             cell.style.minHeight = '50px';
             cell.style.minWidth = '50px';
-            cell.style.background = 'rgba(255, 0, 0, 0.1)'; // Temporary red tint for testing
+            cell.style.background = 'transparent';
 
             const overlay = document.createElement('div');
             overlay.className = 'grid-item-overlay';
@@ -214,7 +214,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     // Update UI
                     startButton.disabled = true;
                     stopButton.disabled = false;
-                    takePhotoButton.disabled = false;
                     flipButton.disabled = false;
                 }).catch(err => {
                     console.error('Error playing video:', err);

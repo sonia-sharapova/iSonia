@@ -640,7 +640,7 @@ a.hub-res-name:hover { color: #45a049; text-decoration: underline; }
 .hub-res-note { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: #888; }
 .hub-res-urls { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 4px; }
 .hub-res-urls a { display: inline !important; min-height: 0 !important; font-family: 'Courier New', monospace; font-size: 11px; letter-spacing: 0.02em; color: #aaa; text-decoration: none; transition: color 0.2s ease; }
-.hub-res-urls a::after { content: " ↗"; }
+.hub-res-urls a::after { content: ""; display: inline-block; width: 0.68em; height: 0.68em; margin-left: 0.35em; background: currentColor; -webkit-mask: var(--ext-icon) center / contain no-repeat; mask: var(--ext-icon) center / contain no-repeat; }
 .hub-res-urls a:hover { color: #45a049; }
 .hub-res .item-admin-btns, .hub-res .res-adm { position: static; }
 /* a resource with a picture (always, on the Archive tabs): the picture leads instead of the bullet */
@@ -686,3 +686,20 @@ a.hub-res-name:hover { color: #45a049; text-decoration: underline; }
 .hub-res.is-cover .hub-res-img { aspect-ratio: 2 / 3; background: #fff; border: 1px solid #e2e2e2; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); }
 .hub-res.is-cover .hub-res-img img { object-fit: cover; object-position: top center; }
 .hub-pics .hub-res-list:has(.is-cover) { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+
+/* the Archive's tabs are open in the box: the way back to Resources' own */
+#resources-body { scroll-margin-top: 95px; }
+
+/* items start where their headers do (as in the site's sidebars, styles/stylesheet.css) */
+.hub-col .hub-subgroup { margin-left: 0; }
+.hub-tab-block:not(.hub-pics) .hub-entry { padding-left: 0; border-left: 0; }
+.hub-tab-block:not(.hub-pics) .hub-nest { margin-left: 14px; }
+#hub-bottom .fav-list { padding-left: 0; }
+#hub-bottom .fav-item { padding-left: 0; }
+#hub-bottom .fav-item + .fav-item::before { margin-left: 0; }
+.hub-res-name, .hub-res-note { overflow-wrap: anywhere; }     /* a bare address as a name wraps instead of running into the next one */
+@media (max-width: 768px) { .hub-col .hub-entry, .hub-col .hub-sub { justify-content: flex-start !important; text-align: left; } }
+/* the Archive: its own box under the resources' one */
+.archive-title { margin: 44px 0 14px; padding-bottom: 8px; border-bottom: 1px solid #bcbcbc; font-size: 26px; font-weight: 300; color: #555; scroll-margin-top: 95px; }
+.archive-box .hub-tabs { margin-top: 0; }
+#hub-bottom .hub-bottom-row { margin-top: 34px; }

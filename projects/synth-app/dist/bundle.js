@@ -96,31 +96,24 @@
     };
 
     if (isLoading) {
-      return h('div', { className: 'min-h-screen bg-gray-900 text-white flex items-center justify-center' },
-        h('div', { className: 'text-center' },
-          h('div', { className: 'w-12 h-12 rounded-full bg-blue-100 animate-pulse mx-auto mb-4' }),
-          h('p', null, 'Loading Synth...')
-        )
-      );
+      return h('p', { className: 'syn-loading' }, 'Loading Synth...');
     }
 
-    return h('div', { className: 'min-h-screen bg-slate-400 text-white p-8' },
-      h('div', { className: 'max-w-4xl mx-auto' },
-        h('div', { className: 'grid grid-cols-1 md:grid-cols-2 gap-8' },
-          h('div', { className: 'space-y-8' },
-            h('div', { className: 'bg-zinc-400 p-6 border border-black' },
-              h('h2', { className: 'text-2xl text-white mb-4' }, 'Harp'),
+    return h('div', { className: 'syn' },
+      h('div', { className: 'syn-inner' },
+        h('div', { className: 'syn-cols' },
+          h('div', { className: 'syn-left' },
+            h('div', { className: 'syn-box' },
+              h('h2', { className: 'syn-title' }, 'Harp'),
               h('div', {
-                  className: 'grid grid-cols-12 gap-1',
+                  className: 'syn-keys',
                   onMouseLeave: () => Object.keys(oscillators.current).forEach(n => stopNote(parseInt(n)))
                 },
                 ...Array.from({ length: 12 * octaves }, (_, i) =>
                   h('button', {
                     key: i,
                     'data-note-id': i,
-                    className: (scales[selectedScale].intervals.includes(i % 12)
-                      ? 'border border-black bg-blue-200 hover:bg-blue-300'
-                      : 'bg-orange-100') + ' h-24 rounded transition-colors',
+                    className: 'syn-key' + (scales[selectedScale].intervals.includes(i % 12) ? '' : ' is-off'),
                     onMouseDown: () => playNote(i),
                     onMouseUp: () => stopNote(i),
                     onMouseEnter: (e) => { if (e.buttons === 1) playNote(i); },
@@ -141,12 +134,12 @@
               )
             )
           ),
-          h('div', { className: 'bg-slate-300 p-6 border border-black' },
-            h('h2', { className: 'text-2xl text-gray-500 mb-4' }, 'Controls'),
-            h('div', { className: 'mb-4' },
-              h('label', { className: 'block mb-2 text-gray-500' }, 'Scale'),
+          h('div', { className: 'syn-box' },
+            h('h2', { className: 'syn-title' }, 'Controls'),
+            h('div', { className: 'syn-row' },
+              h('label', { className: 'syn-label' }, 'Scale'),
               h('select', {
-                  className: 'w-full bg-slate-400 p-2 rounded border border-black',
+                  className: 'syn-select',
                   value: selectedScale,
                   onChange: (e) => setSelectedScale(e.target.value)
                 },
@@ -154,33 +147,33 @@
                   h('option', { key, value: key }, scale.name)
                 )
               ),
-              h('p', { className: 'mt-2 text-sm text-neutral-300' }, scales[selectedScale].description)
+              h('p', { className: 'syn-note' }, scales[selectedScale].description)
             ),
-            h('div', { className: 'mb-4' },
-              h('label', { className: 'block mb-2 text-gray-500' }, `Octaves: ${octaves}`),
-              h('input', { type: 'range', min: '1', max: '5', value: octaves, onChange: (e) => setOctaves(parseInt(e.target.value)), className: 'w-full' })
+            h('div', { className: 'syn-row' },
+              h('label', { className: 'syn-label' }, `Octaves: ${octaves}`),
+              h('input', { type: 'range', min: '1', max: '5', value: octaves, onChange: (e) => setOctaves(parseInt(e.target.value)), className: 'syn-range' })
             ),
-            h('div', { className: 'mb-4' },
-              h('label', { className: 'block mb-2 text-gray-500' }, `Sustain: ${sustain.toFixed(1)}`),
-              h('input', { type: 'range', min: '0', max: '2', step: '0.1', value: sustain, onChange: (e) => setSustain(parseFloat(e.target.value)), className: 'w-full' })
+            h('div', { className: 'syn-row' },
+              h('label', { className: 'syn-label' }, `Sustain: ${sustain.toFixed(1)}`),
+              h('input', { type: 'range', min: '0', max: '2', step: '0.1', value: sustain, onChange: (e) => setSustain(parseFloat(e.target.value)), className: 'syn-range' })
             ),
-            h('div', { className: 'mb-4' },
-              h('label', { className: 'block mb-2 text-gray-500' }, `Reverb: ${reverb.toFixed(1)}`),
-              h('input', { type: 'range', min: '0', max: '1', step: '0.1', value: reverb, onChange: (e) => setReverb(parseFloat(e.target.value)), className: 'w-full' })
+            h('div', { className: 'syn-row' },
+              h('label', { className: 'syn-label' }, `Reverb: ${reverb.toFixed(1)}`),
+              h('input', { type: 'range', min: '0', max: '1', step: '0.1', value: reverb, onChange: (e) => setReverb(parseFloat(e.target.value)), className: 'syn-range' })
             )
           )
         ),
-        h('nav', { className: 'flex justify-between items-center mt-8' },
-          h('div', { className: 'flex gap-4' },
+        h('nav', { className: 'syn-actions' },
+          h('div', { className: 'syn-actions-row' },
             h('button', {
               onClick: isRecording ? stopRecording : startRecording,
-              className: 'px-6 py-4 border border-black ' + (isRecording ? 'bg-red-600 hover:bg-red-700' : 'bg-cyan-600 hover:bg-cyan-700')
+              className: 'syn-btn' + (isRecording ? ' is-rec' : '')
             }, isRecording ? 'Stop Recording' : 'Record')
           )
         ),
-        recordedAudioUrl && h('div', { className: 'mt-8 p-4 bg-gray-300' },
-          h('h2', { className: 'text-xl mb-4' }, 'Recorded Audio'),
-          h('audio', { controls: true, src: recordedAudioUrl, className: 'w-full' }),
+        recordedAudioUrl && h('div', { className: 'syn-box syn-recorded' },
+          h('h2', { className: 'syn-title' }, 'Recorded Audio'),
+          h('audio', { controls: true, src: recordedAudioUrl, className: 'syn-audio' }),
           h('button', {
             onClick: () => {
               const a = document.createElement('a');
@@ -188,7 +181,7 @@
               a.download = 'synth-recording.webm';
               a.click();
             },
-            className: 'mt-4 px-4 py-2 bg-green-200 hover:bg-green-300 rounded'
+            className: 'syn-btn'
           }, 'Download Recording')
         )
       )

@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sonia Online</title>
   <link rel="icon" href="/images/icons/heart3.png" />
-  <link rel="stylesheet" href="styles/stylesheet.css">
+  <link rel="stylesheet" href="styles/stylesheet.css?v=20261232">
   <link rel="stylesheet" href="styles/clock.css">
   <link rel="stylesheet" href="styles/homepage.css">
-  <link rel="stylesheet" href="styles/blogs.css">
-  <link rel="stylesheet" href="styles/forum.css?v=20261026">
+  <link rel="stylesheet" href="styles/blogs.css?v=20261231">
+  <link rel="stylesheet" href="styles/forum.css?v=20261232">
   <link rel="stylesheet" href="styles/mobile.css">
 
 
@@ -105,6 +105,20 @@
       padding-left: 25px;
       flex-direction: column;
     }
+
+    /* right sidebar: github / linkedin / about, stacked, in the board bar's type; then the two shelves */
+    .widgets-container { container-type: inline-size; }
+    /* [github][linkedin][about] on one line: 27 Courier characters with the spaces, 0.6em each, scaled to the column */
+    .side-links { width: 100%; white-space: nowrap; font-family: 'Courier New', monospace; font-size: min(15px, calc(100cqw / 16.4)); }
+    .side-links a { display: inline !important; min-width: 0 !important; min-height: 0 !important; }
+    .side-links a { color: #47649a; text-decoration: none; }
+    .side-links a::before { content: "["; color: #888f8d; }
+    .side-links a::after { content: "]"; color: #888f8d; }
+    .side-links a:hover { color: #45a049; }
+    .shelf-buttons { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+    /* see-through and slightly raised, like the buttons on the project pages (.pj-btn) */
+    .shelf-buttons a { padding: 11px 14px; background: rgba(255, 255, 255, 0.5); border: 1px solid rgba(0, 0, 0, 0.09); border-radius: 3px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1); text-align: center; text-transform: uppercase; letter-spacing: 0.07em; font-family: 'Optima', arial, sans-serif; font-size: 14px; color: #666; text-decoration: none; transition: all 0.3s ease; }
+    .shelf-buttons a:hover, .shelf-buttons a:focus-visible { color: #45a049; background: rgba(255, 255, 255, 0.9); box-shadow: 0 4px 12px rgb(200, 236, 243); }
 
     .tags-group {
       display: flex;
@@ -228,14 +242,14 @@
       }
     }
   </style>
-  <script src="/scripts/nav-menu.js?v=20261202" defer></script>
+  <script src="/scripts/nav-menu.js?v=20261230" defer></script>
 </head>
 <body class="m2 p-home">
 <nav class="navigation">
   <a href="index.html" class="nav-item" aria-current="page">HOME</a>
-  <a href="creations/projects.html" class="nav-item">PORTFOLIO</a>
+  <a href="navigation/portfolio.html" class="nav-item">PORTFOLIO</a>
   <a href="navigation/resources.html" class="nav-item">RESOURCES</a>
-  <a href="navigation/archive.html" class="nav-item">ARCHIVE</a>
+  <a href="creations/projects.html" class="nav-item">PROJECTS</a>
   <a href="navigation/about.html" class="nav-item">ABOUT</a>
 </nav>
 
@@ -279,9 +293,8 @@
         ]
         <span class="board-admin">[<span id="admin-link-area"></span>]</span>
       </div>
-      <div class="board-socials">
-        [<a href="https://github.com/sonia-sharapova" target="_blank" rel="noopener">github</a>][<a href="https://www.linkedin.com/in/sonia-sharapova/" target="_blank" rel="noopener">linkedin</a>][<a href="navigation/about.html">about</a>]
-      </div>
+      <!-- the github / linkedin / about links are in the right sidebar here; site-search.js puts the admin link in this -->
+      <div class="board-socials"></div>
   </div>
 </div>
 
@@ -308,15 +321,32 @@
       </div>
       <img id="chip" src="images/personal/board-removebg.png" alt="Computer Chip">
     </div>
+    <script>
+      // the localhost line is only shown while it fits on two lines
+      (function () {
+        const note = document.getElementById('note');
+        const fit = () => {
+          note.style.display = '';
+          const range = document.createRange(); range.selectNodeContents(note);
+          const lines = new Set([...range.getClientRects()].filter(r => r.width > 1).map(r => Math.round(r.top)));
+          if (lines.size > 2) note.style.display = 'none';
+        };
+        fit();
+        window.addEventListener('resize', fit);
+        window.addEventListener('load', fit);
+        if (document.fonts) document.fonts.ready.then(fit);
+      })();
+    </script>
 
     <div class="home-cont">
 
       <div class="navigation-column">
-        <a href="personal/movies.html" class="nav-column-item">Movies</a>
-        <a href="personal/music.html" class="nav-column-item">Music</a>
-        <a href="personal/books.html" class="nav-column-item">Books</a>
+        <a href="personal/books.html" class="nav-column-item">Bookshelf</a>
+        <a href="personal/media.html" class="nav-column-item">Media Shelf</a>
         <a href="personal/electronics.html" class="nav-column-item">Electronics</a>
         <a href="personal/cards.html" class="nav-column-item">Pok&eacute;mon Cards</a>
+        <a href="https://github.com/sonia-sharapova" class="nav-column-item" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/sonia-sharapova/" class="nav-column-item" target="_blank" rel="noopener">LinkedIn</a>
       </div>
 
 
@@ -342,14 +372,23 @@
   <div class="right-column">
     <div class="widgets-container">
 
+      <div class="side-links">
+        <a href="https://github.com/sonia-sharapova" target="_blank" rel="noopener">github</a>
+        <a href="https://www.linkedin.com/in/sonia-sharapova/" target="_blank" rel="noopener">linkedin</a>
+        <a href="navigation/about.html">about</a>
+      </div>
+
+      <div class="shelf-buttons">
+        <a href="personal/books.html">Bookshelf</a>
+        <a href="personal/media.html">Media Shelf</a>
+      </div>
+
       <div class="widget-block">
-        <h3 class="widget-heading"><a href="personal/physical-collections.html">My Collections</a></h3>
+        <h3 class="widget-heading"><a href="navigation/about.html#libraries">My Collections</a></h3>
         <div class="widget-list">
-          <a href="personal/movies.html" class="widget-list-item">Movies</a>
-          <a href="personal/music.html" class="widget-list-item">Music</a>
-          <a href="personal/books.html" class="widget-list-item">Books</a>
           <a href="personal/electronics.html" class="widget-list-item">Electronics</a>
           <a href="personal/cards.html" class="widget-list-item">Pok&eacute;mon Cards</a>
+          <a href="creations/art.html" class="widget-list-item">Creations</a>
         </div>
       </div>
 
@@ -373,7 +412,7 @@
         <h3 class="widget-heading">Extra Credit</h3>
         <div class="widget-list">
           <a href="navigation/learning/all.html" class="widget-list-item">learn something</a>
-          <a href="learning/web/privacy-checklist.html" class="widget-list-item">privacy4all</a>
+          <a href="learning/web/privacy-checklist.html" class="widget-list-item" id="privacy4all">privacy4all</a>
           <a href="learning/web/web-tutorial.html" class="widget-list-item">Making a Site</a>
           <a href="creations/projects.html" class="widget-list-item">Projects</a>
         </div>

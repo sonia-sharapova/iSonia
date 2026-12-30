@@ -3,22 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Portfolio - ThinkPad Customizations</title>
+    <title>ThinkPad Customizations</title>
     <link rel="icon" href="/images/icons/heart3.png" />
-    <link rel="stylesheet" href="../../styles/stylesheet.css">
+    <link rel="stylesheet" href="../../styles/stylesheet.css?v=20261232">
     <link rel="stylesheet" href="../../styles/mobile.css">
-    <link rel="stylesheet" href="portfolio.css">
+    <link rel="stylesheet" href="portfolio.css?v=20261232">
     <script src="../../scripts/siteStyle/images.js"></script>
     <script src="../../scripts/admin.js" defer></script>
   <link rel="stylesheet" href="../../styles/forum.css">
-  <script src="/scripts/nav-menu.js?v=20261202" defer></script>
+  <script src="/scripts/nav-menu.js?v=20261230" defer></script>
 </head>
 <body class="m2 p-portfolio">
 <nav class="navigation">
   <a href="../../index.html" class="nav-item">HOME</a>
-  <a href="../../creations/projects.html" class="nav-item" aria-current="page">PORTFOLIO</a>
+  <a href="../../navigation/portfolio.html" class="nav-item" aria-current="page">PORTFOLIO</a>
   <a href="../resources.html" class="nav-item">RESOURCES</a>
-  <a href="../archive.html" class="nav-item">ARCHIVE</a>
+  <a href="../../creations/projects.html" class="nav-item">PROJECTS</a>
   <a href="../about.html" class="nav-item">ABOUT</a>
 </nav>
 <div class="board-bar">
@@ -62,67 +62,34 @@
 </div>
 
 <div class="title-container">
-    
-    <h1 class="page-title" data-eyebrow="Selected work">Portfolio</h1>
+    <h1 class="page-title" data-eyebrow="Portfolio">ThinkPad Customizations</h1>
     <hr>
-    <a href="../../creations/projects.html" style="text-decoration: none; font-size: 18px; color: #881010">← BACK TO ALL PROJECTS</a>
+    <a class="page-back" href="../portfolio.html" style="text-decoration: none; font-size: 18px; color: #881010">← BACK TO PORTFOLIO</a>
 </div>
+
 <div class="content">
-    <div class="container_inner">
-        <div class="header">
-            <h1>[ projectArchive ]</h1>
-        </div>
-
-        <!-- One page per project (so a refresh stays put); the list links between them -->
-        <div class="topics-box">
-            <ul class="topics-list" id="topicsList">
-                <li data-topic="imaging"><a href="imaging.html">Cardiac Imaging</a></li>
-                <li data-topic="tracing"><a href="tracing.html">Ray Tracing</a></li>
-                <li data-topic="nn"><a href="nn.html">Neural Network in C</a></li>
-                <li class="active" data-topic="os"><a href="os.html" aria-current="page">ThinkPad Customizations</a></li>
-                <li data-topic="web"><a href="web.html">Web Design</a></li>
-                <li data-topic="resume"><a href="resume.html">Resume</a></li>
-            </ul>
-        </div>
-
-        <div class="content">
-            <div class="section">
-                <div class="section-header" id="projectTitle">
-                    <h1>
-                        Installing Different Operating Systems onto ThinkPad
-                    </h1>
-                    <hr>
-                </div>
-                <div class="section-content" id="projectContent">
-                    <p>
-                        Just for fun, what if we changed the brain in our computer :p <br><br>
-                        I did the work so you don't have to! If you have an extra shell of a computer lying around,
-                        in this project I break down the steps needed to install any operating system of your choice
-                        (jk, either Window or Linux adjacent). <br><br>
-                        </p>
-                    <div class="gallery" style="background: none; margin-left: 30px">
-                            <div class="gallery-item" style="width: 90%; background: none; border: none">
-                                <img src="../../images/projects/os/windows10.png" alt="MRI Optical Flow GIF">
-                            </div>
-                            <div class="gallery-item" style="width: 90%; background: none; border: none">
-                                <img src="../../images/projects/os/tp.png"  alt="MRI Optical Flow GIF">
-                            </div>
-                            <div class="gallery-item" style="width: 90%; background: none; border: none">
-                                <img src="../../images/projects/os/SATA.png" alt="MRI Optical Flow GIF">
-                            </div>
-                        </div><br><br>
-
-                    <p>
-
-                        <br>
-                            <a class="paper" href="../../images/projects/os/ThinkPad.pdf" target="_blank" rel="noopener noreferrer">DO IT YOURSELF</a>
-                    </p>
-                </div>
-            </div>
-            <div id="admin-link-mobile"></div>
-        </div>
+  <div class="pj">
+    <h2 class="pj-sub">Installing Different Operating Systems onto ThinkPad</h2>
+    <div class="pj-body pj-three">
+      <div class="pj-text">
+        <p>Just for fun, what if we changed the brain in our computer :p</p>
+        <p>I did the work so you don’t have to! If you have an extra shell of a computer lying around, in this project I break down the steps needed to install any operating system of your choice (jk, either Windows or Linux adjacent).</p>
+        <div class="pj-btns"><a class="pj-btn" href="../../images/projects/os/ThinkPad.pdf" target="_blank" rel="noopener noreferrer">Do it yourself<i class="ext-i"></i></a></div>
+      </div>
+      <div class="pj-pics">
+        <figure><img src="../../images/projects/os/windows10.png" alt="Windows 10 installer"></figure>
+        <figure><img src="../../images/projects/os/tp.png" alt="The ThinkPad"></figure>
+        <figure><img src="../../images/projects/os/SATA.png" alt="SATA drive"></figure>
+      </div>
     </div>
+    <nav class="pj-next" aria-label="More projects">
+      <a href="nn.html">&larr; Neural Network in C</a>
+      <a href="web.html">Websites &rarr;</a>
+    </nav>
+  </div>
+  <div id="admin-link-mobile"></div>
 </div>
+
 <div class="modal" id="imageModal">
     <div class="modal-content">
         <img id="modalImage" src="" alt="Modal Image">
@@ -138,6 +105,6 @@
     </div>
   </div>
 </footer>
-<script src="portfolio.js"></script>
+<script src="portfolio.js?v=20261231"></script>
 </body>
 </html>

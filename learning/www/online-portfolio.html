@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Online Portfolio</title>
+  <link rel="icon" href="/images/icons/heart3.png" />
+  <link rel="stylesheet" href="../../styles/stylesheet.css?v=20261232">
+  <link rel="stylesheet" href="../../styles/mobile.css">
+  <link rel="stylesheet" href="../../styles/forum.css">
+  <link rel="stylesheet" href="../www/lesson.css?v=20261229">
+  <script src="../../scripts/admin.js" defer></script>
+  <script src="/scripts/nav-menu.js?v=20261230" defer></script>
+  <script src="../www/lesson.js?v=20261229" defer></script>
+</head>
+<body class="m2 p-learning p-lesson">
+<nav class="navigation">
+  <a href="../../index.html" class="nav-item">HOME</a>
+  <a href="../../navigation/portfolio.html" class="nav-item" aria-current="page">PORTFOLIO</a>
+  <a href="../../navigation/resources.html" class="nav-item">RESOURCES</a>
+  <a href="../../creations/projects.html" class="nav-item">PROJECTS</a>
+  <a href="../../navigation/about.html" class="nav-item">ABOUT</a>
+</nav>
+
+<div class="board-bar">
+  <div class="content board-bar-inner">
+      <div class="board-list">
+        [
+        <a href="../../personal/anime.html" data-name="Anime">a</a>
+        <span class="board-sep">/</span>
+        <a href="../../random.html" data-name="Random">b</a>
+        <span class="board-sep">/</span>
+        <a href="../../learning/web/privacy-checklist.html" data-name="Tech">g</a>
+        <span class="board-sep">/</span>
+        <a href="../../photos.html" data-name="Photography">p</a>
+        <span class="board-sep">/</span>
+        <a href="../../navigation/resources/torrents.html" data-name="Torrents &amp; Streaming">t</a>
+        <span class="board-sep">/</span>
+        <a href="../../creations/games.html" data-name="Games">v</a>
+        <span class="board-sep">/</span>
+        <a href="../../navigation/learning/all.html" data-name="Do It Yourself">diy</a>
+        <span class="board-sep">/</span>
+        <span class="board-empty" data-name="Fashion">fa</span>
+        <span class="board-sep">/</span>
+        <a href="../../navigation/resources/design.html" data-name="Graphic Design">gd</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/books.html" data-name="Literature">lit</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/music.html" data-name="Music">mu</a>
+        <span class="board-sep">/</span>
+        <a href="../../creations/art.html" data-name="Papercraft &amp; Origami">po</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/movies.html" data-name="Television &amp; Film">tv</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/cards.html" data-name="Pok&eacute;mon">vp</a>
+        ]
+        <span class="board-admin">[<span id="admin-link-area"></span>]</span>
+      </div>
+      <div class="board-socials">
+        [<a href="https://github.com/sonia-sharapova" target="_blank" rel="noopener">github</a>][<a href="https://www.linkedin.com/in/sonia-sharapova/" target="_blank" rel="noopener">linkedin</a>][<a href="../../navigation/about.html">about</a>]
+      </div>
+  </div>
+</div>
+
+<div class="title-container">
+  <h1 class="page-title">Your Online Portfolio</h1>
+  <hr>
+  <a class="page-back" href="../../navigation/learning/websites-101.html" style="text-decoration: none; font-size: 18px; color: #881010">← BACK TO WEBSITES 101</a>
+</div>
+
+<div class="content has-sidebar">
+  <!-- the lesson list is filled in by lesson.js -->
+  <nav class="sidebar" id="lesson-nav" aria-label="Lessons"></nav>
+  <article class="lesson">
+<p class="lesson-note">The template files for this project are in the <a href="https://github.com/sonia-sharapova/WebDev101" target="_blank" rel="noopener">WebDev101 repository</a>.</p>
+<p>Welcome to the internet!</p>
+<p>This project will show you how to create your own little corner of the World Wide Web – fully customizable to fit YOU. We'll be creating a personal portfolio website where you can showcase anything you’d like – your interests, works, projects, etc.</p>
+<p>To make things as simple as possible, I have created templates for a functioning website but it is your task to customize and tune this for your needs.</p>
+<h3>Folder Layout</h3>
+<p>To keep everything organized, we'll follow this folder structure:</p>
+<pre><code>project-name/
+|
+|-- index.html
+|
+|-- images/
+|     |_ works/
+|     |_ exhibits/
+|
+|-- pages/
+|     |_ works.html
+|     |_ exhibitions.html
+|
+|-- scripts/
+|     |_ works.js
+|     |_ exhibitions.js
+|
+|-- styles/
+      |_ stylesheet.css
+      |_ landing.css
+      |_ works.css
+      |_ exhibitions.css</code></pre>
+<h2>Tasks Overview</h2>
+<ul><li>Setting Up Your Portfolio Structure</li></ul>
+<p>Create your landing page with navigation, your name, multi-column layouts, and footer</p>
+<ul><li>Displaying Your Works</li></ul>
+<p>Build a works page with filtering functionality</p>
+<ul><li>Slideshow of Exhibits</li></ul>
+<p>Create an exhibitions page with navigation through your exhibits</p>
+<h2>Task 1: Setting Up Your Portfolio Structure</h2>
+<p>Time for your first impression! We will be building the first page visitors to your webpage will see (this is known as the Landing Page). Looking at almost any site, we see that the main page contains fairly standard info: What the page is meant for, visuals associated with the page, the purpose for the viewer, etc.</p>
+<h3>Instructions</h3>
+<p>For this task,  I have provided a template that you can edit directly, but feel free to build your own if you wish!</p>
+<p>Edit the index.html and styles/landing.css pages, and try to keep all of your styling to the landing.css file.</p>
+<p>Your page should, at minimum, contain the following elements:</p>
+<ul><li>A navigation bar across the top</li></ul>
+<p>This should include the topics you want individual pages for, for example: home, works, writing, etc.</p>
+<ul><li>Your name clearly seen (this is your page after all)</li><li>Multi-column desktop layouts</li></ul>
+<p>Columns can get tricky in CSS, but you can always fall back on standard protocol.</p>
+<ul><li>A footer element with contact/info links</li></ul>
+<p>For now, navigation links can have the temporary path  href="#" as a placeholder.</p>
+<p>Note:</p>
+<p>For inspiration, you can browse sites and see how they structured their layout. If you want a closer look, you can right-click (or command-click) on a page and select the ‘inspect’ option.</p>
+<h2>Task 2: Displaying Your Works</h2>
+<p>Now that we have our main page, let's start building pages that stem from it. We'll create a ‘works’ page that showcases your portfolio items in an organized and visually appealing way.</p>
+<h3>Implementation Steps:</h3>
+<ul><li>Create a new HTML file at /pages/works.html.</li><li>Update your landing page to link to this page from the navigation bar by replacing the # with this path.</li><li>Create data structures in JavaScript to store work information</li></ul>
+<p>Add JavaScript functionality in scripts/works.js to handle:</p>
+<ul><li>Filtering works by category</li><li>Displaying additional details for selected works with ‘click’</li><li>Create a grid or flexbox layout to display your works as a gallery</li></ul>
+<p>The page should display a collection of your works/projects with:</p>
+<ul><li>Images representing each work</li><li>Brief descriptions</li><li>Categories or tags for filtering</li><li>Implement a filtering system that allows visitors to sort works by category</li><li>Create appropriate CSS styling in styles/works.css</li></ul>
+<p>In the template, you will find this functionality implemented. Update the data in works.js to fit your needs, and read through the code comments if confused.</p>
+<p>Remember to test the functionality on different screen sizes to ensure your works page is responsive. Find more information on the ‘@media’ CSS attribute for this.</p>
+<h2>Task 3: Slideshow of Exhibits</h2>
+<p>For the exhibitions page, we'll create a slideshow that allows visitors to navigate through your different exhibitions or collections.</p>
+<h3>Requirements for the Exhibits Page:</h3>
+<ul><li>Create a new HTML file at pages/exhibitions.html (linked from your homepage) with the same navigation and footer as other pages</li><li>Create a layout with an image area on one side and text content on the other</li><li>Implement JavaScript functionality in scripts/exhibitions.js to:<ul><li>Define your exhibitions data<ul><li>Exhibition images</li><li>Titles and dates</li><li>Descriptions positioned alongside the images</li></ul></li><li>Handle slideshow feature to display this data</li><li>Add navigation controls to move between exhibits (previous/next buttons)</li><li>Manage transitions between exhibits</li><li>Display the correct information for each exhibition</li></ul></li><li>Create appropriate CSS styling in styles/exhibitions.css<ul><li>Add navigation buttons</li><li>Add smooth transitions between exhibits</li><li>Ensure the slideshow is responsive and works well on various screen sizes</li></ul></li></ul>
+<h2>Inspiration</h2>
+<p>(Visual focus, not all are raw html/css but still give the right idea)</p>
+<h3>Portfolio Layout</h3>
+<h4>Joshua J. Erb: <a href="https://cyberb.space/" target="_blank" rel="noopener">https://cyberb.space/</a></h4>
+<p>Pretty bare-bone in terms of information display, but still shows personality and areas of focus.</p>
+<div class="shots shots-1"><img src="img/online-portfolio/01.jpg" width="1100" height="728" alt="Joshua J. Erb’s site" loading="lazy"></div>
+<h4>Larry Cuba: <a href="https://people.well.com/user/cuba" target="_blank" rel="noopener">https://people.well.com/user/cuba</a></h4>
+<p>Clear sections with visual elements in selected works.</p>
+<div class="shots shots-1"><img src="img/online-portfolio/02.jpg" width="1100" height="711" alt="Larry Cuba’s site" loading="lazy"></div>
+<h4>Tao Lin: <a href="http://www.taolin.us" target="_blank" rel="noopener">www.taolin.us</a></h4>
+<p>Tao Lin’s site is great because it is very functional. Though it is minimal, his intentions with the page are clear and easy to navigate. It serves as an archive, a portfolio, and a store.</p>
+<h3>Display of Works</h3>
+<h4>Hans Witschi</h4>
+<p>Site: <a href="https://handbook.org/" target="_blank" rel="noopener">handbook.org/</a></p>
+<p>This portfolio has a really interesting layout. Clicking on a work brings you to a new page, but hovering over it gives you a preview.</p>
+<div class="shots shots-1"><img src="img/online-portfolio/03.jpg" width="1100" height="754" alt="Hans Witschi’s site" loading="lazy"></div>
+<h4>Many more to browse here:</h4>
+<ul><li>Brutal HTML: <a href="https://brutalist.design/" target="_blank" rel="noopener">https://brutalist.design/</a></li><li>Free Website Templates: <a href="https://freewebsitetemplates.com/" target="_blank" rel="noopener">freewebsitetemplates.com/</a></li><li>Old Internet:<ul><li>Kilobyte Age: <a href="https://oneterabyteofkilobyteage.tumblr.com/" target="_blank" rel="noopener">oneterabyteofkilobyteage.tumblr.com/</a></li><li>Neocities Websites: <a href="https://neocities.org/browse" target="_blank" rel="noopener">neocities.org/browse</a></li><li>Old Flash Websites: <a href="https://www.webdesignmuseum.org/flash-websites" target="_blank" rel="noopener">webdesignmuseum.org/flash-websites</a></li></ul></li></ul>
+<h2>Resources:</h2>
+<ul><li><a href="https://www.smashingmagazine.com/2017/06/designing-hero-images/" target="_blank" rel="noopener">Designing Hero Images - Smashing Magazine</a></li><li>High-resolution background images from<ul><li><a href="https://unsplash.com/backgrounds/apps/website" target="_blank" rel="noopener">Unsplash</a></li><li><a href="https://burst.shopify.com/" target="_blank" rel="noopener">Burst</a></li><li><a href="https://magdeleine.co/" target="_blank" rel="noopener">Magdeleine</a></li><li><a href="https://www.artic.edu/collection" target="_blank" rel="noopener">The Art Institute of Chicago</a></li></ul></li><li><a href="https://fontpair.co/" target="_blank" rel="noopener">FontPair</a></li><li>Nonsense text generators<ul><li><a href="https://loremipsum.io/" target="_blank" rel="noopener">loremipsum.io</a></li><li><a href="http://rikeripsum.com/" target="_blank" rel="noopener">Riker Ipsum</a></li><li><a href="https://github.com/gtdlk20/NN_final/tree/master/generated_texts" target="_blank" rel="noopener">Output of a neural net trained on Erowid reports</a></li><li><a href="https://openai.com/blog/chatgpt/" target="_blank" rel="noopener">ChatGPT</a></li></ul></li><li>AI Image Generators<ul><li><a href="https://openai.com/dall-e-2/" target="_blank" rel="noopener">Dall-E 2</a></li><li><a href="https://stablediffusionweb.com/" target="_blank" rel="noopener">Stable Diffusion</a></li><li><a href="https://midjourney.com/" target="_blank" rel="noopener">Midjourney</a></li></ul></li><li>Columns:<ul><li>Layout: <a href="https://markheath.net/post/css-layout-columns-headers-and-footers" target="_blank" rel="noopener">markheath.net/post/css-layout-columns-headers-and-footers</a></li><li>Flexbox: <a href="https://charlesfreeborn.medium.com/how-to-build-a-responsive-nav-using-css-flexbox-3511cd936af9" target="_blank" rel="noopener">charlesfreeborn.medium.com/how-to-build-a-responsive-nav-using-css-flexbox-3511cd936af9</a></li><li><a href="http://css-tricks.com/snippets/css/a-guide-to-flexbox/" target="_blank" rel="noopener">css-tricks.com/snippets/css/a-guide-to-flexbox/</a></li></ul></li><li>Footer:<ul><li>Technical: <a href="https://www.w3schools.com/howto/howto_css_fixed_footer.asp" target="_blank" rel="noopener">w3schools.com/howto/howto_css_fixed_footer.asp</a></li><li>Tag: <a href="https://www.w3schools.com/tags/tag_footer.asp" target="_blank" rel="noopener">w3schools.com/tags/tag_footer.asp</a></li></ul></li></ul>
+  </article>
+  <div id="admin-link-mobile"></div>
+</div>
+
+<footer class="mini-footer">
+  <div class="content mini-footer-inner">
+    <div class="mini-footer-row">
+      [<a href="../../index.html">soniapolis</a>][2026][<span id="admin-link-footer"></span>]
+    </div>
+    <div class="mini-footer-row">
+      [<a href="mailto:sonia@soniapolis.com">email</a>][<a href="../../navigation/about.html">about</a>][<a href="../../index.html?contact=1">message</a>]
+    </div>
+  </div>
+</footer>
+</body>
+</html>

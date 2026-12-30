@@ -33,27 +33,30 @@ const FOLDER = AT_HUB ? 'learning' : window.location.pathname.split('/').slice(-
 const GUIDE = FOLDER === 'learning';
 const ROOT = AT_HUB ? '../' : '../../';                                // the site root, relative to this page
 const BASE = AT_HUB ? 'learning/' : './';                              // this group's folder (markdown/, seed/)
-const HUB_TITLE = GUIDE ? 'Guides' : 'See more';
+const HUB_TITLE = GUIDE ? 'References and Guides' : 'See more';
 // The general link at the top of the category column. Guides have their own "All Guides" view (learning/all.html,
 // ALL below: same sidebar with that link selected, every guide listed on the right); Saved Links go back to the hub.
-// (the Archives pages — the ARCHIVE nav item's tree — go back to archive.html instead)
-const ARCHIVE_PAGES = ['media', 'archives', 'archives-collections'];
-const HUB_PAGE_FOR = page => GUIDE ? ROOT + 'navigation/learning/all.html' : ARCHIVE_PAGES.includes(page) ? '../archive.html' : '../resources.html';
-const HUB_BACK = GUIDE ? 'All Guides' : '&lt; All Topics';
-const SITE_SECTION = GUIDE ? 'Guides' : 'Resources';                  // "Learning - Algorithms" in the tab title
+// (the pages of the hub's Media / Archives / Collections tabs go back to their own tab)
+const TAB_OF = { media: '#media', archives: '#archives', 'archives-collections': '#collections' };
+const HUB_PAGE_FOR = page => GUIDE ? ROOT + 'navigation/learning/all.html' : '../resources.html' + (TAB_OF[page] || '');
+const HUB_BACK = GUIDE ? 'See All' : '&lt; All Topics';
+const SITE_SECTION = GUIDE ? 'References and Guides' : 'Resources';                  // "Learning - Algorithms" in the tab title
 const PARAMS = new URLSearchParams(window.location.search);
 const PAGE = AT_HUB ? 'all' : (PARAMS.get('c') || window.location.pathname.split('/').pop().replace('.html', '')).toLowerCase().replace(/[^a-z0-9-]/g, '');
 const ALL = AT_HUB || (GUIDE && PAGE === 'all');
 const HUB_PAGE = HUB_PAGE_FOR(PAGE);
+// Guides show every section (All view: every guide) at once; the sidebar scrolls to them and marks the one in view.
+// Signed in, a guide's section still opens on its own, since that is where it is edited.
+const scrolls = () => GUIDE && (ALL || !isAdmin);
 let allGuides = [];         // ALL: [{ title, desc, href, intro, folders }] — every guide, for the overview
 // technology.html has always read tech.md, the README says technology.md — accept either
 // (the topic-tree pages: creating, consuming, exploring, learning, misc, technology, open-source, get-involved)
 const TOPIC_PAGES = ['creating', 'consuming', 'exploring', 'learning', 'misc', 'technology', 'open-source', 'get-involved', 'careers'];
-// pages that show another page's markdown (edits save to that file): torrents.html (the /t/ board) is Arrrrgh,
-// design.html (/gd/) The Internet's Web Design Resources — PAGE_TOPICS limits a page to those topics (the rest of
+// pages that show another page's markdown (edits save to that file): torrents.html (the /t/ board) is Arrrrgh.
+// PAGE_TOPICS (none at the moment) limits a page to those topics (the rest of
 // the file is kept, just not listed) and opens the first one when there's no hash
-const MD_NAMES = { torrents: ['tech-arrrrgh'], design: ['tech-internet'] };
-const PAGE_TOPICS = { design: ['Web Design Resources'] };
+const MD_NAMES = { torrents: ['tech-arrrrgh'] };
+const PAGE_TOPICS = {};
 const shownTopic = t => !PAGE_TOPICS[PAGE] || PAGE_TOPICS[PAGE].includes(t.name);
 const HUB_DATA_URL = ROOT + 'data/resources.json';
 const HUB_SAVE_URL = ROOT + 'admin/save-resources.php';
@@ -145,8 +148,11 @@ function catSlug(href) {
     const u = new URL(href, location.href);
     return (u.searchParams.get('c') || u.pathname.split('/').pop().replace('.html', '')).toLowerCase();
 }
+function guideId(c) { return new URL(c.href, location.href).pathname.split('/').pop().replace('.html', ''); }
 function isCurrent(cat) { return catSlug(cat.href) === PAGE; }
 function isExternal(u) { return /^(https?:)?\/\//i.test(u) || /^mailto:/i.test(u); }
+// Guides: a link that leaves the site's own pages (another site, a full-screen project or lecture, a file) opens in a new tab
+function opensNewTab(u) { return isExternal(u) || (GUIDE && !/^\/(navigation|creations|learning\/(www|additional|web))\/|^\/projects\/bezier\.html/.test(u)); }
 function pageTitle() {
     const h = document.querySelector('.page-title');
     return h ? h.textContent.trim() : SITE_SECTION;
@@ -202,7 +208,7 @@ function linkList(items, fi, si) {
     return '<ul class="res-links">' + items.map((it, ii) => {
         const tip = isAdmin && it.description ? ` title="${esc(it.description)}"` : '';
         const name = it.link
-            ? `<a href="${esc(it.link)}"${isExternal(it.link) ? ' target="_blank" rel="noopener"' : ''}${tip}>${esc(it.name)}</a>`
+            ? `<a href="${esc(it.link)}"${opensNewTab(it.link) ? ' target="_blank" rel="noopener"' : ''}${tip}>${esc(it.name)}</a>`
             : `<span${tip}>${esc(it.name)}</span>`;
         return `<li>${name}${admRowBtns(fi, si, ii)}</li>`;
     }).join('') + '</ul>';
@@ -247,7 +253,7 @@ function categoriesCol() {
     // same two-part sidebar as Blogs / Photos / Art / Archives: one general link
     // ("< All Topics", back to the hub), then a titled list of every category
     const rows = categories.map((c, i) => `<div class="res-row">
-        <a class="res-link${isCurrent(c) ? ' active' : ''}" href="${esc(c.href)}">${esc(c.title)}</a>
+        <a class="res-link${isCurrent(c) ? ' active' : ''}" href="${ALL ? '#' + guideId(c) : esc(c.href)}"${ALL ? ` data-spy="${guideId(c)}"` : ''}>${esc(c.title)}</a>
         ${isAdmin ? `<span class="res-adm">
           <button class="lnk-adm-btn lnk-edit" onclick="openCategoryModal(${i})" title="Rename / describe category">✎</button>
           <button class="lnk-adm-btn lnk-del"  onclick="deleteCategory(${i})" title="Remove category">✕</button>
@@ -255,7 +261,7 @@ function categoriesCol() {
       </div>`).join('');
     return `<div class="res-col res-col-cats">
         <div class="sidebar-section">
-          <a class="sidebar-link res-back${ALL ? ' active' : ''}" href="${HUB_PAGE}">${HUB_BACK}</a>
+          <a class="sidebar-link res-back" href="${HUB_PAGE}">${HUB_BACK}</a>
         </div>
         <div class="sidebar-section">
           <h3 class="res-head">${HUB_TITLE}</h3>
@@ -312,7 +318,7 @@ function sectionsCol() {
     const cat = currentCategory();
     const topic = topicsData[curTopic];
     const rows = visibleFolders().map(([f, i]) => `<div class="res-row">
-        <a class="res-link${i === curSection ? ' active' : ''}" href="#${slug(f.name)}" data-i="${i}">${esc(f.name)}</a>
+        <a class="res-link${i === curSection ? ' active' : ''}" href="#${slug(f.name)}" ${scrolls() ? `data-spy="${slug(f.name)}"` : `data-i="${i}"`}>${esc(f.name)}</a>
         ${isAdmin ? `<span class="res-adm">
           <button class="lnk-adm-btn lnk-edit" onclick="openFolderModal(${i})" title="Rename / describe">✎</button>
           <button class="lnk-adm-btn lnk-del"  onclick="deleteFolder(${i})" title="Delete section">✕</button>
@@ -348,6 +354,18 @@ function subsCol() {
 function introCol() {
     const cat = currentCategory();
     const text = intro.description || cat.desc;
+    // a guide opens on an overview instead: every section in order, with a preview of each lesson
+    if (GUIDE && foldersData.length) {
+        return `<div class="res-col res-col-links res-overview">
+        ${intro.image ? `<div class="res-intro-image"><img src="${esc(intro.image)}" alt="${esc(intro.alt || cat.title)}"></div>` : ''}
+        ${foldersData.map(f => `<div class="res-all-guide" id="${slug(f.name)}">
+            <h2 class="res-section-title">${isAdmin ? `<a href="#${slug(f.name)}">${esc(f.name)}</a>` : esc(f.name)}</h2>
+            ${f.description ? `<p class="res-intro-text">${esc(f.description)}</p>` : ''}
+            <div class="res-previews">${previewTiles(f.items.concat(f.subfolders.flatMap(sf => sf.items)))}</div>
+          </div>`).join('')}
+        ${isAdmin ? '<button class="lnk-adm-add-row" onclick="openIntroModal()">✎ Edit picture &amp; description</button>' : ''}
+      </div>`;
+    }
     const picture = intro.image
         ? `<img src="${esc(intro.image)}" alt="${esc(intro.alt || cat.title)}">`
         : `<div class="res-intro-placeholder" aria-hidden="true">
@@ -472,10 +490,31 @@ function selectionFromHash() {
         curSub = f && parts[2] ? f.subfolders.findIndex(sf => slug(sf.name) === parts[2]) : defaultSub(curSection);
     } else {
         curTopic = -1;
-        curSection = foldersData.findIndex(f => slug(f.name) === parts[0]);
+        curSection = scrolls() ? -1 : foldersData.findIndex(f => slug(f.name) === parts[0]);
     }
 }
-window.addEventListener('hashchange', () => { selectionFromHash(); rerender(); });
+window.addEventListener('hashchange', () => { if (scrolls()) return; selectionFromHash(); rerender(); });   // scrolls(): the browser jumps
+
+// Sidebar placement: marks the section being read (the last one whose top has passed under the nav; at the very
+// bottom of the page, the last one).
+function markPlace() {
+    const links = [...document.querySelectorAll('.res-link[data-spy]')];
+    if (!links.length) return;
+    const at = links.map(a => document.getElementById(a.dataset.spy));
+    let cur = 0;
+    at.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= 180) cur = i; });
+    if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) {
+        // the end of the page can't scroll any further: trust a section just clicked, else the last one
+        const hash = links.findIndex(a => a.dataset.spy === location.hash.slice(1));
+        cur = hash > cur ? hash : links.length - 1;
+    }
+    links.forEach((a, i) => {
+        a.classList.toggle('active', i === cur);
+        if (i === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+}
+window.addEventListener('scroll', markPlace, { passive: true });
+window.addEventListener('resize', markPlace);
 
 // ── Admin actions ─────────────────────────────────────────────────
 function deleteRow(fi, si, ii) {
@@ -785,14 +824,26 @@ function injectAdminUI() {
 }
 
 // ── Load ─────────────────────────────────────────────────────────
-// ALL: every guide at once — its title (to its page), description, and its sections (each straight to that section)
+// One preview tile per link: its picture (the link's own `![alt](image)` line in the markdown), or just its name
+function previewTiles(items, label = it => it.name) {
+    return items.filter(it => it.link).map(it => `<a class="res-preview" href="${esc(it.link)}"${opensNewTab(it.link) ? ' target="_blank" rel="noopener"' : ''}>
+              <span class="res-preview-thumb">${it.image ? `<img src="${esc(it.image)}" alt="" loading="lazy">` : `<span>${esc(label(it))}</span>`}</span>
+              <span class="res-preview-name">${esc(label(it))}</span>
+            </a>`).join('');
+}
+
+// ALL: every guide at once — its title (to its page), description, and a preview of each of its lessons
+// (the picture is the link's own `![alt](image)` line in the markdown; without one the tile shows just the name)
 function allGuidesCol() {
     const blocks = allGuides.map(g => {
-        const secs = g.folders.map(f => `<a class="res-all-section" href="${esc(g.href)}#${slug(f.name)}">${esc(f.name)}</a>`).join('');
-        return `<div class="res-all-guide">
+        const items = g.folders.flatMap(f => f.items.map(it => ({ ...it, section: f.name })).concat(f.subfolders.flatMap(sf => sf.items.map(it => ({ ...it, section: sf.name })))));
+        // names used twice in one guide ("Read the overview") get their section in front
+        const label = it => items.filter(o => o.name === it.name).length > 1 ? `${it.section}: ${it.name}` : it.name;
+        const cards = previewTiles(items, label);
+        return `<div class="res-all-guide" id="${guideId(g)}">
             <h2 class="res-section-title"><a href="${esc(g.href)}">${esc(g.title)}</a></h2>
             ${g.intro.description || g.desc ? `<p class="res-intro-text">${esc(g.intro.description || g.desc)}</p>` : ''}
-            ${secs ? `<div class="res-all-sections">${secs}</div>` : ''}
+            ${cards ? `<div class="res-previews">${cards}</div>` : ''}
           </div>`;
     }).join('');
     return `<div class="res-col res-col-links res-all">${blocks}</div>`;
@@ -853,6 +904,11 @@ async function loadResources() {
     if (ALL) await loadAllGuides();
     selectionFromHash();
     rerender();
+    if (scrolls()) {        // the sections didn't exist yet when the browser looked for the #hash
+        const el = location.hash && document.getElementById(location.hash.slice(1));
+        if (el) el.scrollIntoView();
+        markPlace();
+    }
 }
 
 if (document.readyState === 'loading') {

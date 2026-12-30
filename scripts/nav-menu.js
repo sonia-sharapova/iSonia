@@ -1,4 +1,4 @@
-// Top navigation dropdowns: hovering (or tabbing to) a HOME / PORTFOLIO / RESOURCES / ARCHIVE / ABOUT item shows
+// Top navigation dropdowns: hovering (or tabbing to) a HOME / PORTFOLIO / RESOURCES / PROJECTS / ABOUT item shows
 // that section's sub-pages under it. Loaded on every page with the fixed .navigation bar; it finds the items by
 // their text, so the bar's markup stays as it is on each page. Desktop only — on a phone the bar is the bottom tab
 // row (styles/mobile.css), which has no room for menus. Links are root-relative, so they work from any folder.
@@ -7,28 +7,36 @@
         HOME: [
             ['Writing', '/creations/blogs.html'],
             ['Photography', '/photos.html'],
-            ['Art', '/creations/art.html'],
-            ['Collections', '/personal/physical-collections.html']
+            ['Creations', '/creations/art.html'],
+            ['Bookshelf', '/personal/books.html'],
+            ['Media Shelf', '/personal/media.html'],
+            ['Electronics', '/personal/electronics.html'],
+            ['Pokémon Cards', '/personal/cards.html']
         ],
         PORTFOLIO: [
-            ['Professional', '/navigation/portfolio.html'],
-            ['Interactive', '/creations/interactive.html'],
-            ['Lessons (by me)', '/navigation/learning/all.html']
+            ['Projects', '/navigation/portfolio.html#selected'],
+            ['Web Apps', '/navigation/portfolio.html#web-apps'],
+            ['Websites', '/navigation/portfolio.html#websites'],
+            ['Privacy Tools', '/navigation/portfolio.html#privacy'],
+            ['References and Guides', '/navigation/learning/all.html']
         ],
         RESOURCES: [
             ['Technology', '/navigation/resources.html#tech'],
             ['Educational', '/navigation/resources.html#educational'],
             ['General', '/navigation/resources.html#general'],
+            ['Media', '/navigation/resources.html#media'],
+            ['Archives', '/navigation/resources.html#archives'],
+            ['Collections', '/navigation/resources.html#collections'],
             ['See all', '/navigation/resources.html#all']
         ],
-        ARCHIVE: [
-            ['Media', '/navigation/archive.html#media'],
-            ['Archives', '/navigation/archive.html#archives'],
-            ['Collections', '/navigation/archive.html#collections'],
-            ['See all', '/navigation/archive.html#all']
+        PROJECTS: [
+            ['Interactive', '/creations/projects.html#interactive'],
+            ['Games', '/creations/projects.html#games'],
+            ['Webcams', '/creations/projects.html#webcams']
         ],
         ABOUT: [
             ['About Me', '/navigation/about.html'],
+            ['Personal Collections', '/navigation/about.html#libraries'],
             ['Resume', '/navigation/portfolio/resume.html'],
             ['Contact', '/index.html?contact=1']
         ]
@@ -61,7 +69,11 @@
     .nav-menu a:hover, .nav-menu a:focus-visible { color: #45a049; padding-left: 22px; }
 }
 /* elsewhere (the phone tab bar) the wrapper drops out of the layout, so each item is still the bar's own flex child */
-@media not ((hover: hover) and (min-width: 769px)) { .nav-group { display: contents; } .nav-menu { display: none; } }`;
+@media not ((hover: hover) and (min-width: 769px)) { .nav-group { display: contents; } .nav-menu { display: none; } }
+/* the phone tab bar's Portfolio icon (the others are in styles/mobile.css) */
+@media (max-width: 768px) {
+    body.m2 .nav-item[href$="portfolio.html"]::before { -webkit-mask-image: url(/styles/icons/tab-portfolio.svg); mask-image: url(/styles/icons/tab-portfolio.svg); }
+}`;
 
     function build() {
         const nav = document.querySelector('.navigation');
@@ -94,7 +106,7 @@
 
     // the board bar's site search (scripts/site-search.js) — loaded from here so every page with the nav gets it
     const search = document.createElement('script');
-    search.src = '/scripts/site-search.js?v=20261125';
+    search.src = '/scripts/site-search.js?v=20261230';
     search.defer = true;
     document.head.appendChild(search);
 

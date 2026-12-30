@@ -278,13 +278,34 @@
 }
 
 /* Guides' "All Guides" view (learning/all.html): every guide stacked in the right-hand column —
-   title, description, then its sections as a wrapped row of links. */
-.res-all .res-all-guide { padding: 0 0 22px; margin-bottom: 22px; border-bottom: 1px solid #e4e4e4; }
-.res-all .res-all-guide:last-child { border-bottom: none; }
-.res-all .res-section-title a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
-.res-all .res-section-title a:hover { color: #45a049; }
-.res-all .res-intro-text { margin: 6px 0 10px; }
-.res-all-sections { display: flex; flex-wrap: wrap; gap: 6px 18px; }
-.res-all-section { color: #1d4f9c; text-decoration: none; font-size: 15px; }
-.res-all-section:hover { text-decoration: underline; }
+   title, description, then a preview tile per lesson. */
+:is(.res-all, .res-overview) .res-all-guide { padding: 0 0 22px; margin-bottom: 22px; border-bottom: 1px solid #e4e4e4; }
+:is(.res-all, .res-overview) .res-all-guide:last-child { border-bottom: none; }
+:is(.res-all, .res-overview) .res-section-title a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
+:is(.res-all, .res-overview) .res-section-title a:hover { color: #45a049; }
+:is(.res-all, .res-overview) .res-intro-text { margin: 6px 0 10px; }
+.res-previews { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 18px 16px; margin-top: 16px; }
+.res-preview { display: block !important; min-width: 0 !important; min-height: 0 !important; padding: 0 !important; color: #666666; text-decoration: none; }
+.res-preview-thumb { display: block; aspect-ratio: 16 / 9; overflow: hidden; box-sizing: border-box; background: #fff; border: 1px solid #bcbcbc; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.res-preview-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.res-preview-thumb > span { display: flex; align-items: center; justify-content: center; height: 100%; padding: 8px; box-sizing: border-box; text-align: center; font-family: 'Courier New', monospace; font-size: 13px; color: #888f8d; }
+.res-preview-name { display: block; margin-top: 7px; font-size: 15px; line-height: 1.3; transition: color 0.2s ease; }
+.res-preview:hover .res-preview-thumb { border-color: #45a049; box-shadow: 0 2px 8px rgb(210, 245, 250); }
+.res-preview:hover .res-preview-name { color: #45a049; }
 @media (min-width: 769px) { .res-all { grid-column: 2 / -1; } }   /* phones stack the columns instead */
+@media (max-width: 768px) {
+    .res-previews { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+    :is(.res-all, .res-overview) .res-section-title a { justify-content: flex-start !important; }
+}
+
+/* Guides: the sidebar stays in view beside the sections, which stop below the fixed nav when jumped to */
+.res-all-guide { scroll-margin-top: 100px; }
+@media (min-width: 769px) {
+    .res-tree:has(.res-all, .res-overview) .res-col:not(.res-col-links) { position: sticky; top: 100px; max-height: calc(100vh - 120px); overflow-y: auto; }
+}
+/* opens in a new tab: the arrow shows on hover */
+.res-preview-thumb { position: relative; }
+.res-preview[target="_blank"] .res-preview-thumb::after { content: ""; position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; background: linear-gradient(#45a049, #45a049); -webkit-mask: var(--ext-icon) center / 14px no-repeat; mask: var(--ext-icon) center / 14px no-repeat; opacity: 0; transition: opacity 0.2s ease; }
+.res-preview[target="_blank"]:is(:hover, :focus-visible) .res-preview-thumb::after { opacity: 1; }
+/* phones: the back link under the title already goes to the full list */
+@media (max-width: 768px) { .title-container:has(.page-back) + .content .res-back { display: none !important; } }

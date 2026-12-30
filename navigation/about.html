@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About Sonia</title>
   <link rel="icon" href="/images/icons/heart3.png" />
-  <link rel="stylesheet" href="../styles/stylesheet.css">
+  <link rel="stylesheet" href="../styles/stylesheet.css?v=20261232">
   <link rel="stylesheet" href="../styles/mobile.css">
   <script src="../scripts/siteStyle/bck.js"></script>
   <script src="../scripts/admin.js" defer></script>
@@ -99,7 +99,7 @@
       flex: none;
       width: 54px;
       height: 54px;
-      border-radius: 50%;
+      border-radius: 0;
       object-fit: cover;
       background: #eee;
       box-sizing: border-box;
@@ -107,7 +107,6 @@
       padding: 2px;
       background-clip: content-box;
     }
-    .contact-icon-square { border-radius: 6px; }
     .contact-icon-glyph { padding: 15px; background-clip: border-box; object-fit: contain; opacity: 0.6; }
     .contact-text { flex: 0 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
     .contact-name { font-size: 21px; }
@@ -123,6 +122,51 @@
     .contact-link:hover, .contact-link:focus-visible { background: #fff; border-color: #cccaca; box-shadow: 0 2px 8px rgb(210, 245, 250); }
     .contact-name { transition: color 0.3s ease; }
     .contact-link:hover .contact-name, .contact-link:focus-visible .contact-name { color: #45a049; }
+
+    /* Personal Collections: the libraries box. The whole preview is a link to the open library; each cover goes to that item */
+    .lib-section { margin-top: 40px; scroll-margin-top: 70px; }
+    .lib-section h2 { font-family: 'IBM Plex Mono', monospace; font-weight: normal; font-size: 25px; margin-bottom: 14px; }
+    .lib-box { border: 1px solid #3b5998; background: #fff; font-family: 'Optima', arial, sans-serif; }
+    .lib-head { padding: 10px; background: #ddd; border-bottom: 1px solid #3b5998; font-size: 20px; color: #666; }
+    .lib-body { display: grid; grid-template-columns: 210px minmax(0, 1fr); }
+    .lib-list { list-style: none; margin: 0; padding: 0; }
+    .lib-group { padding: 10px 16px 6px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #999; }
+    .lib-list button {
+      display: block !important; width: 100%; min-height: 0 !important; padding: 13px 16px; border: 0; border-top: 1px solid #d9e5ff; background: none;
+      text-align: left; font: inherit; font-size: 17px; line-height: 1.25; color: #666; cursor: pointer;
+    }
+    .lib-list button:hover { background: #f0f2f5; }
+    .lib-list button.active { background: #d9e5ff; }
+    .lib-main { position: relative; min-width: 0; padding: 22px 26px 26px; border-left: 1px solid #3b5998; transition: background 0.3s ease; }
+    .lib-main:hover { background: #f1f4f8; }
+    .lib-panel { display: none; }
+    .lib-panel.active { display: block; }
+    .lib-panel h3 { margin: 0 0 6px; font-size: 22px; font-weight: 400; }
+    .lib-panel h3 a { display: inline !important; min-height: 0 !important; color: #555; text-decoration: none; }
+    .lib-panel h3 a::before { content: ""; position: absolute; inset: 0; }      /* the whole preview is the link */
+    .lib-main:hover h3 a, .lib-panel h3 a:focus-visible { color: #45a049; }
+    .lib-panel p { margin: 0 0 18px; font-size: 16px; line-height: 1.5; color: #666; }
+    .lib-pics { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    .lib-square { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .lib-pics:empty { display: none !important; }
+    .lib-pics a { position: relative; display: block !important; min-width: 0 !important; min-height: 0 !important; }
+    .lib-pics img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; box-sizing: border-box; border: 1px solid #bbb; animation: none; transition: box-shadow 0.25s ease, transform 0.25s ease, opacity 0.3s ease; }
+    @media (min-width: 769px) { #lib-music .lib-pics { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .lib-square img { aspect-ratio: 1; }
+    .lib-main:hover .lib-pics img { opacity: 0.8; }
+    .lib-pics a:hover img, .lib-pics a:focus-visible img { opacity: 1 !important; box-shadow: 0 6px 16px rgb(170, 214, 230); transform: translateY(-4px); }
+    .lib-go { position: relative; display: inline-block !important; min-height: 0 !important; margin-top: 18px; font-size: 16px; color: #45a049; text-decoration: none; }
+    .lib-go:hover { text-decoration: underline; }
+    @media only screen and (max-width: 768px) {
+      .lib-section h2 { font-size: 18px; }
+        .lib-body { grid-template-columns: minmax(0, 1fr); }
+      .lib-list { display: flex; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid #3b5998; }
+      .lib-group { display: none; }
+      .lib-list li { flex: none; }
+      .lib-list button { width: auto; padding: 11px 14px; border-top: 0; border-right: 1px solid #d9e5ff; font-size: 15px; white-space: nowrap; }
+      .lib-main { padding: 16px; border-left: 0; }
+      .lib-pics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    }
 
     @media only screen and (max-width: 1100px) {
       .contact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -166,14 +210,14 @@
 
   </style>
   <link rel="stylesheet" href="../styles/forum.css">
-  <script src="/scripts/nav-menu.js?v=20261202" defer></script>
+  <script src="/scripts/nav-menu.js?v=20261230" defer></script>
 </head>
 <body class="m2 p-about">
 <nav class="navigation">
   <a href="../index.html" class="nav-item">HOME</a>
-  <a href="../creations/projects.html" class="nav-item">PORTFOLIO</a>
+  <a href="../navigation/portfolio.html" class="nav-item">PORTFOLIO</a>
   <a href="../navigation/resources.html" class="nav-item">RESOURCES</a>
-  <a href="../navigation/archive.html" class="nav-item">ARCHIVE</a>
+  <a href="../creations/projects.html" class="nav-item">PROJECTS</a>
   <a href="../navigation/about.html" class="nav-item" aria-current="page">ABOUT</a>
 </nav>
 
@@ -266,6 +310,73 @@
     </p>
   </div>
 
+  <div class="lib-section" id="libraries">
+    <hr>
+    <h2>Personal Collections</h2>
+    <!-- same look as the [ projectArchive ] box of the portfolio project pages: libraries on the left, a preview of the
+         open one on the right. Covers come from data/*.json (script below). -->
+    <div class="lib-box">
+      <div class="lib-head">[ personalCollections ]</div>
+      <div class="lib-body">
+      <ul class="lib-list">
+        <li class="lib-group">Media</li>
+        <li><button type="button" data-lib="books" class="active">Bookshelf</button></li>
+        <li><button type="button" data-lib="music">Favourite Sounds</button></li>
+        <li><button type="button" data-lib="movies">Special Movies</button></li>
+        <li><button type="button" data-lib="anime">Anime List</button></li>
+        <li class="lib-group">Hobbies</li>
+        <li><button type="button" data-lib="creations">Creations</button></li>
+        <li><button type="button" data-lib="electronics">Electronics</button></li>
+        <li><button type="button" data-lib="cards">Pokémon Card Collection</button></li>
+      </ul>
+      <div class="lib-main">
+        <section class="lib-panel active" id="lib-books" data-lib="books">
+          <h3><a href="../personal/books.html">My Bookshelf</a></h3>
+          <p>What I’ve been reading.</p>
+          <div class="lib-pics lib-covers"></div>
+          <a class="lib-go" href="../personal/books.html">See all &rarr;</a>
+        </section>
+        <section class="lib-panel" id="lib-music" data-lib="music">
+          <h3><a href="../personal/music.html">Favourite Sounds</a></h3>
+          <p>Albums I return to.</p>
+          <div class="lib-pics lib-square"></div>
+          <a class="lib-go" href="../personal/music.html">See all &rarr;</a>
+        </section>
+        <section class="lib-panel" id="lib-movies" data-lib="movies">
+          <h3><a href="../personal/movies.html">Special Movies</a></h3>
+          <p>My favourite movies</p>
+          <div class="lib-pics lib-covers"></div>
+          <a class="lib-go" href="../personal/movies.html">See all &rarr;</a>
+        </section>
+        <section class="lib-panel" id="lib-anime" data-lib="anime">
+          <h3><a href="../personal/anime.html">My Anime List</a></h3>
+          <p>My favourite anime</p>
+          <div class="lib-pics lib-covers"></div>
+          <a class="lib-go" href="../personal/anime.html">See all &rarr;</a>
+        </section>
+        <section class="lib-panel" id="lib-creations" data-lib="creations">
+          <h3><a href="../creations/art.html">My Creations</a></h3>
+          <p>My little arts and my little crafts</p>
+          <div class="lib-pics lib-square"><a href="../creations/art.html" tabindex="-1"><img src="../images/personal/creative/paper/room1.jpeg" alt="" loading="lazy"></a><a href="../creations/art.html" tabindex="-1"><img src="../images/personal/creative/art/pc3.png" alt="" loading="lazy"></a><a href="../creations/art.html" tabindex="-1"><img src="../images/personal/creative/sew/doll2.png" alt="" loading="lazy"></a><a href="../creations/art.html" tabindex="-1"><img src="../images/personal/creative/craft/house-removebg.png" alt="" loading="lazy"></a><a href="../creations/art.html" tabindex="-1"><img src="../images/personal/creative/paper/room4.jpeg" alt="" loading="lazy"></a><a href="../creations/art.html" tabindex="-1"><img src="../images/personal/creative/art/dragon.png" alt="" loading="lazy"></a><a href="../creations/art.html" tabindex="-1"><img src="../images/personal/creative/sew/sheeep.png" alt="" loading="lazy"></a><a href="../creations/art.html" tabindex="-1"><img src="../images/personal/creative/craft/clayman.png" alt="" loading="lazy"></a></div>
+          <a class="lib-go" href="../creations/art.html">See all &rarr;</a>
+        </section>
+        <section class="lib-panel" id="lib-electronics" data-lib="electronics">
+          <h3><a href="../personal/electronics.html">My Electronics</a></h3>
+          <p>Gadgets and gear.</p>
+          <div class="lib-pics lib-square"></div>
+          <a class="lib-go" href="../personal/electronics.html">See all &rarr;</a>
+        </section>
+        <section class="lib-panel" id="lib-cards" data-lib="cards">
+          <h3><a href="../personal/cards.html">My Pokémon Card Collection</a></h3>
+          <p>My physical -&gt; digital pokedex :) A collection that started when I was around 8 years old.</p>
+          <div class="lib-pics lib-square"><a href="../personal/cards.html" tabindex="-1"><img src="../personal/thumbs/cards.jpg" alt="" loading="lazy"></a><a href="../personal/cards.html" tabindex="-1"><img src="../personal/thumbs/binder.jpg" alt="" loading="lazy"></a><a href="../personal/cards.html" tabindex="-1"><img src="../personal/thumbs/stacks.jpg" alt="" loading="lazy"></a><a href="../personal/cards.html" tabindex="-1"><img src="../personal/thumbs/cards2.jpg" alt="" loading="lazy"></a></div>
+          <a class="lib-go" href="../personal/cards.html">See all &rarr;</a>
+        </section>
+      </div>
+      </div>
+    </div>
+  </div>
+
   <div class="contact-section" id="contact">
     <hr>
     <h2 style="font-family: 'IBM Plex Mono', monospace; font-weight: normal; font-size: 25px; margin-bottom: 20px;">Contact</h2>
@@ -276,7 +387,7 @@
       </a>
       <a class="contact-link" href="mailto:sonia@soniapolis.com">
         <img class="contact-icon" src="../images/icons/email.png" alt="">
-        <span class="contact-text"><span class="contact-name">Email</span><span class="contact-handle">sonia@soniapolis.com</span></span>
+        <span class="contact-text"><span class="contact-name">Email</span><span class="contact-handle">send me mail</span></span>
       </a>
       <a class="contact-link" href="../index.html?contact=1">
         <img class="contact-icon contact-icon-glyph" src="../images/icons/paper_plane.svg" alt="">
@@ -290,7 +401,37 @@
 </div>
 
 <script>
-  animate();
+  // The libraries box: pick one on the left to preview it. Media covers (and electronics) come from data/<name>.json.
+  (function () {
+    const buttons = document.querySelectorAll('.lib-list button');
+    const DATA = ['books', 'music', 'movies', 'anime', 'electronics'];
+    const loaded = {};
+    function load(k) {
+      if (loaded[k] || !DATA.includes(k)) return;
+      loaded[k] = true;
+      const panel = document.getElementById('lib-' + k), pics = panel.querySelector('.lib-pics');
+      const max = pics.classList.contains('lib-square') && k !== 'music' ? 8 : 10;
+      fetch('../data/' + k + '.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).then(function (items) {
+        items = items.filter(function (it) { return it.image; });
+        items.slice(0, max).forEach(function (it) {
+          const img = new Image();
+          img.src = it.image; img.alt = it.title; img.title = it.title;
+          const a = document.createElement('a');       // straight to this one: the page opens it (media-extras.js)
+          a.href = '../personal/' + k + '.html#item=' + encodeURIComponent(it.title);
+          a.append(img);
+          pics.append(a);
+        });
+        if (!items.length) panel.querySelector('p').append(' This collection is still being put together.');
+      }).catch(function () {});
+    }
+    function open(k) {
+      buttons.forEach(function (b) { b.classList.toggle('active', b.dataset.lib === k); });
+      document.querySelectorAll('.lib-panel').forEach(function (p) { p.classList.toggle('active', p.dataset.lib === k); });
+      load(k);
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { open(b.dataset.lib); }); });
+    load('books');
+  })();
 </script>
 <footer class="mini-footer">
   <div class="content mini-footer-inner">

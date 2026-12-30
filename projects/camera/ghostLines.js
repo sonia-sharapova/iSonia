@@ -6,11 +6,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const canvas = document.getElementById('canvas');
     const startButton = document.getElementById('startCamera');
     const stopButton = document.getElementById('stopCamera');
-    const flipCameraButton = document.getElementById('flipCamera');
+    const flipCameraButton = document.getElementById('flipButton');
     const cameraSelect = document.getElementById('cameraSelect');
     const displayModeSelect = document.getElementById('displayModeSelect');
     const vectorColorSelect = document.getElementById('vectorColorSelect');
-    const cameraFacing = document.getElementById('cameraFacing');
+    const cameraFacing = document.getElementById('cameraMode');
 
     // Slider elements
     const sensitivitySlider = document.getElementById('sensitivitySlider');
@@ -409,8 +409,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     flipCameraButton.disabled = false;
                     displayModeSelect.disabled = false;
                     vectorColorSelect.disabled = false;
-                    statusIndicator.className = 'status-indicator status-active';
-                    statusText.textContent = 'Active';
+                    if (statusIndicator) statusIndicator.className = 'status-indicator status-active';
+                    if (statusText) statusText.textContent = 'Active';
                 }).catch(err => {
                     console.error('Error playing video:', err);
                     alert('Could not play video: ' + err.message);
@@ -446,8 +446,8 @@ document.addEventListener('DOMContentLoaded', () => {
             flipCameraButton.disabled = true;
             displayModeSelect.disabled = true;
             vectorColorSelect.disabled = true;
-            statusIndicator.className = 'status-indicator status-inactive';
-            statusText.textContent = 'Inactive';
+            if (statusIndicator) statusIndicator.className = 'status-indicator status-inactive';
+            if (statusText) statusText.textContent = 'Inactive';
 
             // Clear canvas
             ctx.fillStyle = 'black';

@@ -3,229 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio</title>
+  <title>Projects</title>
   <link rel="icon" href="/images/icons/heart3.png" />
-  <link rel="stylesheet" href="../styles/stylesheet.css">
+  <link rel="stylesheet" href="../styles/stylesheet.css?v=20261232">
   <link rel="stylesheet" href="../styles/mobile.css">
-
   <script src="../scripts/admin.js" defer></script>
-
-  <style>
-    /* The three groups (Portfolio, Interactive Projects, Guides) follow one another down the page,
-       rather than sitting side by side — each is full width. */
-    .proj-hub {
-      display: flex;
-      flex-direction: column;
-      gap: 44px;
-      margin-top: 30px;
-      margin-bottom: 5%;
-    }
-
-    /* Each group is a container that as a whole leads to its own page (its title and "See all"
-       both point at interactive.html / portfolio.html) — same card treatment as the Blogs page's
-       "All Posts" entries (.blog-entry in styles/blogs.css): padded, bordered, and lifting to white
-       with a soft shadow on hover. */
-    .proj-group {
-      padding: 25px;
-      border: 1px solid #c9c9c9;
-      background: #f9f9f9;
-      box-sizing: border-box;
-      transition: all 0.3s ease;
-    }
-    .proj-group:hover {
-      background: #fff;
-      box-shadow: 0 2px 8px rgb(210, 245, 250);
-      border-color: #cccaca;
-    }
-
-    .proj-group-title {
-      margin: 0;
-      padding-bottom: 10px;
-      font-size: 24px;
-      font-weight: normal;
-      color: #666666;
-      border-bottom: 1px solid #bcbcbc;
-    }
-
-    .proj-group-title a {
-      display: inline !important;
-      min-height: 0 !important;
-      min-width: 0 !important;
-      color: inherit;
-      text-decoration: none;
-      transition: color 0.3s ease;
-    }
-
-    .proj-group-title a:hover,
-    .proj-group:hover .proj-group-title a { color: #45a049; }
-
-    /* "See all" sits under the row of highlights, flush right; its arrow slides on hover of the
-       whole group (not just the link itself), same as .learning-note-arrow. */
-    .proj-see-all {
-      display: block !important;
-      min-height: 0 !important;
-      min-width: 0 !important;
-      justify-content: flex-end !important;
-      margin: 16px 0 0;
-      text-align: right;
-      font-size: 13px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #45a049;
-      text-decoration: none;
-    }
-
-    .proj-see-all:hover { text-decoration: underline; }
-    .proj-see-all-arrow { display: inline-block; transition: transform 0.25s ease; }
-    .proj-group:hover .proj-see-all-arrow { transform: translateX(6px); }
-
-    /* ── Highlight cards: a thumbnail (the site's usual bordered .proj-thumb look), a title,
-       then a short description — four to a row, divided by a hairline between each, the same
-       divider treatment as the Resources tree's columns. Sized down from their original 140px
-       thumbnails now that the sidebar (below) shares the row with them. ── */
-    .proj-preview-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0;
-      margin-top: 14px;
-    }
-
-    /* Each preview links straight to its own project; a click anywhere else in the group
-       (outside every card) goes to the group's page — see the script at the bottom. On hover
-       the card lifts a little, its thumbnail gets the site's light blue shadow and the title
-       turns green. */
-    .proj-preview {
-      display: block !important;
-      min-height: 0 !important;
-      min-width: 0 !important;
-      box-sizing: border-box;
-      padding: 0 16px;
-      color: inherit;
-      text-decoration: none;
-      transition: transform 0.2s ease;
-    }
-    .proj-preview:hover { transform: translateY(-3px); }
-    .proj-preview:hover .proj-preview-thumb {
-      border-color: #cccaca;
-      box-shadow: 0 2px 8px rgb(210, 245, 250);
-    }
-    .proj-preview:hover .proj-preview-title { color: #45a049; }
-    .proj-group { cursor: pointer; }
-
-    .proj-preview:first-child { padding-left: 0; }
-    .proj-preview:last-child { padding-right: 0; }
-    .proj-preview + .proj-preview { border-left: 1px solid #e4e4e4; }
-
-    .proj-preview-thumb {
-      height: 100px;
-      margin-bottom: 10px;
-      overflow: hidden;
-      border: 1px solid #ddd;
-      border-radius: 2px;
-      background: #eee;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    /* fills the fixed-height box the same way for every image, so thumbs of different aspect
-       ratios all read as one consistent size instead of floating at different widths */
-    .proj-preview-thumb img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    /* same title treatment as the project cards elsewhere on the site (.proj-title in
-       interactive.html): Optima, light weight, sentence case — not the bold small-caps label
-       this was before. */
-    .proj-preview-title {
-      margin: 0 0 3px;
-      font-family: 'Optima', arial, sans-serif;
-      font-size: 16px;
-      font-weight: 300;
-      color: #666666;
-      transition: color 0.2s ease;
-    }
-
-    .proj-preview-desc {
-      margin: 0;
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: #777;
-    }
-
-    /* ── Main column (left of the sidebar) — flex:1/min-width:0 only, per the site's shared-sidebar
-       pattern; width and margin stay owned by .content.has-sidebar. ── */
-    .proj-main { flex: 1; min-width: 0; }
-
-    /* ── Right sidebar: every project, as a plain directory — reuses the site's shared .sidebar /
-       .sidebar-section / .sidebar-link (styles/stylesheet.css), just placed after .proj-main in the
-       DOM so it falls on the right instead of the left. Section titles are styled like the Resources
-       tree's first column group labels ("PROFESSIONAL" / "MISC." — small-caps, muted, thin
-       border-bottom) rather than the generic (bigger) .sidebar-title other pages use, since this
-       sidebar's own top level — Interactive Projects / Portfolio — plays the same "group label" role
-       there. Interactive Projects keeps its card categories (Webcam Fun / Creative / Tools / Misc.)
-       as smaller uppercase sub-labels within that one section, rather than a separate
-       sidebar-section per category. ── */
-    .proj-sidebar .sidebar-title {
-      font-size: 12px;
-      font-weight: 400;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #999999;
-      border-bottom: 1px solid #e4e4e4;
-      padding-bottom: 8px;
-      margin-bottom: 12px;
-    }
-    .proj-sidebar .sidebar-title a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
-    .proj-sidebar .sidebar-title a:hover { color: #45a049; }
-    .proj-sidebar-label {
-      margin: 16px 0 4px;
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #999999;
-    }
-    .proj-sidebar-group:first-child .proj-sidebar-label { margin-top: 0; }
-
-    @media (max-width: 1000px) {
-      .proj-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      /* two columns now — the vertical rule only makes sense between the pair sharing a row */
-      .proj-preview { padding: 0 16px 16px; border-left: none !important; }
-      .proj-preview:nth-child(odd) { padding-left: 0; border-right: 1px solid #e4e4e4; }
-      .proj-preview:nth-child(even) { padding-right: 0; }
-    }
-
-    @media (max-width: 900px) {
-      .proj-hub { gap: 32px; margin-top: 20px; }
-    }
-
-    @media (max-width: 480px) {
-      .proj-preview-grid { grid-template-columns: 1fr; }
-      .proj-preview {
-        padding: 0 0 20px !important;
-        border: none !important;
-        border-bottom: 1px solid #e4e4e4 !important;
-        margin-bottom: 20px;
-      }
-      .proj-preview:last-child { border-bottom: none !important; margin-bottom: 0; padding-bottom: 0 !important; }
-    }
-    /* Lessons (by me): five cards to a row */
-    .proj-guides-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-    .proj-guides-grid .proj-preview-thumb img { object-position: top left; }   /* page screenshots: show their title */
-    @media (max-width: 1000px) { .proj-guides-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 480px) { .proj-guides-grid { grid-template-columns: 1fr; } }
-  </style>
   <link rel="stylesheet" href="../styles/forum.css">
-  <script src="/scripts/nav-menu.js?v=20261202" defer></script>
+  <link rel="stylesheet" href="../styles/row-nav.css?v=20261231">
+  <link rel="stylesheet" href="../styles/magazine.css?v=20261236">
+  <script src="/scripts/nav-menu.js?v=20261230" defer></script>
 </head>
 <body class="m2 p-projects">
 <nav class="navigation">
   <a href="../index.html" class="nav-item">HOME</a>
-  <a href="../creations/projects.html" class="nav-item" aria-current="page">PORTFOLIO</a>
+  <a href="../navigation/portfolio.html" class="nav-item">PORTFOLIO</a>
   <a href="../navigation/resources.html" class="nav-item">RESOURCES</a>
-  <a href="../navigation/archive.html" class="nav-item">ARCHIVE</a>
+  <a href="../creations/projects.html" class="nav-item" aria-current="page">PROJECTS</a>
   <a href="../navigation/about.html" class="nav-item">ABOUT</a>
 </nav>
 
@@ -270,160 +63,124 @@
 </div>
 
 <div class="title-container">
-    
-  <h1 class="page-title" data-eyebrow="What I've made">Portfolio</h1>
+  <div class="title-row">
+    <h1 class="page-title" data-eyebrow="Just for fun">Projects</h1>
+    <nav class="row-nav" aria-label="On this page">
+      <a href="#interactive">Interactive</a>
+      <a href="#games">Games</a>
+      <a href="#webcams">Webcams</a>
+    </nav>
+  </div>
   <hr>
 </div>
 
-<div class="content has-sidebar">
-  <div class="proj-main">
-    <div class="proj-hub">
-      <section class="proj-group" id="portfolio">
-        <h2 class="proj-group-title"><a href="../navigation/portfolio.html">Portfolio</a></h2>
-        <div class="proj-preview-grid">
-          <a class="proj-preview" href="../navigation/portfolio/imaging.html">
-              <div class="proj-preview-thumb"><img src="../images/projects/imaging/scan2.gif" alt="Cardiac Imaging"></div>
-            <h4 class="proj-preview-title">Cardiac Imaging</h4>
-            <p class="proj-preview-desc">A parallel processing pipeline for analyzing motion in cardiac MRI scans.</p>
-          </a>
-          <a class="proj-preview" href="../navigation/portfolio/tracing.html">
-              <div class="proj-preview-thumb"><img src="../images/projects/ray_tracing/spheres.png" alt="Ray Tracing"></div>
-            <h4 class="proj-preview-title">Ray Tracing</h4>
-            <p class="proj-preview-desc">A ray tracer built from scratch to render 3D spheres from pixel math.</p>
-          </a>
-          <a class="proj-preview" href="../navigation/portfolio/os.html">
-              <div class="proj-preview-thumb"><img src="../images/projects/os/tp.png" alt="ThinkPad Customizations"></div>
-            <h4 class="proj-preview-title">ThinkPad Customizations</h4>
-            <p class="proj-preview-desc">Modding an old ThinkPad's firmware and internals for fun.</p>
-          </a>
-          <a class="proj-preview" href="../navigation/portfolio/web.html">
-              <div class="proj-preview-thumb"><img src="../images/projects/web/wedding1.png" alt="Web Design"></div>
-            <h4 class="proj-preview-title">Web Design</h4>
-            <p class="proj-preview-desc">Some of my other websites.</p>
-          </a>
+<div class="content">
+  <div class="mag">
+    <section class="mag-sec" id="interactive">
+      <div class="mag-head"><h2>Interactive</h2></div>
+      <article class="np-feature">
+        <a class="np-pic" data-label="Draw ASCII Art" href="../projects/camera/drawASCII.html" tabindex="-1"><img src="thumbs/ascii-lg.jpg" alt="" loading="lazy"></a>
+        <div>
+          <h3><a href="../projects/camera/drawASCII.html">Draw ASCII Art</a></h3>
+          <p>Convert your drawings into ASCII art! Sketch something with the pen, press convert, and copy the result as plain text.</p>
+          <p class="mag-go"><a href="../projects/camera/drawASCII.html">Start drawing &rarr;</a></p>
         </div>
-        <a href="../navigation/portfolio.html" class="proj-see-all">See all <span class="proj-see-all-arrow">&rarr;</span></a>
-      </section>
+      </article>
+      <div class="np-cols">
+        <article>
+          <a class="np-pic" data-label="Connect the Dots" href="../projects/dots/dots.html" tabindex="-1"><img src="thumbs/dots1.jpg" alt="" loading="lazy"></a>
+          <h3><a href="../projects/dots/dots.html">Connect the Dots</a></h3>
+          <p>Upload a picture and turn it into a numbered dot-to-dot.</p>
+        </article>
+        <article>
+          <a class="np-pic" data-label="Synthesizer" href="../projects/synth.html" tabindex="-1"><img src="thumbs/synth.jpg?v=20261231" alt="" loading="lazy"></a>
+          <h3><a href="../projects/synth.html">Synthesizer</a></h3>
+          <p>Play and record some tunes, and see how the controls affect the sounds.</p>
+        </article>
+        <article>
+          <a class="np-pic" data-label="Poster Design" href="../projects/design/poster.html" target="_blank" rel="noopener" tabindex="-1"><img src="thumbs/poster.jpg" alt="" loading="lazy"></a>
+          <h3><a href="../projects/design/poster.html" target="_blank" rel="noopener" class="ext">Poster Design</a></h3>
+          <p>Lay out your own poster in the browser.</p>
+        </article>
+        <article>
+          <a class="np-pic" data-label="Cones" href="../game/cones.html" target="_blank" rel="noopener" tabindex="-1"><img src="thumbs/cones.jpg" alt="" loading="lazy"></a>
+          <h3><a href="../game/cones.html" target="_blank" rel="noopener" class="ext">Cones</a></h3>
+          <p>A grid of 3D cones that follows your cursor.</p>
+        </article>
+        <article>
+          <a class="np-pic" data-label="Graphics Playground" href="../game/object.html" target="_blank" rel="noopener" tabindex="-1"><img src="thumbs/object.jpg" alt="" loading="lazy"></a>
+          <h3><a href="../game/object.html" target="_blank" rel="noopener" class="ext">Graphics Playground</a></h3>
+          <p>A 3D object to spin around and play with.</p>
+        </article>
+        <article>
+          <a class="np-pic" data-label="Plotting Bezier Curves" href="../projects/bezier.html" tabindex="-1"><img src="../navigation/learning/thumbs/bezier.jpg" alt="" loading="lazy"></a>
+          <h3><a href="../projects/bezier.html">Plotting Bezier Curves</a></h3>
+          <p>Play with de Casteljau’s algorithm.</p>
+        </article>
+      </div>
+    </section>
 
-      <section class="proj-group" id="interactive">
-        <h2 class="proj-group-title"><a href="interactive.html">Interactive Projects</a></h2>
-        <div class="proj-preview-grid">
-          <a class="proj-preview" href="../game/riverPass/riverPass.html">
-              <div class="proj-preview-thumb"><img src="../game/riverPass/images/bckg.png" alt="River Crossing"></div>
-            <h4 class="proj-preview-title">River Crossing</h4>
-            <p class="proj-preview-desc">A sheep, a wolf, and a cabbage walk into a bar..</p>
-          </a>
-          <a class="proj-preview" href="../projects/camera/ghostLines.html">
-              <div class="proj-preview-thumb"><img src="../images/projects/preview/motion5.png" alt="Ghost Lines"></div>
-            <h4 class="proj-preview-title">Ghost Lines</h4>
-            <p class="proj-preview-desc">BOO! Your traces!</p>
-          </a>
-          <a class="proj-preview" href="../projects/camera/drawASCII.html">
-              <div class="proj-preview-thumb"><img src="../images/projects/preview/marta_ascii.PNG" alt="Draw ASCII Art"></div>
-            <h4 class="proj-preview-title">Draw ASCII Art</h4>
-            <p class="proj-preview-desc">Convert your drawings into ASCII art!</p>
-          </a>
-          <a class="proj-preview" href="../projects/bezier.html" target="_blank" rel="noopener">
-              <div class="proj-preview-thumb"><img src="../images/projects/preview/curve.png" alt="Plotting Bezier Curves"></div>
-            <h4 class="proj-preview-title">Plotting Bezier Curves</h4>
-            <p class="proj-preview-desc">Play with de Casteljau's algorithm.</p>
-          </a>
+    <section class="mag-sec" id="games">
+      <div class="mag-head"><h2><a href="games.html">Games</a></h2></div>
+      <article class="np-feature">
+        <a class="np-pic" data-label="River Crossing" href="../game/riverPass/riverPass.html" target="_blank" rel="noopener" tabindex="-1"><img src="thumbs/river-lg.jpg" alt="" loading="lazy"></a>
+        <div>
+          <h3><a href="../game/riverPass/riverPass.html" target="_blank" rel="noopener" class="ext">River Crossing</a></h3>
+          <p>A sheep, a wolf, and a cabbage walk into a bar.. Get all three across the river in one piece! The classic puzzle, constructed out of paper.</p>
+          <p class="mag-go"><a href="../game/riverPass/riverPass.html" target="_blank" rel="noopener">Start crossing &rarr;</a></p>
         </div>
-        <a href="interactive.html" class="proj-see-all">See all <span class="proj-see-all-arrow">&rarr;</span></a>
-      </section>
+      </article>
+      <div class="np-cols np-four">
+        <article>
+          <a class="np-pic" data-label="flowers 4 u" href="../game/shatter/shatter.html" target="_blank" rel="noopener" tabindex="-1"><img src="thumbs/glass.jpg?v=20261236" alt="" loading="lazy"></a>
+          <h3><a href="../game/shatter/shatter.html" target="_blank" rel="noopener" class="ext">flowers 4 u</a></h3>
+          <p>Relieve your tension by breaking some glass &gt;:)</p>
+        </article>
+        <article>
+          <a class="np-pic" data-label="UltrapremiumHoney" href="https://games.casualterrorist.com/ultrapremiumhoney/index.html" target="_blank" rel="noopener" tabindex="-1"><img src="thumbs/honey-play.jpg" alt="" loading="lazy"></a>
+          <h3><a href="https://games.casualterrorist.com/ultrapremiumhoney/index.html" target="_blank" rel="noopener" class="ext">UltrapremiumHoney</a></h3>
+          <p>pew pew, buzz buzz, sting sting</p><p class="it-by">Art by <a class="ext" href="https://www.instagram.com/casual.terrorist/" target="_blank" rel="noopener">Casual Terrorist</a></p>
+        </article>
+        <article>
+          <a class="np-pic" data-label="Splitting Crosshairs" href="https://games.casualterrorist.com/people/index.html" target="_blank" rel="noopener" tabindex="-1"><img src="thumbs/crosshairs-play.jpg" alt="" loading="lazy"></a>
+          <h3><a href="https://games.casualterrorist.com/people/index.html" target="_blank" rel="noopener" class="ext">Splitting Crosshairs</a></h3>
+          <p>I spy with my little eye..</p><p class="it-by">Art by <a class="ext" href="https://www.instagram.com/casual.terrorist/" target="_blank" rel="noopener">Casual Terrorist</a></p>
+        </article>
+        <article>
+          <a class="np-pic" data-label="Fishing" href="https://games.casualterrorist.com/fishing/index.html" target="_blank" rel="noopener" tabindex="-1"><img src="thumbs/fishing-play.jpg" alt="" loading="lazy"></a>
+          <h3><a href="https://games.casualterrorist.com/fishing/index.html" target="_blank" rel="noopener" class="ext">Fishing</a></h3>
+          <p>reel that thing in!!</p><p class="it-by">Art by <a class="ext" href="https://www.instagram.com/casual.terrorist/" target="_blank" rel="noopener">Casual Terrorist</a></p>
+        </article>
+      </div>
+    </section>
 
-      <!-- Lessons (by me) — the guides, formerly the LEARNING nav item's page; thumbnails are screenshots of each lesson
-           (navigation/learning/thumbs/, tracked in git since images/ is server-managed) -->
-      <section class="proj-group" id="guides">
-        <h2 class="proj-group-title"><a href="../navigation/learning/all.html">Lessons (by me)</a></h2>
-        <div class="proj-preview-grid proj-guides-grid">
-          <a class="proj-preview" href="../navigation/learning/web-design.html">
-              <div class="proj-preview-thumb"><img src="../navigation/learning/thumbs/web-design.jpg" alt="Web Design Tutorials"></div>
-            <h4 class="proj-preview-title">Web Design Tutorials</h4>
-            <p class="proj-preview-desc">Make your own website, from a first HTML page to hands-on projects.</p>
-          </a>
-          <a class="proj-preview" href="../navigation/learning/algorithms.html">
-              <div class="proj-preview-thumb"><img src="../navigation/learning/thumbs/algorithms.jpg" alt="Algorithms"></div>
-            <h4 class="proj-preview-title">Algorithms</h4>
-            <p class="proj-preview-desc">A crash course in algorithms.</p>
-          </a>
-          <a class="proj-preview" href="../navigation/learning/machine-learning.html">
-              <div class="proj-preview-thumb"><img src="../navigation/learning/thumbs/machine-learning.jpg" alt="Machine Learning"></div>
-            <h4 class="proj-preview-title">Machine Learning</h4>
-            <p class="proj-preview-desc">Overviews of machine learning and AI.</p>
-          </a>
-          <a class="proj-preview" href="../navigation/learning/hpc.html">
-              <div class="proj-preview-thumb"><img src="../navigation/learning/thumbs/hpc.jpg" alt="High Performance Computing"></div>
-            <h4 class="proj-preview-title">High Performance Computing</h4>
-            <p class="proj-preview-desc">Parallel computing, Go and HPC.</p>
-          </a>
-          <a class="proj-preview" href="../navigation/learning/privacy.html">
-              <div class="proj-preview-thumb"><img src="../navigation/learning/thumbs/privacy.jpg" alt="Privacy"></div>
-            <h4 class="proj-preview-title">Privacy</h4>
-            <p class="proj-preview-desc">Take back control of your data.</p>
-          </a>
-        </div>
-        <a href="../navigation/learning/all.html" class="proj-see-all">See all <span class="proj-see-all-arrow">&rarr;</span></a>
-      </section>
-    </div>
+    <section class="mag-sec" id="webcams">
+      <div class="mag-head"><h2>Webcams</h2></div>
+      <div class="wc-grid">
+        <article>
+          <a class="np-pic" data-label="Ghost Lines" href="../projects/camera/ghostLines.html" tabindex="-1"><img src="thumbs/motion5.jpg" alt="" loading="lazy"></a>
+          <h3><a href="../projects/camera/ghostLines.html">Ghost Lines</a></h3>
+          <p>BOO! Your traces! Trails that follow your movement.</p>
+        </article>
+        <article>
+          <a class="np-pic" data-label="ASCII Cam" href="../projects/camera/ascii_cam.html" tabindex="-1"><img src="thumbs/emilioandrew.jpg" alt="" loading="lazy"></a>
+          <h3><a href="../projects/camera/ascii_cam.html">ASCII Cam</a></h3>
+          <p>You, live, in text characters.</p>
+        </article>
+        <article>
+          <a class="np-pic" data-label="Web Shape Maker" href="../projects/camera/shapePhotos.html" tabindex="-1"><img src="thumbs/heartshape.jpg" alt="" loading="lazy"></a>
+          <h3><a href="../projects/camera/shapePhotos.html">Web Shape Maker</a></h3>
+          <p>A photo collage in the shape of a heart or a star.</p>
+        </article>
+        <article>
+          <a class="np-pic" data-label="Identification Camera" href="../projects/camera/recognition.html" tabindex="-1"><img src="thumbs/person.jpg" alt="" loading="lazy"></a>
+          <h3><a href="../projects/camera/recognition.html">Identification Camera</a></h3>
+          <p>Names the things it sees.</p>
+        </article>
+      </div>
+    </section>
+
   </div>
-
-  <!-- Every project, as a plain directory — reuses the shared .sidebar component (styles/stylesheet.css),
-       placed after .proj-main so it falls on the right. -->
-  <nav class="sidebar proj-sidebar">
-    <div class="sidebar-section">
-      <h3 class="sidebar-title"><a href="../navigation/portfolio.html">Portfolio</a></h3>
-      <a class="sidebar-link" href="../navigation/portfolio/imaging.html">Cardiac Imaging</a>
-      <a class="sidebar-link" href="../navigation/portfolio/tracing.html">Ray Tracing</a>
-      <a class="sidebar-link" href="../navigation/portfolio/nn.html">Neural Network in C</a>
-      <a class="sidebar-link" href="../navigation/portfolio/os.html">ThinkPad Customizations</a>
-      <a class="sidebar-link" href="../navigation/portfolio/web.html">Web Design</a>
-      <a class="sidebar-link" href="../navigation/portfolio/resume.html">Resume</a>
-    </div>
-
-    <div class="sidebar-section">
-      <h3 class="sidebar-title"><a href="interactive.html">Interactive Projects</a></h3>
-
-      <div class="proj-sidebar-group">
-        <h4 class="proj-sidebar-label">Webcam Fun</h4>
-        <a class="sidebar-link" href="../projects/camera/ghostLines.html">Ghost Lines</a>
-        <a class="sidebar-link" href="../projects/camera/ascii_cam.html">ASCII Cam</a>
-        <a class="sidebar-link" href="../projects/camera/shapePhotos.html">Web Shape Maker</a>
-        <a class="sidebar-link" href="../projects/camera/recognition.html">Identification Camera</a>
-      </div>
-
-      <div class="proj-sidebar-group">
-        <h4 class="proj-sidebar-label">Creative</h4>
-        <a class="sidebar-link" href="../projects/dots/dots.html">Connect the Dots</a>
-        <a class="sidebar-link" href="../projects/camera/drawASCII.html">Draw ASCII Art</a>
-        <a class="sidebar-link" href="../game/riverPass/riverPass.html">River Crossing</a>
-        <a class="sidebar-link" href="../game/shatter/shatter.html">Break Glass</a>
-        <a class="sidebar-link" href="../projects/synth.html">Synthesizer</a>
-      </div>
-
-      <div class="proj-sidebar-group">
-        <h4 class="proj-sidebar-label">Tools</h4>
-        <a class="sidebar-link" href="../projects/design/poster.html" target="_blank">Poster Design</a>
-      </div>
-
-      <div class="proj-sidebar-group">
-        <h4 class="proj-sidebar-label">Misc.</h4>
-        <a class="sidebar-link" href="../game/cones.html">Cones</a>
-        <a class="sidebar-link" href="../game/object.html">Graphics Playground</a>
-        <a class="sidebar-link" href="../projects/bezier.html" target="_blank">Plotting Bezier Curves</a>
-      </div>
-    </div>
-
-    <div class="sidebar-section">
-      <h3 class="sidebar-title"><a href="../navigation/learning/all.html">Lessons (by me)</a></h3>
-      <a class="sidebar-link" href="../navigation/learning/web-design.html">Web Design Tutorials</a>
-      <a class="sidebar-link" href="../navigation/learning/algorithms.html">Algorithms</a>
-      <a class="sidebar-link" href="../navigation/learning/machine-learning.html">Machine Learning</a>
-      <a class="sidebar-link" href="../navigation/learning/hpc.html">High Performance Computing</a>
-      <a class="sidebar-link" href="../navigation/learning/privacy.html">Privacy</a>
-    </div>
-  </nav>
-
   <div id="admin-link-mobile"></div>
 </div>
 
@@ -437,15 +194,5 @@
     </div>
   </div>
 </footer>
-<script>
-  // A click inside a group but outside any of its links (cards, title, "See all") goes to
-  // the group's own page — the same one its title links to.
-  document.querySelectorAll('.proj-group').forEach(function (group) {
-    group.addEventListener('click', function (e) {
-      if (e.target.closest('a')) return;
-      window.location.href = group.querySelector('.proj-group-title a').href;
-    });
-  });
-</script>
 </body>
 </html>

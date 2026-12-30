@@ -596,6 +596,17 @@ body:not(.admin-mode) :is(
     font-weight: 500;
 }
 
+/* Sidebar items start exactly where their headers do; the green marker hangs in the margin instead of indenting them. */
+@media (min-width: 769px) {
+    .sidebar .sidebar-link, .res-tree:not(.res-tree-hub) .sidebar-section .sidebar-link, .res-tree:not(.res-tree-hub) .sidebar-section .res-link { position: relative; padding-left: 0; border-left: 0; }
+    .sidebar .sidebar-link:hover, .res-tree:not(.res-tree-hub) .sidebar-section .sidebar-link:hover, .res-tree:not(.res-tree-hub) .sidebar-section .res-link:hover { padding-left: 0; }
+    .sidebar .sidebar-link::before, .res-tree:not(.res-tree-hub) .sidebar-section .res-link::before {
+        content: ""; position: absolute; left: -12px; top: 0; bottom: 0; width: 2px; background: #45a049; opacity: 0; transition: opacity 0.3s ease;
+    }
+    .sidebar .sidebar-link:hover::before, .sidebar .sidebar-link.active::before,
+    .res-tree:not(.res-tree-hub) .sidebar-section .res-link:hover::before, .res-tree:not(.res-tree-hub) .sidebar-section .res-link.active::before { opacity: 1; }
+}
+
 @media (max-width: 1000px) {
     .sidebar-link,
     .res-link {
@@ -617,3 +628,9 @@ body:not(.admin-mode) :is(
     }
     .sidebar { display: none; }
 }
+
+/* "opens in a new window": the usual box-and-arrow, small, in the colour of the text. <i class="ext-i"></i>, or the same declarations on an ::after */
+:root { --ext-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.5 9v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1h4M10 2h4v4M14 2 7.5 8.5'/%3E%3C/svg%3E"); }
+.ext-i { display: inline-block; width: 0.68em; height: 0.68em; margin-left: 0.35em; background: currentColor; -webkit-mask: var(--ext-icon) center / contain no-repeat; mask: var(--ext-icon) center / contain no-repeat; }
+/* the "← BACK TO …" link under a title stays at the title's left edge */
+.title-container > a[style*="881010"] { justify-content: flex-start !important; text-align: left; }

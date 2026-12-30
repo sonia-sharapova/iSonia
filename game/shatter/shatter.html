@@ -2,20 +2,48 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shatter - Glass Breaking Simulator</title>
-    <link rel="stylesheet" href="shatter.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>flowers 4 u</title>
+    <link rel="icon" href="/images/icons/heart3.png">
+    <link rel="stylesheet" href="shatter.css?v=20261237">
 </head>
 <body>
-<div id="container">
-    <div id="background-text">
-        <div class="emergency-text">IN CASE OF<br>EMERGENCY</div>
-        <div class="break-text">BREAK GLASS</div>
-    </div>
-    <div id="sketch-holder"></div>
+<main class="room">
+    <section class="stage" id="stage">
+        <a class="back" href="../../creations/projects.html#games">&larr; BACK TO PROJECTS</a>
+        <img class="machine" id="machine" src="machine.jpg" width="1560" height="1716" alt="A flower vending machine with four glass doors" draggable="false">
+        <!-- the four panes, their cracks, the pieces and the flowers (shatter.js) -->
+        <canvas id="glass" tabindex="0" role="button" aria-label="Four glass doors. Click one or press space to hit it."></canvas>
+    </section>
+
+    <aside class="panel" aria-label="Glass settings">
+        <h1>flowers 4 u</h1>
+        <p class="status" id="status" aria-live="polite"></p>
+        <button class="wide" id="reset" type="button">New glass</button>
+
+        <h2>Glass</h2>
+        <label class="row"><span>Thickness</span><output id="thick-out"></output>
+            <input type="range" id="thick" min="0" max="100" value="0"></label>
+
+        <h2>Cracks</h2>
+        <canvas class="preview" id="preview" aria-hidden="true"></canvas>
+        <label class="row"><span>Directions</span><output id="arms-out"></output><input type="range" id="arms" min="1" max="6" value="3"></label>
+        <label class="row"><span>Split-offs</span><output id="splits-out"></output><input type="range" id="splits" min="1" max="7" value="2"></label>
+        <label class="row"><span>Angle</span><output id="angle-out"></output><input type="range" id="angle" min="10" max="80" value="42"></label>
+        <label class="row"><span>Chaos</span><output id="chaos-out"></output><input type="range" id="chaos" min="0" max="100" value="40"></label>
+        <button class="wide" id="random" type="button">Surprise me</button>
+
+        <h2>Sound</h2>
+        <div id="modules"></div>
+    </aside>
+</main>
+<!-- the bouquet you got (shatter.js present) -->
+<div class="won" id="won" hidden>
+    <img id="prize" alt="Your bouquet">
+    <button id="restart" type="button">Restart</button>
 </div>
-<script src="shatter.js"></script>
+<script src="shatter-sound.js?v=20261235"></script>
+<script src="shatter-fractals.js?v=20261237"></script>
+<script src="shatter.js?v=20261238"></script>
 </body>
 </html>

@@ -109,8 +109,48 @@ const MediaExtras = (function () {
         });
     }
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderResources);
-    else renderResources();
+    // Books / movies / anime (body.lib): a cover opens the page's .preview-section as a popup (library.css). The page's
+    // own showPreview(i) has already filled it in — it runs from the cover's onclick, before this listener.
+    function bindPopup() {
+        const gallery = document.getElementById('gallery');
+        const panel = document.querySelector('.preview-section');
+        if (!document.body.classList.contains('lib') || !gallery || !panel) return;
+        const shade = document.createElement('div');
+        shade.className = 'lib-shade';
+        shade.hidden = true;
+        const close = document.createElement('button');
+        close.className = 'lib-close';
+        close.setAttribute('aria-label', 'Close');
+        close.textContent = '✕';
+        panel.append(close);
+        document.body.append(shade);
+        const show = on => { panel.classList.toggle('open', on); shade.hidden = !on; };
+        gallery.addEventListener('click', e => {
+            if (e.target.closest('.thumbnail') && !e.target.closest('.thumb-edit-btn, a')) show(true);
+        });
+        shade.addEventListener('click', () => show(false));
+        close.addEventListener('click', () => show(false));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') show(false); });
+    }
+
+    // books.html#item=<title> opens that item (About's Personal Collections link here), once its list has loaded
+    function openLinked() {
+        const m = location.hash.match(/^#item=(.+)/);
+        if (!m) return;
+        let title; try { title = decodeURIComponent(m[1]); } catch (e) { return; }
+        const find = () => {
+            const img = [...document.querySelectorAll('.thumbnail img, .grid .item img')].find(i => i.alt === title);
+            if (img) { img.closest('.item, .thumbnail').click(); return true; }
+        };
+        if (find()) return;
+        const wait = new MutationObserver(() => { if (find()) wait.disconnect(); });
+        wait.observe(document.body, { childList: true, subtree: true });
+        setTimeout(() => wait.disconnect(), 10000);
+    }
+
+    function start() { bindPopup(); renderResources(); openLinked(); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
 
     return { goButton };
 })();

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baby’s First Web Page ^_^</title>
+  <link rel="icon" href="/images/icons/heart3.png" />
+  <link rel="stylesheet" href="../../styles/stylesheet.css?v=20261232">
+  <link rel="stylesheet" href="../../styles/mobile.css">
+  <link rel="stylesheet" href="../../styles/forum.css">
+  <link rel="stylesheet" href="../www/lesson.css?v=20261229">
+  <script src="../../scripts/admin.js" defer></script>
+  <script src="/scripts/nav-menu.js?v=20261230" defer></script>
+  <script src="../www/lesson.js?v=20261229" defer></script>
+</head>
+<body class="m2 p-learning p-lesson">
+<nav class="navigation">
+  <a href="../../index.html" class="nav-item">HOME</a>
+  <a href="../../navigation/portfolio.html" class="nav-item" aria-current="page">PORTFOLIO</a>
+  <a href="../../navigation/resources.html" class="nav-item">RESOURCES</a>
+  <a href="../../creations/projects.html" class="nav-item">PROJECTS</a>
+  <a href="../../navigation/about.html" class="nav-item">ABOUT</a>
+</nav>
+
+<div class="board-bar">
+  <div class="content board-bar-inner">
+      <div class="board-list">
+        [
+        <a href="../../personal/anime.html" data-name="Anime">a</a>
+        <span class="board-sep">/</span>
+        <a href="../../random.html" data-name="Random">b</a>
+        <span class="board-sep">/</span>
+        <a href="../../learning/web/privacy-checklist.html" data-name="Tech">g</a>
+        <span class="board-sep">/</span>
+        <a href="../../photos.html" data-name="Photography">p</a>
+        <span class="board-sep">/</span>
+        <a href="../../navigation/resources/torrents.html" data-name="Torrents &amp; Streaming">t</a>
+        <span class="board-sep">/</span>
+        <a href="../../creations/games.html" data-name="Games">v</a>
+        <span class="board-sep">/</span>
+        <a href="../../navigation/learning/all.html" data-name="Do It Yourself">diy</a>
+        <span class="board-sep">/</span>
+        <span class="board-empty" data-name="Fashion">fa</span>
+        <span class="board-sep">/</span>
+        <a href="../../navigation/resources/design.html" data-name="Graphic Design">gd</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/books.html" data-name="Literature">lit</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/music.html" data-name="Music">mu</a>
+        <span class="board-sep">/</span>
+        <a href="../../creations/art.html" data-name="Papercraft &amp; Origami">po</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/movies.html" data-name="Television &amp; Film">tv</a>
+        <span class="board-sep">/</span>
+        <a href="../../personal/cards.html" data-name="Pok&eacute;mon">vp</a>
+        ]
+        <span class="board-admin">[<span id="admin-link-area"></span>]</span>
+      </div>
+      <div class="board-socials">
+        [<a href="https://github.com/sonia-sharapova" target="_blank" rel="noopener">github</a>][<a href="https://www.linkedin.com/in/sonia-sharapova/" target="_blank" rel="noopener">linkedin</a>][<a href="../../navigation/about.html">about</a>]
+      </div>
+  </div>
+</div>
+
+<div class="title-container">
+  <h1 class="page-title">Baby’s First Web Page ^_^</h1>
+  <hr>
+  <a class="page-back" href="../../navigation/learning/websites-101.html" style="text-decoration: none; font-size: 18px; color: #881010">← BACK TO WEBSITES 101</a>
+</div>
+
+<div class="content has-sidebar">
+  <!-- the lesson list is filled in by lesson.js -->
+  <nav class="sidebar" id="lesson-nav" aria-label="Lessons"></nav>
+  <article class="lesson">
+<p class="lesson-note">The template files for this project are in the <a href="https://github.com/sonia-sharapova/WebDev101" target="_blank" rel="noopener">WebDev101 repository</a>.</p>
+<h2>Background</h2>
+<p>Welcome to the internet! This project takes us back to the early days of the web, when pages were simple and functional. The world wide web (www) was initially proposed by Tim Berners-Lee in 1989 as a system for researchers at CERN to share ideas, focusing on "generality and portability" rather than fancy graphics.</p>
+<div class="table-wrap"><table><tr><th><em>           EXTRA</em>: You can read the original proposal here: <a href="https://www.w3.org/History/1989/proposal.html" target="_blank" rel="noopener">w3.org/History/1989/proposal.html</a> More on the birth of the web: <a href="https://home.cern/science/computing/birth-web" target="_blank" rel="noopener">home.cern/science/computing/birth-web</a> And historical archives of the web’s beginnings: <a href="https://www.w3.org/History/" target="_blank" rel="noopener">w3.org/History/</a></th></tr></table></div>
+<p>We'll be exploring web design evolution by starting at its birth. Though most pages created around that time are no longer functional and/or accessible, there exist corners of the internet that seem frozen in time – online fossils of sorts.</p>
+<p>In the 1990s, web pages were commonly used by academics to share their professional information. These pages often contained “Prof.Dr.” – a phrase which now acts as a codeword of sorts to search for these original web pages.</p>
+<p>In this project, we will be recreating the style of these early academic pages.</p>
+<p>Examples of active “Prof.Dr.” Pages:</p>
+<div class="table-wrap"><table><tr><th>NAME</th></tr><tr><td><a href="https://people.math.ethz.ch/~delbaen/" target="_blank" rel="noopener">Prof. Dr. Freddy Delbaen</a></td></tr><tr><td><a href="https://websites.umich.edu/~sdarwall/" target="_blank" rel="noopener">Stephen Darwall</a></td></tr><tr><td><a href="https://homepages.cwi.nl/~buhrman/OLD/" target="_blank" rel="noopener">Prof. Dr. Harry Buhrman</a></td></tr><tr><td><a href="https://www.mathematik.hu-berlin.de/~romisch/" target="_blank" rel="noopener">Prof. Dr. Werner Romisch</a></td></tr><tr><td><a href="https://www.informatik.uni-leipzig.de/~brewka/" target="_blank" rel="noopener">Prof. Dr. Gerhard Brewka</a></td></tr></table></div>
+<h2>Task 1: index.html</h2>
+<p>In this task, we'll travel back to 1993 and create our own "Prof.Dr" page inspired by Gerhard Brewka's page (<a href="http://informatik.uni-leipzig.de/~brewka/" target="_blank" rel="noopener">informatik.uni-leipzig.de/~brewka/</a>).</p>
+<p>Using the provided resume.html template, you'll need to personalize it with:</p>
+<ul><li>Your name in the title bar</li><li>An ordered list of your interests</li><li>A list of your achievements</li><li>Links to other relevant sites (socials, portfolio, etc.)</li><li>Update the "Last Update" date to the current date</li></ul>
+<p>The template already includes placeholders for your personal information, about section, and areas to list your interests, projects, and awards.</p>
+<p>For more on html tags and attributes, refer to <a href="html-101.html">HTML 101</a>.</p>
+<h3>Extra</h3>
+<p>If you want to play around with some more features, try adding these:</p>
+<ul><li>Quirks Mode: <a href="https://en.wikipedia.org/wiki/Quirks_mode" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Quirks_mode</a></li><li>Web Ring</li><li>YouTube Embedding</li></ul>
+<h2>Task 2: HTML extended</h2>
+<p>For this task, we'll move forward to 1995 and enhance our resume with visual effects using only HTML (no CSS). You'll experiment with styling your layout using pure HTML tags like &lt;table&gt;, &lt;hr&gt;, &lt;font&gt;, and the nostalgic &lt;marquee&gt; tag.</p>
+<p>This approach reflects how websites were styled before CSS became widely adopted - everything was done directly in the HTML!</p>
+<p>Browse and play around with different html tags found <a href="http://geeksforgeeks.org/html-tags-a-to-z-list/?ref=shm" target="_blank" rel="noopener">here</a>.</p>
+<p>(Play with “table”,”hr”,”font”, …, and “<a href="http://geeksforgeeks.org/html-marquee-tag/" target="_blank" rel="noopener">marquee</a>”)</p>
+<p>See examples of what you can achieve in <a href="http://youtu.be/ux-CDE44H78" target="_blank" rel="noopener">this</a> video: <a href="https://youtu.be/ux-CDE44H78" target="_blank" rel="noopener">youtu.be/ux-CDE44H78</a></p>
+<h2>Task 3: Styling</h2>
+<p>Now we jump ahead to the early 2000s (Y2K era) when CSS became popular. CSS, or Cascading Style Sheet, lets us add themes to our html web pages in a more portable way. More on CSS <a href="http://w3schools.com/html/html_css.asp" target="_blank" rel="noopener">here</a>.</p>
+<p>CSS style elements can be added to your file in three different ways:</p>
+<ul><li>Inline: Use the style attribute inside HTML elements.</li><li>Internal: Use a &lt;style&gt; tag in the &lt;head&gt; section.</li><li>External: Use a &lt;link&gt; element to connect an external CSS file.</li></ul>
+<p>For this task, you will create two different styling approaches for your resume: brutalist and wild. In your project structure, find the pages <em>brutal.html</em> and <em>wild.html.</em> Currently, they are exact copies of the <em>resume.html </em>template, so if you completed the previous task, copy the contents of your personal <em>resume.html</em> into both of these new files.</p>
+<ul><li>Brutal Style: Create a "brutalist" design in <em>brutal.html</em> following the examples from <a href="https://brutalist.design/" target="_blank" rel="noopener">brutalist.design/</a>. Read more about it <a href="https://designlab.com/blog/examples-brutalism-in-web-design" target="_blank" rel="noopener">here</a>.</li><li>Wild Style: Create a "wild" Geocities-inspired design in <em>wild.html</em>, drawing inspiration from <a href="http://neocities.org/browse" target="_blank" rel="noopener">neocities.org/browse</a></li></ul>
+<p>In each file, add a &lt;style&gt; tag to the html. This style tag allows us to add our CSS component directly to our HTML file. For now, we will keep everything contained in one file (instead of having a separate stylesheet.css)</p>
+<h3>Implementation</h3>
+<p>Both versions should include these styling changes:</p>
+<ul><li>Font: Apply a new font to the &lt;p&gt;, &lt;h1&gt;, and &lt;h2&gt; tags.</li><li>Image: Have the profile image be 200px by 200px, floated right.</li><li>Content: Have 960px content width, centered horizontally on screen using <em>margin</em>.</li><li>Margin: Include 20px margin at top and bottom</li></ul>
+<p>Play around with background, text colour, sizes, and anything else you want.</p>
+<p>Watch this video to see what you can do with the style tag: <a href="https://youtu.be/yylqxNfWUTw" target="_blank" rel="noopener">youtu.be/yylqxNfWUTw</a></p>
+<h2>Task 4: CSS</h2>
+<p>Finally, we'll modernize our approach by separating content and style by containing our styles within their own respective stylesheet files (known as cascading style sheets with the extension .css)</p>
+<p>To explore the powers of CSS, you can explore the CSS Zen Garden. On this website, you can apply the different CSS themes provided on the same html file and see how it changes with various styling.</p>
+<p>CSS Zen Garden:</p>
+<p><a href="https://www.csszengarden.com/" target="_blank" rel="noopener">csszengarden.com/</a></p>
+<p>Walkthrough:</p>
+<p><a href="https://csszengarden.com/?cssfile=http://www.brucelawson.co.uk/zen/sample.css" target="_blank" rel="noopener">csszengarden.com/?cssfile=http://www.brucelawson.co.uk/zen/sample.css</a></p>
+<p>Refer to <a href="css-101.html">CSS 101</a> for some more pointers.</p>
+<h3>Implementation</h3>
+<p>Move your style implementation from the &lt;style&gt; section in the html files to their corresponding external CSS files:</p>
+<ul><li>/styles/brutal.css</li><li>/styles/wild.css</li></ul>
+<p>Then you'll update your resume.html to load these external stylesheets using the &lt;link&gt; tag, allowing you to switch between themes. This should be placed within the &lt;head&gt; tag block.</p>
+<p>Extra: add icon to browser page tab with:</p>
+<pre><code> &lt;link rel="icon" type="image/x-icon" href="/images/favicon.ico"&gt;</code></pre>
+<p>See how you can apply different styles and themes to the same html file: <a href="https://youtu.be/PTjftBfirow" target="_blank" rel="noopener">youtu.be/PTjftBfirow</a></p>
+<p>*Project based on walkthrough outlined in: <a href="https://webspace.merz-akademie.de/~olia.lialina/" target="_blank" rel="noopener">webspace.merz-akademie.de/~olia.lialina/</a></p>
+<h2>Extra: Enhancing with JavaScript</h2>
+<h3>Hex-Colour Background Changer</h3>
+<div class="shots shots-1"><img src="img/first-web-page/01.png" width="300" height="234" alt="A grid of named colour swatches" loading="lazy"></div>
+<h4>Task</h4>
+<p>Allow the user (you) to change the background colour of your page. For now, display the corresponding hexadecimal value on the screen to take note of which colours you like!</p>
+<h4>Purpose</h4>
+<p>Colours are surprisingly important as I’ve come to realize.. Settling on a colour theme for your page can be difficult, especially as you start adding more elements. With this project, you will have real-time control of the backdrop which will allow you to play around with what you like :)</p>
+<p>JavaScript Source Code: <a href="https://github.com/JS-Beginners/hex-color-background-changer" target="_blank" rel="noopener">Click here</a></p>
+<h3>Adding Text Typing Animations</h3>
+<h4>Task</h4>
+<p>Create a text typing animation to display your name when the website is first loaded. In this animation, each letter appears one after the other, simulating a typewriter effect.</p>
+<h4>Purpose</h4>
+<p>Personally, I am a visual learner so hopefully seeing your code come to life can help make sense of it!</p>
+<p>Text Typing Animation:</p>
+<ul><li><a href="https://www.youtube.com/watch?v=DLs1X9T1GcY" target="_blank" rel="noopener">Watch Video Tutorial</a></li><li><a href="https://www.codingnepalweb.com/text-typing-effect-html-css-javascript/" target="_blank" rel="noopener">Download Source Code</a></li></ul>
+<h3>To-Do List Application</h3>
+<h4>Task</h4>
+<p>Next thing on the To-Do list is… building a To-Do list.. Hah.</p>
+<p>Users (you) should be able to add, delete, and mark tasks as completed. Build the interface with HTML and CSS, and include JavaScript for functionality.</p>
+<h4>Purpose</h4>
+<p>This should get you comfortable adding, editing, and deleting elements.</p>
+<p>ToDo List Sample Code: <a href="https://github.com/IndraMahayana/to-do-List" target="_blank" rel="noopener">https://github.com/IndraMahayana/to-do-List</a></p>
+<h2>Resources</h2>
+<h3>World Wide Web:</h3>
+<ul><li>Original Proposal: <a href="https://www.w3.org/History/1989/proposal.html" target="_blank" rel="noopener">w3.org/History/1989/proposal.html</a></li><li>Birth of the Web: <a href="https://home.cern/science/computing/birth-web" target="_blank" rel="noopener">home.cern/science/computing/birth-web</a></li><li>Historical Archives: <a href="https://www.w3.org/History/" target="_blank" rel="noopener">w3.org/History/</a></li><li>DOM Model: <a href="https://en.wikipedia.org/wiki/Document_Object_Model" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Document_Object_Model</a></li></ul>
+<h3>HTML:</h3>
+<ul><li><a href="https://en.wikipedia.org/wiki/Character_encodings_in_HTML" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Character_encodings_in_HTML</a></li><li>HTML Elements: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/HTML/Element</a></li><li>HTML Browser Support: <a href="https://caniuse.com/" target="_blank" rel="noopener">https://caniuse.com/</a></li><li>HTML Tags: <a href="http://geeksforgeeks.org/html-tags-a-to-z-list/?ref=shm" target="_blank" rel="noopener">geeksforgeeks.org/html-tags-a-to-z-list/?ref=shm</a></li><li>HTML Color Codes: <a href="https://htmlcolorcodes.com/" target="_blank" rel="noopener">https://htmlcolorcodes.com/</a></li></ul>
+<h3>CSS:</h3>
+<ul><li>The CSS Saga: <a href="https://www.w3.org/Style/LieBos2e/history/" target="_blank" rel="noopener">https://www.w3.org/Style/LieBos2e/history/</a></li><li>CSS Tutorial: : <a href="https://www.w3schools.com/html/html_css.asp" target="_blank" rel="noopener">https://www.w3schools.com/html/html_css.asp</a></li><li>CSS Zen Garden: <a href="https://www.csszengarden.com/" target="_blank" rel="noopener">https://www.csszengarden.com/</a></li><li>CSS: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/CSS</a></li><li>CSS Selectors: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors" target="_blank" rel="noopener">developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors</a></li><li>Free CSS Libraries: <a href="https://www.cssscript.com/" target="_blank" rel="noopener">https://www.cssscript.com/</a></li><li>CSS Fonts: <a href="https://www.w3.org/Style/Examples/007/fonts.en.html" target="_blank" rel="noopener">https://www.w3.org/Style/Examples/007/fonts.en.html</a></li><li>Icons and Fonts: <a href="https://fontello.com/" target="_blank" rel="noopener">https://fontello.com/</a></li><li>Color Codes: <a href="https://htmlcolorcodes.com/" target="_blank" rel="noopener">https://htmlcolorcodes.com/</a></li></ul>
+<h3>Javascript:</h3>
+<ul><li>Tutorial: <a href="https://www.w3schools.com/js/" target="_blank" rel="noopener">https://www.w3schools.com/js/</a></li><li>Free JavaScript Libraries: <a href="https://www.cssscript.com/" target="_blank" rel="noopener">https://www.cssscript.com/</a></li></ul>
+<h3>Find Website Inspo:</h3>
+<ul><li>Kilobyte Age: <a href="https://oneterabyteofkilobyteage.tumblr.com/" target="_blank" rel="noopener">https://oneterabyteofkilobyteage.tumblr.com/</a></li><li>Neocities Websites: <a href="https://neocities.org/browse" target="_blank" rel="noopener">https://neocities.org/browse</a></li><li>Brutal HTML: <a href="https://brutalist.design/" target="_blank" rel="noopener">https://brutalist.design/</a></li><li>Old Flash Websites: <a href="https://www.webdesignmuseum.org/flash-websites" target="_blank" rel="noopener">https://www.webdesignmuseum.org/flash-websites</a></li><li>Free Website Templates: <a href="https://freewebsitetemplates.com/" target="_blank" rel="noopener">https://freewebsitetemplates.com/</a></li></ul>
+  </article>
+  <div id="admin-link-mobile"></div>
+</div>
+
+<footer class="mini-footer">
+  <div class="content mini-footer-inner">
+    <div class="mini-footer-row">
+      [<a href="../../index.html">soniapolis</a>][2026][<span id="admin-link-footer"></span>]
+    </div>
+    <div class="mini-footer-row">
+      [<a href="mailto:sonia@soniapolis.com">email</a>][<a href="../../navigation/about.html">about</a>][<a href="../../index.html?contact=1">message</a>]
+    </div>
+  </div>
+</footer>
+</body>
+</html>

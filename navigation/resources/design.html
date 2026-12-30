@@ -3,32 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Resources - Design</title>
+  <title>Graphic Design</title>
   <link rel="icon" href="/images/icons/heart3.png" />
-  <link rel="stylesheet" href="../../styles/stylesheet.css">
+  <link rel="stylesheet" href="../../styles/stylesheet.css?v=20261232">
   <link rel="stylesheet" href="../../styles/mobile.css">
-  <link rel="stylesheet" href="links.css?v=20261026">
-  <script src="hub-data.js?v=20261126"></script>
-  <script src="links.js?v=20261123"></script>
+  <script src="hub-data.js?v=20261230"></script>
   <script src="../../scripts/admin.js" defer></script>
-
-  <style>
-    #background-canvas {
-      position: fixed;
-      top: 30%;
-      left: 0;
-      z-index: -1;
-    }
-  </style>
   <link rel="stylesheet" href="../../styles/forum.css">
-  <script src="/scripts/nav-menu.js?v=20261202" defer></script>
+  <link rel="stylesheet" href="../../styles/row-nav.css?v=20261231">
+  <link rel="stylesheet" href="../../styles/magazine.css?v=20261236">
+  <link rel="stylesheet" href="design.css?v=20261230">
+  <script src="design.js?v=20261230" defer></script>
+  <script src="/scripts/nav-menu.js?v=20261230" defer></script>
 </head>
-<body class="m2 p-rescat">
+<body class="m2 p-design">
+<!-- /gd/ in the board bar. All of it is read from elsewhere when the page opens (design.js): the websites from the Portfolio
+     page, careers and tools from design-careers.md / design-tools.md, resources from Resources > General > Design. -->
 <nav class="navigation">
   <a href="../../index.html" class="nav-item">HOME</a>
-  <a href="../../creations/projects.html" class="nav-item">PORTFOLIO</a>
+  <a href="../../navigation/portfolio.html" class="nav-item">PORTFOLIO</a>
   <a href="../../navigation/resources.html" class="nav-item" aria-current="page">RESOURCES</a>
-  <a href="../../navigation/archive.html" class="nav-item">ARCHIVE</a>
+  <a href="../../creations/projects.html" class="nav-item">PROJECTS</a>
   <a href="../../navigation/about.html" class="nav-item">ABOUT</a>
 </nav>
 
@@ -73,24 +68,25 @@
 </div>
 
 <div class="title-container">
-  
-  <h1 class="page-title">Design</h1>
+  <div class="title-row">
+    <h1 class="page-title">Graphic Design</h1>
+    <nav class="row-nav" aria-label="On this page">
+      <a href="#websites">Websites</a>
+      <a href="#careers">Careers</a>
+      <a href="#tools">Tools</a>
+      <a href="#resources">Resources</a>
+    </nav>
+  </div>
   <hr>
 </div>
 
-<div class="content">
-  <div id="res-tree" class="res-tree">
-    <div class="loading">Loading resources...</div>
-  </div>
+<div class="content mag">
+  <section class="mag-sec" id="websites"><div class="mag-head"><h2>Websites Built</h2></div><div class="gd-body"></div></section>
+  <section class="mag-sec" id="careers"><div class="mag-head"><h2>Design Careers</h2></div><div class="gd-body"></div></section>
+  <section class="mag-sec" id="tools"><div class="mag-head"><h2>Helpful Tools</h2></div><div class="gd-body"></div></section>
+  <section class="mag-sec" id="resources"><div class="mag-head"><h2>Design Resources</h2></div><div class="gd-body"></div></section>
   <div id="admin-link-mobile"></div>
 </div>
-
-<script src="../../scripts/siteStyle/bck.js"></script>
-<script>
-  if (typeof animate === 'function') {
-    animate();
-  }
-</script>
 
 <footer class="mini-footer">
   <div class="content mini-footer-inner">
@@ -102,6 +98,5 @@
     </div>
   </div>
 </footer>
-
 </body>
 </html>
